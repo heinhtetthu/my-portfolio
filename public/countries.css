@@ -141,3 +141,15 @@ html[data-theme="nova"] .facts{--g1:#0a1a3d;--g2:#0f2f5c;--g3:#0c3a52;background
 .facts .in>div:hover{transform:translateY(-4px);background:#ffffff1f}
 .facts b{display:inline-block;transition:transform .35s cubic-bezier(.3,1.6,.4,1)}.facts .in>div:hover b{transform:scale(1.08)}
 @media (prefers-reduced-motion:reduce){.facts,.facts::after{animation:none}}
+/* main site: Google cert card in navy and cyan, not light blue */
+html[data-theme="nova"] .gcert{background:linear-gradient(150deg,#0f2f5c,#0a1a3d 70%);color:#e6f1ff;border:1px solid #5fe3f233;box-shadow:0 18px 40px -24px #000a}
+html[data-theme="nova"] .gcert::after{background:radial-gradient(circle,#5fe3f240,transparent 70%)}
+html[data-theme="nova"] .gcert .kick{color:#5fe3f2;opacity:1}
+html[data-theme="nova"] .gsteps button{background:#ffffff14;color:#cfe3ff}
+html[data-theme="nova"] .gsteps button.done{background:#5fe3f240;color:#fff}
+html[data-theme="nova"] .gsteps button[aria-selected=true]{background:#5fe3f2;color:#0a1a3d}
+html[data-theme="nova"] .gcert .gnow{background:#ffffff10;color:#e6f1ff;border:1px solid #ffffff1a}
+html[data-theme="nova"] .gcert .gnow a{color:#5fe3f2}
+html[data-theme="nova"] .gcert .btn{background:#5fe3f2;color:#0a1a3d}
+/* numbers band: number on top, label underneath */
+.facts b{display:block;width:max-content;margin-bottom:6px}.facts .in>div{display:flex;flex-direction:column;align-items:flex-start}.facts span{display:block;line-height:1.35;max-width:26ch}

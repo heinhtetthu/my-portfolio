@@ -89,8 +89,7 @@
 <svg viewBox="0 0 1600 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path d="M0 300V190h90v-40h70v70h80v-60h60v70h90V130l44-34v134h60v-50h80v60h60V170h14v-50h12V70h9V20h4V0h4v20h4v50h9v50h12v50h14v60h70v-90h110v90h90v-60h70v40h50V90c70 40 104 100 100 140h80v-60h70v-40h60v90H1600V300z" fill="#150820"/><g id="lights" fill="#efd2a6"></g></svg></section>
 <footer><div class="in"><span>Hein Htet Thu (Allen)</span><a href="#top">Back to the skyline</a></div></footer>
 <dialog id="doc" aria-labelledby="dt"><div class="dh"><b id="dt">Resume</b><a class="btn alt" id="dl" hidden>Download PDF</a><button type="button" id="dx">Close</button></div><iframe id="df" title="Document"></iframe></dialog>
-<button type="button" id="totop" aria-label="Back to top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
-<script>(()=>{const b=document.getElementById("totop");addEventListener("scroll",()=>b.classList.toggle("show",scrollY>500),{passive:true});b.onclick=()=>scrollTo({top:0,behavior:"smooth"})})()</script>
+<script src="/dotnav.js" defer></script>
 <script>document.querySelectorAll(".skseg button").forEach(b=>b.onclick=()=>{document.querySelector(".skw").classList.toggle("vm",b.dataset.v==="m");document.querySelectorAll(".skseg button").forEach(x=>x.setAttribute("aria-pressed",x===b))})</script>
 <script>(()=>{const f=document.querySelector(".facts");if(!f)return;f.addEventListener("pointermove",e=>{const r=f.getBoundingClientRect();f.style.setProperty("--fx",e.clientX-r.left+"px");f.style.setProperty("--fy",e.clientY-r.top+"px");f.style.setProperty("--fo",1)});f.addEventListener("pointerleave",()=>f.style.setProperty("--fo",0))})()</script>
 <script src="/skyline.js"></script><script src="/boot.js"></script>

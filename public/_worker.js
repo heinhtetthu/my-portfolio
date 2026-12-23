@@ -17,7 +17,7 @@ async function notes(env,origin){
   L.push('STORIES:');(d.more?.cards||[]).forEach(c=>L.push(`- ${c.title}: ${c.text}`));
   L.push('CERTIFICATES:');(d.certificates?.list||[]).forEach(c=>L.push(`- ${c.name}, ${c.issuer}${c.date?', '+c.date:''}. ${c.note||''}`));
   L.push('APPS HE BUILT (screens on the site are mock-ups):');(d.apps||[]).forEach(a=>L.push(`- ${a.name}: ${a.tagline}. ${(a.bullets||[]).join(' ')} Built with ${(a.tech||[]).join(', ')}.`));
-  L.push('BORN AND RAISED IN YANGON, MYANMAR. COUNTRIES HE HAS BEEN TO (transit = airport transit only; he has never been anywhere else, including Dubai):');(d.travel||[]).forEach(t=>L.push(`- ${t.country}${/^y/i.test(t.transit||'')?' (airport transit only)':''}: ${(t.cities||[]).map(c=>String(c).split('|')[0].trim()).join(', ')}`));
+  L.push('FROM YANGON, MYANMAR. COUNTRIES HE HAS BEEN TO (transit = airport transit only, so never mention those unless asked directly; he has never been anywhere else, including Dubai):');(d.travel||[]).forEach(t=>L.push(`- ${t.country}${/^y/i.test(t.transit||'')?' (airport transit only)':''}: ${(t.cities||[]).map(c=>String(c).split('|')[0].trim()).join(', ')}`));
   L.push('ANSWERS ALLEN HAS WRITTEN HIMSELF:');(d.chat?.qa||[]).forEach(q=>{if(!/\{/.test(q.answer))L.push('- '+q.answer)});
   if(resume)L.push('RESUME TEXT:\n'+resume);
   notesCache={text:L.join('\n'),places:d.places?.list||[],phone:p.phoneDisplay||p.phone};notesAt=Date.now();return notesCache;
