@@ -264,7 +264,10 @@ const ICON={dubai:'<path d="M12 1l3 5.6 5.8-2.4-2.4 5.8L24 13l-5.6 3 2.4 5.8-5.8
  malaysia:'<g>'+[0,72,144,216,288].map(a=>`<ellipse cx="12" cy="6" rx="4.4" ry="6" transform="rotate(${a} 12 12)"/>`).join('')+'</g><circle cx="12" cy="12" r="2" fill="#ffd34d"/>',
  thailand:'<path d="M12 2c3 4 3 9 0 14-3-5-3-10 0-14zM12 16c-4-1-8-4-9-9 4 0 8 3 9 9zm0 0c4-1 8-4 9-9-4 0-8 3-9 9zM2 18h20c-2 3-6 4-10 4S4 21 2 18z"/>'};
 
-window.startCulture=function(key){const S=SCENES[key],L=LOCAL[key];if(!S)return;const hero=document.querySelector('.hero');document.documentElement.classList.add('culture');
+window.startCulture=function(key){const S=SCENES[key];if(!S)return;const P=window.PLACE||{},ls=a=>Array.isArray(a)?a.map(s=>String(s).trim()).filter(Boolean):null;
+ const L={...LOCAL[key]};if(P.cGreet!=null)L.greet=P.cGreet;if(P.cScript!=null)L.script=P.cScript;if(P.cHint)L.hint=P.cHint;if(P.cTitle)L.title=P.cTitle;if(P.cLead)L.lead=P.cLead;
+ if(ls(P.cTies)&&ls(P.cTies).length)L.ties=ls(P.cTies);if(ls(P.cWords)&&ls(P.cWords).length)L.words=ls(P.cWords).map(w=>{const i=w.indexOf('=');return i<0?[w,'']:[w.slice(0,i).trim(),w.slice(i+1).trim()]});
+ const FD={...FOOD[key]};if(P.cFoodTitle)FD.t=P.cFoodTitle;if(ls(P.cFood)&&ls(P.cFood).length)FD.d=ls(P.cFood).map(x=>{const p=x.split('|').map(s=>s.trim());return [p[0]||'🍽️',p[1]||'',p[2]||'',p[3]||'']});const hero=document.querySelector('.hero');document.documentElement.classList.add('culture');
  // hero: greeting above the name, and a hint chip
  const cp=hero.querySelector('.copy');const gr=document.createElement('div');gr.className='greet';gr.innerHTML=(L.script?`<span lang="${key==='thailand'?'th':'ar'}">${L.script}</span>`:'')+`<b>${L.greet}</b>`;cp.prepend(gr);
  const ctl=document.createElement('div');ctl.className='ctl';ctl.innerHTML=`<i></i>${L.hint}`;hero.append(ctl);
@@ -281,7 +284,7 @@ window.startCulture=function(key){const S=SCENES[key],L=LOCAL[key];if(!S)return;
   <button type="button" class="lc words"><small>Say it like a local · tap</small><b id="lw"></b><span id="lwm"></span><em id="lwd"></em></button>
   <div class="lc ties"><small>My link to ${key==='dubai'?'the UAE':key[0].toUpperCase()+key.slice(1)}</small><ul>${L.ties.map(t=>`<li>${t}</li>`).join('')}</ul></div></div></div>`;
   f.after(s);
-  const F=FOOD[key],fs=document.createElement('section');fs.className='band food';fs.id='food';
+  const F=FD,fs=document.createElement('section');fs.className='band food';fs.id='food';
   fs.innerHTML=`<div class="in"><h2><svg class="mi" viewBox="0 0 24 24" aria-hidden="true">${ICON[key]}</svg>${F.t}</h2><p class="lead">${F.l}</p><div class="fgrid">${F.d.map(([e,n,d,w],i)=>`<button type="button" class="dish" style="--i:${i}" aria-pressed="false"><span class="fr"><i class="plate">${e}</i><b>${n}</b><small>${d}</small><em>Tap to see the link</em></span><span class="bk"><i>${e}</i><b>${n}, at work</b><small>${w}</small></span></button>`).join('')}</div></div>`;
   s.after(fs);fs.querySelectorAll('.dish').forEach(b=>{b.onclick=()=>b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true');
    b.onpointermove=e=>{if(e.pointerType!=='mouse')return;const r=b.getBoundingClientRect();b.style.setProperty('--rx',((e.clientY-r.top)/r.height-.5)*-10+'deg');b.style.setProperty('--ry',((e.clientX-r.left)/r.width-.5)*12+'deg')};b.onpointerleave=()=>{b.style.removeProperty('--rx');b.style.removeProperty('--ry')}});

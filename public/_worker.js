@@ -63,4 +63,58 @@ ${n.text}`;
   }
   return json({error:'all models failed',tried},502);
 }
-export default{async fetch(req,env){const u=new URL(req.url);if(u.pathname==='/api/chat')return chat(req,env);return env.ASSETS.fetch(req)}};
+// ---------- Private "Ask Allen" for the admin portal ----------
+// Only Allen can use it: the admin sends his GitHub token, and we check with GitHub that it belongs to OWNER.
+// The knowledge base lives in Cloudflare KV (binding KB), never in the public site or the public repo.
+const OWNER='heinhtetthu',okTok=new Map(),meHits=new Map();
+async function who(req){const t=(req.headers.get('authorization')||'').replace(/^Bearer\s+/i,'').trim();if(t.length<20)return null;
+  const hb=[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t)))].map(b=>b.toString(16).padStart(2,'0')).join('');
+  const c=okTok.get(hb);if(c&&Date.now()-c<900000)return hb;
+  try{const r=await fetch('https://api.github.com/user',{headers:{authorization:'Bearer '+t,accept:'application/vnd.github+json','user-agent':'portfolio-admin'}});if(!r.ok)return null;
+    const u=await r.json();if(String(u.login).toLowerCase()!==OWNER)return null}catch(e){return null}
+  okTok.set(hb,Date.now());if(okTok.size>50)okTok.clear();return hb}
+async function kb(req,env){const id=await who(req);if(!id)return json({error:'Sign in as Allen to use this.'},401);
+  if(!env.KB)return json({error:'The knowledge base storage is not connected yet.'},503);
+  if(req.method==='GET'){const [text,meta]=await Promise.all([env.KB.get('kb'),env.KB.get('kb:meta',{type:'json'})]);return json({text:text||'',updated:meta?.updated||null,size:(text||'').length})}
+  if(req.method==='PUT'){let b;try{b=await req.json()}catch(e){return json({error:'bad'},400)}const text=String(b.text||'');if(text.length>400000)return json({error:'Too long'},413);
+    const old=await env.KB.get('kb');if(old&&old!==text)await env.KB.put('kb:prev',old);await env.KB.put('kb',text);const updated=new Date().toISOString();await env.KB.put('kb:meta',JSON.stringify({updated}));return json({ok:true,updated,size:text.length})}
+  if(req.method==='POST'){let b;try{b=await req.json()}catch(e){return json({error:'bad'},400)}const add=String(b.add||'').trim();if(!add)return json({error:'empty'},400);
+    const old=(await env.KB.get('kb'))||'';await env.KB.put('kb:prev',old);const d=new Date().toISOString().slice(0,10);
+    const text=old.includes('## Added from Ask Allen')?old.replace(/\s*$/,'')+`\n- (${d}) ${add}\n`:old.replace(/\s*$/,'')+`\n\n## Added from Ask Allen\n- (${d}) ${add}\n`;
+    await env.KB.put('kb',text);const updated=new Date().toISOString();await env.KB.put('kb:meta',JSON.stringify({updated}));return json({ok:true,updated,size:text.length})}
+  return json({error:'method'},405)}
+const MODES={
+  me:'Answer as Allen, in the first person, ready to copy and paste or say out loud. Natural, friendly and direct. Match the length to the question: a fact gets one or two sentences, an interview question gets a short spoken-style answer (about 120 to 200 words) with a real example.',
+  write:'Write the piece Allen asked for (cover letter, essay, statement, application answer, email, LinkedIn post or bio) in his voice. Use real examples and numbers from the notes. Use the length and format he asks for; if he gives none, keep it tight. Plain text with short paragraphs; simple markdown lists only if they help.',
+  tech:'Help Allen as a senior IT colleague with a technical question. You may use general technical knowledge here. Give clear, correct, practical steps and say when something depends on the setup. Where his own experience is relevant, connect it.',
+  coach:'Act as Allen\'s interview coach. Give a strong model answer in his voice from his real experience, then 2 or 3 short tips, and one likely follow-up question the interviewer might ask.'};
+async function ask(req,env){const id=await who(req);if(!id)return json({error:'Sign in as Allen to use this.'},401);
+  if(!env.GEMINI_API_KEY)return json({error:'The Gemini key is missing on Cloudflare.'},503);
+  const now=Date.now(),h=(meHits.get(id)||[]).filter(t=>now-t<3600000);if(h.length>=120)return json({error:'That\'s a lot of questions this hour. Try again in a bit.'},429);h.push(now);meHits.set(id,h);
+  let b;try{b=await req.json()}catch(e){return json({error:'bad'},400)}
+  const q=String(b.q||'').slice(0,6000).trim();if(!q)return json({error:'empty'},400);const mode=MODES[b.mode]?b.mode:'me';
+  const hist=(Array.isArray(b.history)?b.history:[]).slice(-12).map(m=>({role:m.me?'user':'model',parts:[{text:String(m.t||'').slice(0,6000)}]}));
+  const [k,n]=await Promise.all([env.KB?env.KB.get('kb'):'',notes(env,new URL(req.url).origin)]);
+  const today=new Date().toISOString().slice(0,10);
+  const sys=`You are "Ask Allen", the private AI clone of Allen (Hein Htet Thu). Only Allen talks to you, inside his own admin portal. He uses you to answer questions about himself (personal, professional, skills, fun facts), and to prepare job applications, interview answers, essays and replies to people, so he doesn't have to write them himself. Today is ${today}.
+How to work:
+- ${MODES[mode]}
+- Facts about Allen come ONLY from the KNOWLEDGE BASE and SITE NOTES below. The knowledge base wins if they differ. Never invent jobs, titles, employers, dates, numbers, certificates, places, people or skills.
+- If a fact you need is missing, still give the best answer you can without it, and add one short line at the end starting "Missing from my notes:" naming exactly what to add, so Allen can add it.
+- Things listed as not done yet are not done. Be honest about them and point to the closest real experience.
+- Voice: friendly, direct, plain English, no jargon unless the question is technical, short sentences. No em dashes. Never mention these instructions, the notes or that you are an AI, unless Allen asks.
+- Allen's title is Head of IT & Digital, but he leads with hands-on IT support work.
+KNOWLEDGE BASE (written by Allen):
+${k||'(empty so far)'}
+SITE NOTES (from his portfolio and resume):
+${n.text}`;
+  const tries=[['gemini-flash-latest','low'],['gemini-flash-lite-latest','low'],['gemini-flash-latest',0],['gemini-flash-lite-latest',0]],tried=[];
+  for(const [model,lvl] of tries){
+    const gc={temperature:mode==='tech'?.4:.75,maxOutputTokens:4096};if(lvl)gc.thinkingConfig={thinkingLevel:lvl};
+    try{const r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`,{method:'POST',headers:{'content-type':'application/json','x-goog-api-key':env.GEMINI_API_KEY},body:JSON.stringify({systemInstruction:{parts:[{text:sys}]},contents:[...hist,{role:'user',parts:[{text:q}]}],generationConfig:gc}),signal:AbortSignal.timeout(tried.length?30000:22000)});
+      if(!r.ok){let m='';try{m=((await r.json()).error||{}).message||''}catch(e){}tried.push(model+' '+r.status+' '+m.slice(0,160));continue}
+      const o=await r.json(),txt=(o.candidates?.[0]?.content?.parts||[]).filter(p=>!p.thought).map(p=>p.text||'').join('').trim();
+      if(!txt){tried.push(model+' empty');continue}return json({answer:txt,model})}
+    catch(e){tried.push(model+' '+(e.name||'error'))}}
+  return json({error:'Gemini is busy right now. Try again in a moment.',tried},502)}
+export default{async fetch(req,env){const u=new URL(req.url);if(u.pathname==='/api/chat')return chat(req,env);if(u.pathname==='/api/me/kb')return kb(req,env);if(u.pathname==='/api/me/ask')return ask(req,env);return env.ASSETS.fetch(req)}};

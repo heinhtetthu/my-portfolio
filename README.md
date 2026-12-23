@@ -61,3 +61,15 @@ Optional: add a plain variable `GEMINI_MODEL` to pick a different model (default
 ## Countries and themes
 
 Each country in **Admin > Countries** gets its own link (for example `/singapore`), hero picture, colour theme, and resume and cover letter PDFs. Colour themes live in `public/theme.js`. The main site uses the 3D globe (`public/globe.js`).
+
+## Ask Allen (private AI clone)
+
+The admin portal has **Ask Allen** and **Knowledge base** sections. They call `/api/me/ask` and `/api/me/kb` in `public/_worker.js`.
+
+- Only Allen can use them: the worker checks with GitHub that the admin token belongs to `heinhtetthu`. Anyone else gets 401, so visitors can't use the Gemini key.
+- The knowledge base is private. It is stored in Cloudflare KV (namespace `allen-kb`, bound to the Pages project as `KB`), not in this public repo or on the site. The previous version is kept as `kb:prev`.
+- Answers use the knowledge base plus the site facts from `content.json` and `resume.html`. "Teach your clone" adds a dated line under "Added from Ask Allen".
+
+## Country page extras
+
+`public/culture.js` draws the interactive hero scene, the "Hello" section, the food menu, heading icons and the cursor trail. The text (greeting, hint, local words, ties, dishes) comes from the `c...` fields of each country in `content.json`, which you can edit in the admin under Countries.
