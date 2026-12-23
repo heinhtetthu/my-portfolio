@@ -3,11 +3,11 @@
 (()=>{
 const T=window.THEMES={
  dusk:null, // the original plum sunset
- nova:{name:'Night globe',deep:[232,58],mid:[258,42],light:[224,38],accent:[186,88],gold:[46,95]},
- dubai:{name:'Desert and sea',deep:[202,52],mid:[24,48],light:[36,62],accent:[176,62],gold:[40,85]},
- singapore:{name:'Marina night',deep:[228,48],mid:[318,38],light:[338,58],accent:[192,70],gold:[45,90]},
- malaysia:{name:'Rainforest gold',deep:[152,42],mid:[140,26],light:[44,58],accent:[42,82],gold:[48,90]},
- thailand:{name:'Temple gold',deep:[258,38],mid:[28,58],light:[42,66],accent:[162,52],gold:[45,92]}
+ nova:{name:'Night globe',deep:[222,62],mid:[210,58],light:[214,36],accent:[186,88],gold:[46,95]},
+ dubai:{name:'Desert luxe',deep:[208,48],mid:[30,52],light:[38,52],accent:[174,58],gold:[40,82]},
+ singapore:{name:'Neon city',deep:[236,42],mid:[322,55],light:[205,28],accent:[180,92],gold:[52,96]},
+ malaysia:{name:'Rainforest',deep:[156,46],mid:[96,30],light:[50,52],accent:[38,86],gold:[14,72]},
+ thailand:{name:'Temple red and gold',deep:[352,58],mid:[28,68],light:[42,70],accent:[44,92],gold:[45,95]}
 };
 const toHsl=h=>{let r=parseInt(h.slice(0,2),16)/255,g=parseInt(h.slice(2,4),16)/255,b=parseInt(h.slice(4,6),16)/255;const mx=Math.max(r,g,b),mn=Math.min(r,g,b),l=(mx+mn)/2;let s=0,hu=0;
  if(mx!==mn){const d=mx-mn;s=l>.5?d/(2-mx-mn):d/(mx+mn);hu=mx===r?(g-b)/d+(g<b?6:0):mx===g?(b-r)/d+2:(r-g)/d+4;hu*=60}return [hu,s,l]};

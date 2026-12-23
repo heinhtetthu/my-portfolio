@@ -1,45 +1,107 @@
-/* Per-country design touches. Colours come from theme.js, so only use var(--...) colours here. */
-:root{--cards:.way,.chat,.skm,.skdet,.st,.ed,.tl-det}
+/* Per-country designs. Colours come from theme.js (var(--...) only here); this file changes layout, type and shapes. */
 html[data-theme] .band{position:relative}
 html[data-theme] .band>.in{position:relative;z-index:1}
 html[data-theme] .band::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.07;background:currentColor;-webkit-mask-size:var(--ps,64px);mask-size:var(--ps,64px)}
 html[data-theme="nova"] .band::before,html[data-theme="dusk"] .band::before{display:none}
-html[data-theme] .band::after{content:"";position:absolute;left:0;right:0;top:-1px;height:var(--dh,0);pointer-events:none;background:inherit;z-index:1}
 
-/* DUBAI: arches, eight-point stars, dunes */
-html[data-theme="dubai"]{--ps:72px}
-html[data-theme="dubai"] h1,html[data-theme="dubai"] h2,html[data-theme="dubai"] h3{font-family:Marcellus,Urbanist,serif;font-weight:400;letter-spacing:.01em}
-html[data-theme="dubai"] .band::before{-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 72 72'%3E%3Cpath d='M36 10l7 12 13-4-4 13 12 7-12 7 4 13-13-4-7 12-7-12-13 4 4-13-12-7 12-7-4-13 13 4z' fill='none' stroke='%23000' stroke-width='2'/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 72 72'%3E%3Cpath d='M36 10l7 12 13-4-4 13 12 7-12 7 4 13-13-4-7 12-7-12-13 4 4-13-12-7 12-7-4-13 13 4z' fill='none' stroke='%23000' stroke-width='2'/%3E%3C/svg%3E")}
-html[data-theme="dubai"] .way,html[data-theme="dubai"] .ed{border-radius:120px 120px 18px 18px/70px 70px 18px 18px;padding-top:34px}
-html[data-theme="dubai"] .chat,html[data-theme="dubai"] .skm,html[data-theme="dubai"] .tl-det{border-radius:60px 60px 22px 22px/40px 40px 22px 22px}
-html[data-theme="dubai"] .band{--dh:34px}
-html[data-theme="dubai"] .band::after{-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 34' preserveAspectRatio='none'%3E%3Cpath d='M0 34V20Q150 0 330 16T700 12T1000 18T1200 8V34z'/%3E%3C/svg%3E") bottom/100% 100% no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 34' preserveAspectRatio='none'%3E%3Cpath d='M0 34V20Q150 0 330 16T700 12T1000 18T1200 8V34z'/%3E%3C/svg%3E") bottom/100% 100% no-repeat;transform:translateY(-33px)}
-html[data-theme="dubai"] h2::after{content:"";display:block;width:64px;height:10px;margin-top:14px;background:var(--mint);-webkit-mask:radial-gradient(circle 5px,#000 98%,#0000) 0 0/16px 10px;mask:radial-gradient(circle 5px,#000 98%,#0000) 0 0/16px 10px}
+/* ---------- DUBAI: light desert luxe. Sand pages, centred serif headings, arches, gold hairlines ---------- */
+html[data-theme="dubai"] body{background:var(--cream)}
+html[data-theme="dubai"] h1,html[data-theme="dubai"] h2,html[data-theme="dubai"] h3{font-family:Marcellus,serif;font-weight:400;letter-spacing:.02em}
+html[data-theme="dubai"] nav{justify-content:center}html[data-theme="dubai"] nav>b{position:absolute;left:max(5vw,18px);font-family:Marcellus,serif;letter-spacing:.2em;text-transform:uppercase}
+html[data-theme="dubai"] nav.solid{background:var(--cream);color:var(--plum);box-shadow:0 1px 0 var(--coral)}
+html[data-theme="dubai"] .hero .copy{text-align:center;display:flex;flex-direction:column;align-items:center}
+html[data-theme="dubai"] .hero .copy h1{text-transform:uppercase;letter-spacing:.12em;font-size:clamp(40px,6.4vw,84px)}
+html[data-theme="dubai"] .hero .copy p{margin-inline:auto;text-align:center}
+html[data-theme="dubai"] .hero .row{justify-content:center}
+html[data-theme="dubai"] .btn{border-radius:2px;letter-spacing:.08em;text-transform:uppercase;font-size:14px;border:1px solid currentColor}
+html[data-theme="dubai"] .band,html[data-theme="dubai"] .band.day,html[data-theme="dubai"] #career{background:var(--cream)!important;color:var(--plum)}
+html[data-theme="dubai"] .band:nth-of-type(even){background:var(--peach)!important}
+html[data-theme="dubai"] .band.end{background:linear-gradient(var(--peach),var(--coral))!important}
+html[data-theme="dubai"] .band h2{text-align:center;margin-inline:auto}
+html[data-theme="dubai"] .band h2+p,html[data-theme="dubai"] .chead p{margin-inline:auto;text-align:center}
+html[data-theme="dubai"] .band h2::after{content:"";display:block;width:140px;height:14px;margin:16px auto 0;background:linear-gradient(var(--coral),var(--coral)) center/100% 1px no-repeat,radial-gradient(circle 5px,var(--coral) 98%,#0000) center/14px 14px no-repeat}
+html[data-theme="dubai"] .ask{grid-template-columns:1fr!important;text-align:center}html[data-theme="dubai"] .ask .sugg{justify-content:center}
+html[data-theme="dubai"] .ask .chat{max-width:760px;margin:auto;width:100%;text-align:left}
+html[data-theme="dubai"] .chead{text-align:center;justify-content:center}
+html[data-theme="dubai"] .way,html[data-theme="dubai"] .ed{border-radius:140px 140px 4px 4px/80px 80px 4px 4px;padding-top:40px;text-align:center;border:1px solid var(--coral);background:#fff}
+html[data-theme="dubai"] .chat,html[data-theme="dubai"] .skm,html[data-theme="dubai"] .tl-det{border-radius:90px 90px 6px 6px/50px 50px 6px 6px}
+html[data-theme="dubai"] .facts{background:var(--plum);color:var(--cream);border-block:1px solid var(--coral)}html[data-theme="dubai"] .facts .in>div{text-align:center;border-left:1px solid #ffffff33}html[data-theme="dubai"] .facts .in>div:first-child{border:0}
+html[data-theme="dubai"] .facts b{font-family:Marcellus,serif;font-weight:400}
+html[data-theme="dubai"] #projects .dz button,html[data-theme="dubai"] #projects .dots button{border-color:var(--coral);color:var(--plum)}
+html[data-theme="dubai"] .cpanel{background:#fff;border-color:var(--coral)}
+html[data-theme="dubai"] footer{background:var(--plum);text-align:center}
 
-/* SINGAPORE: sleek glass, sharp corners, fine grid, neon edges */
-html[data-theme="singapore"]{--ps:40px}
-html[data-theme="singapore"] h1,html[data-theme="singapore"] h2,html[data-theme="singapore"] h3{font-family:"Space Grotesk",Urbanist,sans-serif;letter-spacing:-.02em}
-html[data-theme="singapore"] .band::before{-webkit-mask-image:linear-gradient(#000 1px,#0000 1px),linear-gradient(90deg,#000 1px,#0000 1px);mask-image:linear-gradient(#000 1px,#0000 1px),linear-gradient(90deg,#000 1px,#0000 1px);-webkit-mask-size:40px 40px;mask-size:40px 40px;opacity:.09}
-html[data-theme="singapore"] .way,html[data-theme="singapore"] .chat,html[data-theme="singapore"] .skm,html[data-theme="singapore"] .skdet,html[data-theme="singapore"] .st,html[data-theme="singapore"] .ed,html[data-theme="singapore"] .tl-det{border-radius:6px;box-shadow:0 0 0 1px color-mix(in srgb,var(--mint) 55%,transparent),0 12px 40px color-mix(in srgb,var(--mint) 18%,transparent)}
-html[data-theme="singapore"] .btn,html[data-theme="singapore"] button{border-radius:6px}
-html[data-theme="singapore"] .btn:hover{box-shadow:0 0 0 2px var(--mint),0 0 24px color-mix(in srgb,var(--mint) 60%,transparent)}
-html[data-theme="singapore"] h2::after{content:"";display:block;width:90px;height:3px;margin-top:16px;background:linear-gradient(90deg,var(--mint),var(--coral))}
+/* ---------- SINGAPORE: dark neon city. All dark, glass cards, numbered sections, mono kickers ---------- */
+html[data-theme="singapore"]{--ps:44px}
+html[data-theme="singapore"] body{background:var(--plum);counter-reset:sec}
+html[data-theme="singapore"] h1,html[data-theme="singapore"] h2,html[data-theme="singapore"] h3{font-family:"Space Grotesk",sans-serif;letter-spacing:-.03em}
+html[data-theme="singapore"] .band::before{-webkit-mask-image:linear-gradient(#000 1px,#0000 1px),linear-gradient(90deg,#000 1px,#0000 1px);mask-image:linear-gradient(#000 1px,#0000 1px),linear-gradient(90deg,#000 1px,#0000 1px);-webkit-mask-size:44px 44px;mask-size:44px 44px;opacity:.08}
+html[data-theme="singapore"] .band,html[data-theme="singapore"] .band.day,html[data-theme="singapore"] #career{background:var(--plum)!important;color:var(--cream);border-top:1px solid color-mix(in srgb,var(--mint) 30%,transparent)}
+html[data-theme="singapore"] .band h2{counter-increment:sec;font-size:clamp(40px,6vw,76px);text-transform:lowercase}
+html[data-theme="singapore"] .band h2::before{content:"0" counter(sec) " /";display:block;font:500 14px/1 ui-monospace,Menlo,monospace;letter-spacing:.2em;color:var(--mint);margin-bottom:14px;text-transform:uppercase}
+html[data-theme="singapore"] .hero .copy{display:flex;flex-direction:column;align-items:flex-end;text-align:right}
+html[data-theme="singapore"] .hero .copy p{text-align:right}
+html[data-theme="singapore"] .hero .copy h1{font-size:clamp(52px,8vw,120px);line-height:.9;text-transform:lowercase;background:linear-gradient(90deg,var(--cream),var(--mint));-webkit-background-clip:text;background-clip:text;color:transparent}
+html[data-theme="singapore"] .way,html[data-theme="singapore"] .chat,html[data-theme="singapore"] .skm,html[data-theme="singapore"] .skdet,html[data-theme="singapore"] .st,html[data-theme="singapore"] .ed,html[data-theme="singapore"] .tl-det{border-radius:4px;background:color-mix(in srgb,var(--wine) 70%,transparent)!important;color:var(--cream)!important;backdrop-filter:blur(10px);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--mint) 50%,transparent),0 0 40px color-mix(in srgb,var(--mint) 12%,transparent)}
+html[data-theme="singapore"] .way a,html[data-theme="singapore"] .skdet *,html[data-theme="singapore"] .ed *{color:var(--cream)}
+html[data-theme="singapore"] .btn,html[data-theme="singapore"] button{border-radius:3px}
+html[data-theme="singapore"] .btn{background:transparent;color:var(--mint);box-shadow:inset 0 0 0 1.5px var(--mint);font-family:ui-monospace,Menlo,monospace;text-transform:uppercase;font-size:14px;letter-spacing:.1em}
+html[data-theme="singapore"] .btn:hover{background:var(--mint);color:var(--plum);box-shadow:0 0 28px var(--mint)}
+html[data-theme="singapore"] .facts{background:transparent;color:var(--cream);border-block:1px solid color-mix(in srgb,var(--mint) 40%,transparent)}html[data-theme="singapore"] .facts b{color:var(--mint);font-family:"Space Grotesk",sans-serif}
+html[data-theme="singapore"] nav.solid{background:color-mix(in srgb,var(--plum) 80%,transparent);backdrop-filter:blur(12px);box-shadow:0 1px 0 color-mix(in srgb,var(--mint) 40%,transparent)}
+html[data-theme="singapore"] .sk,html[data-theme="singapore"] .lvt,html[data-theme="singapore"] .sktabs button{border-radius:3px}
 
-/* MALAYSIA: soft leaf shapes, batik dots, waves */
-html[data-theme="malaysia"]{--ps:56px}
-html[data-theme="malaysia"] h1,html[data-theme="malaysia"] h2,html[data-theme="malaysia"] h3{font-family:Fraunces,Urbanist,serif;font-weight:600;letter-spacing:-.01em}
-html[data-theme="malaysia"] .band::before{-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 56 56'%3E%3Cpath d='M28 8C38 18 38 30 28 40C18 30 18 18 28 8z' fill='none' stroke='%23000' stroke-width='1.6'/%3E%3Ccircle cx='4' cy='4' r='2'/%3E%3Ccircle cx='52' cy='52' r='2'/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 56 56'%3E%3Cpath d='M28 8C38 18 38 30 28 40C18 30 18 18 28 8z' fill='none' stroke='%23000' stroke-width='1.6'/%3E%3Ccircle cx='4' cy='4' r='2'/%3E%3Ccircle cx='52' cy='52' r='2'/%3E%3C/svg%3E")}
-html[data-theme="malaysia"] .way,html[data-theme="malaysia"] .chat,html[data-theme="malaysia"] .skm,html[data-theme="malaysia"] .skdet,html[data-theme="malaysia"] .st,html[data-theme="malaysia"] .ed,html[data-theme="malaysia"] .tl-det{border-radius:34px 6px 34px 6px}
-html[data-theme="malaysia"] .band{--dh:30px}
-html[data-theme="malaysia"] .band::after{-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 30' preserveAspectRatio='none'%3E%3Cpath d='M0 30V15Q30 0 60 15T120 15V30z'/%3E%3C/svg%3E") bottom/120px 100% repeat-x;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 30' preserveAspectRatio='none'%3E%3Cpath d='M0 30V15Q30 0 60 15T120 15V30z'/%3E%3C/svg%3E") bottom/120px 100% repeat-x;transform:translateY(-29px)}
-html[data-theme="malaysia"] h2::after{content:"";display:block;width:70px;height:14px;margin-top:12px;background:var(--mint);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 70 14'%3E%3Cpath d='M0 7Q17 0 35 7T70 7' fill='none' stroke='%23000' stroke-width='3'/%3E%3C/svg%3E");mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 70 14'%3E%3Cpath d='M0 7Q17 0 35 7T70 7' fill='none' stroke='%23000' stroke-width='3'/%3E%3C/svg%3E")}
+/* ---------- MALAYSIA: light rainforest journal. Cream pages, big soft serif, leaf cards, hero card ---------- */
+html[data-theme="malaysia"]{--ps:60px}
+html[data-theme="malaysia"] body{background:var(--cream)}
+html[data-theme="malaysia"] h1,html[data-theme="malaysia"] h2,html[data-theme="malaysia"] h3{font-family:Fraunces,serif;font-weight:600;letter-spacing:-.02em}
+html[data-theme="malaysia"] .band::before{-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 60'%3E%3Cpath d='M30 8C42 20 42 32 30 46C18 32 18 20 30 8zM30 14V44' fill='none' stroke='%23000' stroke-width='1.4'/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 60'%3E%3Cpath d='M30 8C42 20 42 32 30 46C18 32 18 20 30 8zM30 14V44' fill='none' stroke='%23000' stroke-width='1.4'/%3E%3C/svg%3E");opacity:.06}
+html[data-theme="malaysia"] .hero .copy{position:absolute;left:max(4vw,14px);bottom:70px;top:auto;max-width:520px;margin:0;padding:30px 32px;background:color-mix(in srgb,var(--cream) 92%,transparent);color:var(--plum);border-radius:40px 8px 40px 8px;box-shadow:0 30px 60px #0004;backdrop-filter:blur(8px)}
+html[data-theme="malaysia"] .hero .copy h1{font-size:clamp(38px,4.6vw,62px)}html[data-theme="malaysia"] .hero .copy p{margin:12px 0 18px}
+html[data-theme="malaysia"] .hero .btn{background:var(--plum);color:var(--cream)}html[data-theme="malaysia"] .hero .btn.alt{background:transparent;color:var(--plum);box-shadow:inset 0 0 0 2px var(--plum)}
+html[data-theme="malaysia"] .band.day,html[data-theme="malaysia"] #career{background:var(--cream)!important}
+html[data-theme="malaysia"] .band:not(.day):not(.end){background:var(--plum);border-radius:56px 56px 0 0;margin-top:-40px}
+html[data-theme="malaysia"] .band.day{border-radius:56px 56px 0 0;margin-top:-40px}
+html[data-theme="malaysia"] .band h2{font-size:clamp(40px,5.6vw,72px);font-style:italic;font-weight:500}
+html[data-theme="malaysia"] .band h2::after{content:"";display:block;width:80px;height:14px;margin-top:12px;background:var(--mint);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 14'%3E%3Cpath d='M0 7Q20 0 40 7T80 7' fill='none' stroke='%23000' stroke-width='3'/%3E%3C/svg%3E");mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 14'%3E%3Cpath d='M0 7Q20 0 40 7T80 7' fill='none' stroke='%23000' stroke-width='3'/%3E%3C/svg%3E")}
+html[data-theme="malaysia"] .way,html[data-theme="malaysia"] .chat,html[data-theme="malaysia"] .skm,html[data-theme="malaysia"] .skdet,html[data-theme="malaysia"] .st,html[data-theme="malaysia"] .ed,html[data-theme="malaysia"] .tl-det{border-radius:44px 8px 44px 8px}
+html[data-theme="malaysia"] .btn{border-radius:22px 4px 22px 4px}
+html[data-theme="malaysia"] .facts{background:var(--mint);color:var(--plum)}html[data-theme="malaysia"] .facts b{font-family:Fraunces,serif;font-style:italic}
+html[data-theme="malaysia"] nav.solid{background:var(--cream);color:var(--plum);box-shadow:0 2px 20px #0002}
+@media (max-width:760px){html[data-theme="malaysia"] .hero .copy{left:12px;right:12px;bottom:auto;top:76px;padding:22px}}
 
-/* THAILAND: gold frames, temple-roof points, lattice */
+/* ---------- THAILAND: temple red and gold. Centred, ornaments, double gold frames, roof edges ---------- */
 html[data-theme="thailand"]{--ps:48px}
-html[data-theme="thailand"] h1,html[data-theme="thailand"] h2,html[data-theme="thailand"] h3{font-family:Prompt,Urbanist,sans-serif;font-weight:500}
+html[data-theme="thailand"] h1,html[data-theme="thailand"] h2,html[data-theme="thailand"] h3{font-family:Prompt,sans-serif;font-weight:500}
 html[data-theme="thailand"] .band::before{-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath d='M24 4L44 24L24 44L4 24z M24 14L34 24L24 34L14 24z' fill='none' stroke='%23000' stroke-width='1.5'/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath d='M24 4L44 24L24 44L4 24z M24 14L34 24L24 34L14 24z' fill='none' stroke='%23000' stroke-width='1.5'/%3E%3C/svg%3E")}
-html[data-theme="thailand"] .way,html[data-theme="thailand"] .chat,html[data-theme="thailand"] .skm,html[data-theme="thailand"] .skdet,html[data-theme="thailand"] .st,html[data-theme="thailand"] .ed,html[data-theme="thailand"] .tl-det{border-radius:10px;outline:2px solid color-mix(in srgb,var(--mint) 70%,transparent);outline-offset:-7px}
-html[data-theme="thailand"] .band{--dh:26px}
-html[data-theme="thailand"] .band::after{-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 26' preserveAspectRatio='none'%3E%3Cpath d='M0 26L30 2L60 26z'/%3E%3C/svg%3E") bottom/60px 100% repeat-x;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 26' preserveAspectRatio='none'%3E%3Cpath d='M0 26L30 2L60 26z'/%3E%3C/svg%3E") bottom/60px 100% repeat-x;transform:translateY(-25px)}
-html[data-theme="thailand"] h2::after{content:"";display:block;width:84px;height:12px;margin-top:14px;background:var(--mint);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 84 12'%3E%3Cpath d='M0 6H32M52 6H84' stroke='%23000' stroke-width='2'/%3E%3Cpath d='M42 0L48 6L42 12L36 6z'/%3E%3C/svg%3E");mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 84 12'%3E%3Cpath d='M0 6H32M52 6H84' stroke='%23000' stroke-width='2'/%3E%3Cpath d='M42 0L48 6L42 12L36 6z'/%3E%3C/svg%3E")}
-@media (max-width:760px){html[data-theme] .band{--dh:18px}html[data-theme="dubai"] .way,html[data-theme="dubai"] .ed{border-radius:80px 80px 16px 16px/44px 44px 16px 16px}}
+html[data-theme="thailand"] .hero .copy{text-align:center;display:flex;flex-direction:column;align-items:center}
+html[data-theme="thailand"] .hero .copy h1{padding:10px 34px;border-block:2px solid var(--mint);background:linear-gradient(180deg,var(--cream),var(--mint));-webkit-background-clip:text;background-clip:text;color:transparent}
+html[data-theme="thailand"] .hero .copy p{text-align:center;margin-inline:auto}html[data-theme="thailand"] .hero .row{justify-content:center}
+html[data-theme="thailand"] .band{padding-top:clamp(80px,10vw,130px)}
+html[data-theme="thailand"] .band::after{content:"";position:absolute;left:0;right:0;top:-25px;height:26px;background:inherit;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 26' preserveAspectRatio='none'%3E%3Cpath d='M0 26L30 2L60 26z'/%3E%3C/svg%3E") bottom/60px 100% repeat-x;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 26' preserveAspectRatio='none'%3E%3Cpath d='M0 26L30 2L60 26z'/%3E%3C/svg%3E") bottom/60px 100% repeat-x;pointer-events:none}
+html[data-theme="thailand"] .band h2{text-align:center;display:flex;align-items:center;justify-content:center;gap:18px}
+html[data-theme="thailand"] .band h2::before,html[data-theme="thailand"] .band h2::after{content:"";flex:none;width:clamp(30px,6vw,80px);height:14px;background:var(--mint);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 14'%3E%3Cpath d='M0 7H62' stroke='%23000' stroke-width='2'/%3E%3Cpath d='M72 0L80 7L72 14L64 7z'/%3E%3C/svg%3E") center/100% 100%;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 14'%3E%3Cpath d='M0 7H62' stroke='%23000' stroke-width='2'/%3E%3Cpath d='M72 0L80 7L72 14L64 7z'/%3E%3C/svg%3E") center/100% 100%}
+html[data-theme="thailand"] .band h2::after{transform:scaleX(-1)}
+html[data-theme="thailand"] .band h2+p,html[data-theme="thailand"] .chead p{margin-inline:auto;text-align:center}html[data-theme="thailand"] .chead{justify-content:center;text-align:center}
+html[data-theme="thailand"] .way,html[data-theme="thailand"] .chat,html[data-theme="thailand"] .skm,html[data-theme="thailand"] .skdet,html[data-theme="thailand"] .st,html[data-theme="thailand"] .ed,html[data-theme="thailand"] .tl-det{border-radius:6px;outline:2px solid var(--mint);outline-offset:-8px;box-shadow:0 0 0 3px var(--mint)}
+html[data-theme="thailand"] .btn{border-radius:6px;box-shadow:0 0 0 2px var(--mint)}
+html[data-theme="thailand"] .facts{background:var(--mint);color:var(--plum)}html[data-theme="thailand"] .facts .in>div{text-align:center}
+@media (max-width:760px){html[data-theme="thailand"] .band h2{gap:8px}}
+/* fixes */
+html[data-theme] .hero .copy h1,html[data-theme] .hero .copy p{text-shadow:0 2px 18px color-mix(in srgb,var(--plum) 85%,transparent)}
+html[data-theme="singapore"] .hero .copy h1,html[data-theme="thailand"] .hero .copy h1{text-shadow:none;filter:drop-shadow(0 3px 14px color-mix(in srgb,var(--plum) 90%,transparent))}
+html[data-theme="malaysia"] .hero .copy h1,html[data-theme="malaysia"] .hero .copy p{text-shadow:none}
+html[data-theme="dubai"] #ask .sugg button{background:#fff;color:var(--plum);box-shadow:inset 0 0 0 1px var(--coral)}
+html[data-theme="dubai"] #ask .sugg button:hover{background:var(--plum);color:var(--cream)}
+html[data-theme="singapore"] .sktabs button{color:var(--cream);border-color:color-mix(in srgb,var(--mint) 45%,transparent)}
+html[data-theme="singapore"] .sktabs button[aria-pressed=true]{background:var(--mint);color:var(--plum);border-color:var(--mint)}
+html[data-theme="singapore"] .tl-bar{box-shadow:0 0 0 1px var(--mint)}
+html[data-theme="malaysia"] .band:not(.day):not(.end),html[data-theme="malaysia"] .band.day{margin-top:0}
+html[data-theme="malaysia"] .band~.band{margin-top:-40px}
+html[data-theme="dubai"] .cchips button{color:var(--plum);border-color:var(--coral)}
+html[data-theme="dubai"] .cchips button[aria-pressed=true]{background:var(--plum);color:var(--cream)}
+html[data-theme="singapore"] .app{color:var(--plum)}
+html[data-theme="singapore"] #apps .dz button,html[data-theme="singapore"] #apps .tabs button{color:var(--cream)}
+html[data-theme="singapore"] .hero .btn{background:var(--mint);color:var(--plum);box-shadow:none}html[data-theme="singapore"] .hero .btn.alt{background:color-mix(in srgb,var(--plum) 75%,transparent);color:var(--mint);box-shadow:inset 0 0 0 1.5px var(--mint)}
+html[data-theme="singapore"] .hero .copy p{background:color-mix(in srgb,var(--plum) 55%,transparent);padding:6px 10px;border-radius:4px;backdrop-filter:blur(4px)}
+html[data-theme="dubai"] .hero .copy p,html[data-theme="thailand"] .hero .copy p{background:color-mix(in srgb,var(--plum) 45%,transparent);padding:8px 14px;border-radius:8px;backdrop-filter:blur(3px)}
