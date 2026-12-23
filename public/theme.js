@@ -3,7 +3,7 @@
 (()=>{
 const T=window.THEMES={
  dusk:null, // the original plum sunset
- nova:{name:'Night globe',deep:[222,62],mid:[210,58],light:[214,36],accent:[186,88],gold:[46,95]},
+ nova:{name:'Night globe',deep:[222,62],mid:[190,72],light:[214,36],accent:[186,88],gold:[46,95]},
  dubai:{name:'Desert calm',deep:[205,28],mid:[30,38],light:[36,38],accent:[36,72],gold:[38,75]},
  singapore:{name:'Lion city',deep:[222,32],mid:[352,55],light:[220,16],accent:[354,74],gold:[45,80]},
  malaysia:{name:'Rainforest calm',deep:[162,34],mid:[150,22],light:[46,34],accent:[44,86],gold:[44,88]},

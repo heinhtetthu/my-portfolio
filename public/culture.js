@@ -230,12 +230,34 @@ const LOCAL={
  singapore:{greet:'Hello, Singapore',script:'',hint:'Tap the sky for a light show',zone:'Asia/Singapore',city:'Singapore',title:'Hello, Singapore',lead:'Singapore isn\'t new to me.',
   words:[['Can lah','Sure, no problem'],['Shiok','Really good'],['Makan','Let\'s eat'],['Chope','Save a seat']],
   ties:['Six months at Republic Polytechnic with the Temasek Foundation SCALE programme (2018 to 2019).','The SUTD STEP Aviation Forum (2019) and the SMU Youth Ecosperity Dialogue (2021).','The holding company I work for, Aequitas Holdings, is a Singapore company.']},
- malaysia:{greet:'Selamat datang',script:'',hint:'Move to call the fireflies, tap to bloom a bunga raya',zone:'Asia/Kuala_Lumpur',city:'Kuala Lumpur',title:'Hello, Malaysia',lead:'Why Malaysia works for me.',
+ malaysia:{greet:'Selamat datang',script:'',hint:'Move to call the fireflies, tap to bloom a bunga raya',zone:'Asia/Kuala_Lumpur',city:'Kuala Lumpur',title:'Hello, Malaysia',lead:'I\'ve just come back from Malaysia.',
   words:[['Selamat pagi','Good morning'],['Terima kasih','Thank you'],['Jom','Let\'s go'],['Boleh','Can do']],
-  ties:['I\'ve studied and joined youth programmes in Singapore and Thailand, so the region already feels familiar.','Malaysia shares Singapore\'s time zone, where the holding company I work for is based.','I\'d love to learn more Malay, starting with "boleh".']},
- thailand:{greet:'Sawasdee krub',script:'สวัสดีครับ',hint:'Tap anywhere to release a lantern',zone:'Asia/Bangkok',city:'Bangkok',title:'Sawasdee, Thailand',lead:'Thailand and I go back a while.',
+  ties:['I just spent over two weeks travelling across Malaysia on holiday, and I\'ve been a few times before.','Malaysia shares Singapore\'s time zone, where the holding company I work for is based.','I\'d love to learn more Malay, starting with "boleh".']},
+ thailand:{greet:'Sawasdee krub',script:'สวัสดีครับ',hint:'Tap anywhere to release a lantern',zone:'Asia/Bangkok',city:'Bangkok',title:'Sawasdee, Thailand',lead:'Thailand is my second home.',
   words:[['Sawasdee krub','Hello'],['Khop khun krub','Thank you'],['Mai pen rai','No worries'],['Sabai sabai','Easy and relaxed']],
-  ties:['ASEAN Youth Network Assembly at Thammasat University (2018).','PTTOR "Seeding the Future" ASEAN Camp (2019).','The AI CEOs Workshop in Bangkok (November 2026).']}
+  ties:['I\'ve been here many times. In 2026 alone I came for visits, business and work trips, and holidays.','The AI CEOs Workshop in Bangkok (November 2026).','Earlier: the ASEAN Youth Network Assembly at Thammasat University (2018) and the PTTOR ASEAN Camp (2019).']}
+};
+const FOOD={
+ dubai:{t:'On the menu in Dubai',l:'Tap a dish to see what it has to do with my work.',d:[
+  ['☕','Karak chai','Strong, spiced tea that\'s sold on every corner.','My fuel for the morning ticket queue. Quick, strong and always ready, like first-level support.'],
+  ['🥙','Shawarma','Layers of meat, wrapped tight.','Layered like a good office network: cabling, switches, Wi-Fi and security, wrapped so nothing falls out.'],
+  ['🍚','Machboos','Spiced rice and meat, slow-cooked.','Slow-cooked like our seven-month office move. Plan it well and it all comes together.'],
+  ['🍯','Luqaimat','Golden dumplings with date syrup.','The sweet bit at the end, like closing a ticket and getting a "thank you".']]},
+ singapore:{t:'On the menu in Singapore',l:'Tap a dish to see what it has to do with my work.',d:[
+  ['🍗','Chicken rice','Simple, and done perfectly.','Like good first-level support: the basics, done right every day for 150+ people.'],
+  ['🦀','Chilli crab','Messy, and worth it.','Like a three-floor office move with 12+ vendors. Messy in the middle, worth it at the end.'],
+  ['🍞','Kaya toast and kopi','The classic breakfast.','My morning routine: coffee first, then a check of devices, backups and the ticket queue.'],
+  ['🍜','Laksa','Lots of flavours in one bowl.','Like my job: IT support, marketing and a smart office, all in one bowl.']]},
+ malaysia:{t:'On the menu in Malaysia',l:'Tap a dish to see what it has to do with my work.',d:[
+  ['🍛','Nasi lemak','Everything on one plate.','Like the help desk: Windows, macOS, printers, Microsoft 365 and Wi-Fi, all on one plate.'],
+  ['🫓','Roti canai','Stretched, flipped and folded.','Stretched across IT, marketing and creative work, and still in one piece.'],
+  ['🍵','Teh tarik','Tea pulled between two cups.','I pull logs between systems the same way, until the answer comes out smooth.'],
+  ['🍢','Satay','Small skewers, and lots of them.','Small fixes, and lots of them. That\'s what keeps 150+ people working.']]},
+ thailand:{t:'On the menu in Thailand',l:'Tap a dish to see what it has to do with my work.',d:[
+  ['🌶️','Tom yum','Hot, sour and loud.','Like a Monday outage. I stay calm, find the cause and fix it.'],
+  ['🍤','Pad thai','The crowd favourite.','Like the internal tools I built for tickets, assets and staff learning: made to suit everyone.'],
+  ['🥗','Som tam','Green papaya, pounded together.','Pounded together like Microsoft 365, Intune and Defender, so devices and accounts work as one.'],
+  ['🥭','Mango sticky rice','The sweet finish.','The sweet finish, like a closed ticket and a happy user.']]}
 };
 const ICON={dubai:'<path d="M12 1l3 5.6 5.8-2.4-2.4 5.8L24 13l-5.6 3 2.4 5.8-5.8-2.4L12 25l-3-5.6-5.8 2.4 2.4-5.8L0 13l5.6-3-2.4-5.8L9 6.6z" transform="translate(0 -1)"/>',
  singapore:'<g><ellipse cx="12" cy="5.5" rx="3.6" ry="5.2"/><ellipse cx="12" cy="18.5" rx="3.6" ry="5.2"/><ellipse cx="5.5" cy="12" rx="5.2" ry="3.6"/><ellipse cx="18.5" cy="12" rx="5.2" ry="3.6"/></g><circle cx="12" cy="12" r="2.6" fill="#fff"/>',
@@ -258,14 +280,19 @@ window.startCulture=function(key){const S=SCENES[key],L=LOCAL[key];if(!S)return;
   <div class="lc clock"><small>Time in ${L.city} now</small><b id="lt">--:--</b><span id="lg"></span><div class="dial"><i id="lh"></i><i id="lm"></i><i id="ls"></i></div></div>
   <button type="button" class="lc words"><small>Say it like a local · tap</small><b id="lw"></b><span id="lwm"></span><em id="lwd"></em></button>
   <div class="lc ties"><small>My link to ${key==='dubai'?'the UAE':key[0].toUpperCase()+key.slice(1)}</small><ul>${L.ties.map(t=>`<li>${t}</li>`).join('')}</ul></div></div></div>`;
-  f.after(s);let wi=0;const W=()=>{const [a,b]=L.words[wi];s.querySelector('#lw').textContent=a;s.querySelector('#lwm').textContent=b;s.querySelector('#lwd').innerHTML=L.words.map((_,i)=>`<i class="${i===wi?'on':''}"></i>`).join('')};W();
+  f.after(s);
+  const F=FOOD[key],fs=document.createElement('section');fs.className='band food';fs.id='food';
+  fs.innerHTML=`<div class="in"><h2><svg class="mi" viewBox="0 0 24 24" aria-hidden="true">${ICON[key]}</svg>${F.t}</h2><p class="lead">${F.l}</p><div class="fgrid">${F.d.map(([e,n,d,w],i)=>`<button type="button" class="dish" style="--i:${i}" aria-pressed="false"><span class="fr"><i class="plate">${e}</i><b>${n}</b><small>${d}</small><em>Tap to see the link</em></span><span class="bk"><i>${e}</i><b>${n}, at work</b><small>${w}</small></span></button>`).join('')}</div></div>`;
+  s.after(fs);fs.querySelectorAll('.dish').forEach(b=>{b.onclick=()=>b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true');
+   b.onpointermove=e=>{if(e.pointerType!=='mouse')return;const r=b.getBoundingClientRect();b.style.setProperty('--rx',((e.clientY-r.top)/r.height-.5)*-10+'deg');b.style.setProperty('--ry',((e.clientX-r.left)/r.width-.5)*12+'deg')};b.onpointerleave=()=>{b.style.removeProperty('--rx');b.style.removeProperty('--ry')}});
+  let wi=0;const W=()=>{const [a,b]=L.words[wi];s.querySelector('#lw').textContent=a;s.querySelector('#lwm').textContent=b;s.querySelector('#lwd').innerHTML=L.words.map((_,i)=>`<i class="${i===wi?'on':''}"></i>`).join('')};W();
   s.querySelector('.words').onclick=e=>{wi=(wi+1)%L.words.length;const b=e.currentTarget;b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop');W()};
   const tick=()=>{const d=new Date(),o={timeZone:L.zone};const tm=d.toLocaleTimeString('en-GB',{...o,hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:true});const hh=+d.toLocaleString('en-GB',{...o,hour:'numeric',hour12:false}),mm=d.getUTCMinutes(),ss=d.getUTCSeconds();
    s.querySelector('#lt').textContent=tm;s.querySelector('#lg').textContent=hh<12?`Good morning, ${L.city}`:hh<18?`Good afternoon, ${L.city}`:`Good evening, ${L.city}`;
    s.querySelector('#lh').style.transform=`rotate(${(hh%12+mm/60)*30}deg)`;s.querySelector('#lm').style.transform=`rotate(${(mm+ss/60)*6}deg)`;s.querySelector('#ls').style.transform=`rotate(${ss*6}deg)`};tick();setInterval(tick,1000)}
  // headings rise in when scrolled to
  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in-view');io.unobserve(e.target)}}),{threshold:.3});
- document.querySelectorAll('section.band h2,.local .lc').forEach(e=>io.observe(e));
+ document.querySelectorAll('section.band h2,.local .lc,.food .dish').forEach(e=>io.observe(e));
  // light cursor trail in the country's style (mouse only)
  if(matchMedia('(pointer:fine)').matches&&!reduce){const col={dubai:'#f2c27a',singapore:'#ff5a6e',malaysia:'#d8ff8a',thailand:'#ffb347'}[key];let lt=0;
   addEventListener('pointermove',e=>{const n=performance.now();if(n-lt<40||e.target.closest('.hero'))return;lt=n;const d=document.createElement('i');d.className='trail';d.style.cssText=`left:${e.clientX}px;top:${e.clientY}px;background:${col}`;document.body.append(d);setTimeout(()=>d.remove(),900)})}
