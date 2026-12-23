@@ -19,8 +19,9 @@ function map(hex,t){hex=hex.toLowerCase();if(hex.length===3)hex=hex.replace(/./g
   if(h>=150&&h<=200)fam='accent';else if(h>=38&&h<=60&&s>.6)fam='gold';else fam=l<.33?'deep':l<.66?'mid':'light';
   const [nh,ns]=t[fam];out=toHex(nh,Math.min(1,ns/100*(fam==='light'?Math.max(.6,s+.2):1)),l)}
  return cache[key]=out}
-const RE=/#([0-9a-fA-F]{6}|[0-9a-fA-F]{3})(?![0-9a-fA-F])/g;
-const swap=(str,t)=>str.replace(RE,(m,h)=>'#'+map(h,t));
+const RE=/#([0-9a-fA-F]{8}|[0-9a-fA-F]{6}|[0-9a-fA-F]{3,4})(?![0-9a-fA-F])/g;
+const RG=/rgba?\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)\s*(,\s*[\d.]+\s*)?\)/g;
+const swap=(str,t)=>str.replace(RE,(m,h)=>h.length===8?'#'+map(h.slice(0,6),t)+h.slice(6):h.length===4?'#'+map(h.slice(0,3),t)+h[3]+h[3]:'#'+map(h,t)).replace(RG,(m,r,g,b,a)=>{const hx=map([r,g,b].map(v=>(+v).toString(16).padStart(2,'0')).join(''),t);return 'rgba('+[0,2,4].map(i=>parseInt(hx.slice(i,i+2),16)).join(',')+(a?a.replace(/^,/,','):',1')+')'});
 const ATTR=['fill','stroke','stop-color','style','color'];
 function paint(el,t){if(el.nodeType!==1||el.closest('#apps'))return;for(const a of ATTR){const v=el.getAttribute(a);if(v&&v.includes('#'))el.setAttribute(a,swap(v,t))}}
 window.applyTheme=async key=>{const t=T[key];if(!t){document.documentElement.classList.remove('thm-wait');return}

@@ -71,7 +71,7 @@ const go=()=>{const v=$('#mv').value/100;$$('#us .u').forEach((g,i)=>{const t=Ma
   g.style.transform=`translate(${ax+(bx-ax)*t}px,${ay+(by-ay)*t-Math.sin(t*Math.PI)*40}px) scale(${1-t*.15})`;g.querySelectorAll('*').forEach(e=>e.setAttribute('fill',t>.6?'#34102f':'#fff1e2'))})};$('#mv').oninput=go;go();
 
 // website restyle
-const P=[['Sunset','#fff1e2','#34102f','#cf7f78'],['Marina','#063b4a','#e4fbf7','#7be3d3'],['Desert','#f2c078','#4a2311','#b3261e'],['Ink','#ffffff','#111111','#111111']];
+const cv_=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();const P=[['This site',cv_('--cream')||'#fff1e2',cv_('--plum')||'#34102f',cv_('--coral')||'#cf7f78'],['Marina','#063b4a','#e4fbf7','#7be3d3'],['Desert','#f2c078','#4a2311','#b3261e'],['Ink','#ffffff','#111111','#111111']];
 const dress=i=>{const s=$('#site').style;s.setProperty('--b',P[i][1]);s.setProperty('--f',P[i][2]);s.setProperty('--a',P[i][3]);$$('#pal button').slice(0,4).forEach((b,k)=>b.setAttribute('aria-pressed',k===i))};
 $('#pal').innerHTML=P.map(p=>`<button type="button">${p[0]}</button>`).join('')+'<button type="button">Flip layout</button>';
 $$('#pal button').forEach((b,i)=>b.onclick=()=>i<4?dress(i):$('#pg').classList.toggle('flip'));dress(0);
