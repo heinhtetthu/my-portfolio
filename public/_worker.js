@@ -47,15 +47,20 @@ Rules:
 - Also give 2 short follow-up questions a recruiter might ask next, phrased as the visitor would ask them (for example "Can he lead a team?").
 NOTES:
 ${n.text}`;
-  const model=env.GEMINI_MODEL||'gemini-flash-latest';
-  const body={systemInstruction:{parts:[{text:sys}]},contents:[...hist,{role:'user',parts:[{text:q}]}],
-    generationConfig:{temperature:.7,maxOutputTokens:1024,responseMimeType:'application/json',responseSchema:{type:'OBJECT',properties:{answer:{type:'STRING'},followups:{type:'ARRAY',items:{type:'STRING'}}},required:['answer']}}};
-  try{
-    const r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`,{method:'POST',headers:{'content-type':'application/json','x-goog-api-key':env.GEMINI_API_KEY},body:JSON.stringify(body)});
-    if(!r.ok)return json({error:'upstream '+r.status},502);
-    const o=await r.json(),txt=(o.candidates?.[0]?.content?.parts||[]).map(p=>p.text||'').join('');
-    const a=JSON.parse(txt);if(!a.answer)return json({error:'empty'},502);
-    return json({answer:String(a.answer).slice(0,900),followups:(a.followups||[]).slice(0,2).map(s=>String(s).slice(0,80))});
-  }catch(e){return json({error:'failed'},502)}
+  // Try models in order; move on if one is busy, missing or slow.
+  const models=[...new Set([env.GEMINI_MODEL,'gemini-2.5-flash','gemini-2.5-flash-lite','gemini-flash-latest'].filter(Boolean))],tried=[];
+  for(const model of models){
+    const gc={temperature:.7,maxOutputTokens:1024,responseMimeType:'application/json',responseSchema:{type:'OBJECT',properties:{answer:{type:'STRING'},followups:{type:'ARRAY',items:{type:'STRING'}}},required:['answer']}};
+    if(/2\.5/.test(model))gc.thinkingConfig={thinkingBudget:0};
+    const body={systemInstruction:{parts:[{text:sys}]},contents:[...hist,{role:'user',parts:[{text:q}]}],generationConfig:gc};
+    try{
+      const r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`,{method:'POST',headers:{'content-type':'application/json','x-goog-api-key':env.GEMINI_API_KEY},body:JSON.stringify(body),signal:AbortSignal.timeout(9000)});
+      if(!r.ok){let m='';try{m=((await r.json()).error||{}).message||''}catch(e){}tried.push(model+' '+r.status+' '+m.slice(0,120));continue}
+      const o=await r.json(),txt=(o.candidates?.[0]?.content?.parts||[]).filter(p=>!p.thought).map(p=>p.text||'').join('');
+      const a=JSON.parse(txt);if(!a.answer){tried.push(model+' empty');continue}
+      return json({answer:String(a.answer).slice(0,900),followups:(a.followups||[]).slice(0,2).map(s=>String(s).slice(0,80)),model});
+    }catch(e){tried.push(model+' '+(e.name||'error'))}
+  }
+  return json({error:'all models failed',tried},502);
 }
 export default{async fetch(req,env){const u=new URL(req.url);if(u.pathname==='/api/chat')return chat(req,env);return env.ASSETS.fetch(req)}};
