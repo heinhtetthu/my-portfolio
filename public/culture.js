@@ -255,14 +255,14 @@ window.startCulture=function(key){const S=SCENES[key],L=LOCAL[key];if(!S)return;
  // local section after the facts band
  const f=document.querySelector('.facts');if(f&&!document.getElementById('local')){const s=document.createElement('section');s.className='band day local';s.id='local';
   s.innerHTML=`<div class="in"><h2><svg class="mi" viewBox="0 0 24 24" aria-hidden="true">${ICON[key]}</svg>${L.title}</h2><p class="lead">${L.lead}</p><div class="lgrid">
-  <div class="lc clock"><small>Time in ${L.city} now</small><b id="lt">--:--</b><span id="lg"></span><div class="dial"><i id="lh"></i><i id="lm"></i></div></div>
+  <div class="lc clock"><small>Time in ${L.city} now</small><b id="lt">--:--</b><span id="lg"></span><div class="dial"><i id="lh"></i><i id="lm"></i><i id="ls"></i></div></div>
   <button type="button" class="lc words"><small>Say it like a local · tap</small><b id="lw"></b><span id="lwm"></span><em id="lwd"></em></button>
   <div class="lc ties"><small>My link to ${key==='dubai'?'the UAE':key[0].toUpperCase()+key.slice(1)}</small><ul>${L.ties.map(t=>`<li>${t}</li>`).join('')}</ul></div></div></div>`;
   f.after(s);let wi=0;const W=()=>{const [a,b]=L.words[wi];s.querySelector('#lw').textContent=a;s.querySelector('#lwm').textContent=b;s.querySelector('#lwd').innerHTML=L.words.map((_,i)=>`<i class="${i===wi?'on':''}"></i>`).join('')};W();
   s.querySelector('.words').onclick=e=>{wi=(wi+1)%L.words.length;const b=e.currentTarget;b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop');W()};
-  const tick=()=>{const d=new Date(),o={timeZone:L.zone};const tm=d.toLocaleTimeString('en-GB',{...o,hour:'2-digit',minute:'2-digit',hour12:true});const hh=+d.toLocaleString('en-GB',{...o,hour:'numeric',hour12:false}),mm=d.getUTCMinutes();
+  const tick=()=>{const d=new Date(),o={timeZone:L.zone};const tm=d.toLocaleTimeString('en-GB',{...o,hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:true});const hh=+d.toLocaleString('en-GB',{...o,hour:'numeric',hour12:false}),mm=d.getUTCMinutes(),ss=d.getUTCSeconds();
    s.querySelector('#lt').textContent=tm;s.querySelector('#lg').textContent=hh<12?`Good morning, ${L.city}`:hh<18?`Good afternoon, ${L.city}`:`Good evening, ${L.city}`;
-   s.querySelector('#lh').style.transform=`rotate(${(hh%12+mm/60)*30}deg)`;s.querySelector('#lm').style.transform=`rotate(${mm*6}deg)`};tick();setInterval(tick,15000)}
+   s.querySelector('#lh').style.transform=`rotate(${(hh%12+mm/60)*30}deg)`;s.querySelector('#lm').style.transform=`rotate(${(mm+ss/60)*6}deg)`;s.querySelector('#ls').style.transform=`rotate(${ss*6}deg)`};tick();setInterval(tick,1000)}
  // headings rise in when scrolled to
  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in-view');io.unobserve(e.target)}}),{threshold:.3});
  document.querySelectorAll('section.band h2,.local .lc').forEach(e=>io.observe(e));

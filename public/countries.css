@@ -100,3 +100,4 @@ html.culture section.band>.in{position:relative;z-index:1}
 @keyframes spin{to{transform:rotate(360deg)}}
 @media (max-width:760px){html.culture section.band::before{width:220px;height:220px}}
 @media (prefers-reduced-motion:reduce){html.culture section.band::before{animation:none}}
+.local .dial i#ls{height:26px;width:1.5px;margin-left:-.75px;background:var(--coral);transition:none}.local .clock b{font-variant-numeric:tabular-nums}

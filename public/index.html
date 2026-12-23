@@ -9,7 +9,7 @@
 <meta property="og:description" content="An interactive portfolio: light up the skyline, solve a support ticket, see my projects.">
 <meta property="og:image" content="https://heinhtetthu.pages.dev/img/allen.jpg">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Urbanist:wght@500;600&display=swap">
-<link rel="stylesheet" href="/style.css"><style>html.thm-wait body{visibility:hidden}</style><script>document.documentElement.classList.add("thm-wait");setTimeout(()=>document.documentElement.classList.remove("thm-wait"),3000)</script><link rel="stylesheet" href="/countries.css"><script src="/theme.js"></script>
+<link rel="stylesheet" href="/style.css"><style>html.thm-wait{background:var(--boot,#0d1a37)}html.thm-wait body{visibility:hidden;background:none}</style><script>(()=>{const d=document.documentElement,s=(location.pathname.split("/")[1]||new URLSearchParams(location.search).get("for")||"").toLowerCase();d.classList.add("thm-wait");d.style.setProperty("--boot",{dubai:"#3a4a70",singapore:"#0b1022",malaysia:"#082024",thailand:"#1a0c24"}[s]||"#0d1a37");setTimeout(()=>d.classList.remove("thm-wait"),3000)})()</script><link rel="stylesheet" href="/countries.css"><script src="/theme.js"></script>
 </head>
 <body>
 <nav id="nav"><b>Allen</b><a href="#skills">Skills</a><a href="#ask">Ask me</a><a href="#projects">Projects</a><a href="#apps">Apps</a><a href="#career">Career</a><a href="#certificates">Certificates</a><a class="keep" href="#contact">Contact</a><i id="bar"></i></nav>
@@ -89,6 +89,8 @@
 <svg viewBox="0 0 1600 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path d="M0 300V190h90v-40h70v70h80v-60h60v70h90V130l44-34v134h60v-50h80v60h60V170h14v-50h12V70h9V20h4V0h4v20h4v50h9v50h12v50h14v60h70v-90h110v90h90v-60h70v40h50V90c70 40 104 100 100 140h80v-60h70v-40h60v90H1600V300z" fill="#150820"/><g id="lights" fill="#efd2a6"></g></svg></section>
 <footer><div class="in"><span>Hein Htet Thu (Allen)</span><a href="#top">Back to the skyline</a></div></footer>
 <dialog id="doc" aria-labelledby="dt"><div class="dh"><b id="dt">Resume</b><a class="btn alt" id="dl" hidden>Download PDF</a><button type="button" id="dx">Close</button></div><iframe id="df" title="Document"></iframe></dialog>
+<button type="button" id="totop" aria-label="Back to top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+<script>(()=>{const b=document.getElementById("totop");addEventListener("scroll",()=>b.classList.toggle("show",scrollY>500),{passive:true});b.onclick=()=>scrollTo({top:0,behavior:"smooth"})})()</script>
 <script src="/skyline.js"></script><script src="/boot.js"></script>
 </body>
 </html>
