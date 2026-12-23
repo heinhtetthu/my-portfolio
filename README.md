@@ -22,12 +22,10 @@ The token stays in your browser only. If you lose a device, delete the token on 
 
 ## Deploy setup (one time)
 
-Add two repository secrets under **Settings > Secrets and variables > Actions**:
+1. In Cloudflare, go to **My Profile > API Tokens > Create Token > Create Custom Token**. Give it **Account > Cloudflare Pages > Edit** only, then create it and copy it.
+2. In this repo, go to **Settings > Secrets and variables > Actions > New repository secret**. Name: `CLOUDFLARE_API_TOKEN`, value: the token.
 
-| Name | Value |
-| --- | --- |
-| `CLOUDFLARE_API_TOKEN` | A Cloudflare API token with **Account > Cloudflare Pages > Edit** |
-| `CLOUDFLARE_ACCOUNT_ID` | Your Cloudflare account ID (Workers & Pages overview, right side) |
+The account ID is already saved as the repository variable `CLOUDFLARE_ACCOUNT_ID`.
 
 ## Folder map
 
