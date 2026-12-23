@@ -14,7 +14,7 @@ const pf=d.profile=d.profile||{};
 ['heroText','contactText'].forEach(k=>{if(P[k])pf[k]=P[k]});if(P.phone){pf.phone=P.phone;pf.phoneDisplay=P.phoneDisplay||P.phone}
 const tok={...pf,...P,phoneDisplay:pf.phoneDisplay||pf.phone||''};
 const fill=o=>{for(const k in o){const v=o[k];if(typeof v==='string')o[k]=v.replace(/\{(\w+)\}/g,(m,n)=>tok[n]!=null&&typeof tok[n]!=='object'?tok[n]:m);else if(v&&typeof v==='object'&&k!=='places')fill(v)}};fill(d);
-if(P.skyline==='globe')await new Promise(ok=>{const e=document.createElement('script');e.src='/globe.js?v='+(d.version||1);e.onload=()=>{startGlobe(PL.filter(x=>x.slug));ok()};e.onerror=ok;document.head.append(e)});
+if(P.skyline==='globe')await new Promise(ok=>{const e=document.createElement('script');e.src='/globe.js?v='+(d.version||1);e.onload=()=>{startGlobe(PL.filter(x=>x.slug),d.travel||[]);ok()};e.onerror=ok;document.head.append(e)});
 else if(window.applySkyline)applySkyline(P.skyline||'neutral');
 if(window.applyTheme)await applyTheme(P.theme||'');
 if(P.slug&&['dubai','singapore','malaysia','thailand'].includes(P.theme))await new Promise(ok=>{const e=document.createElement('script');e.src='/culture.js?v='+(d.version||1);e.onload=()=>{try{startCulture(P.theme)}catch(x){console.error(x)}ok()};e.onerror=ok;document.head.append(e)});

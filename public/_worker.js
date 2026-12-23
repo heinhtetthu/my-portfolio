@@ -17,6 +17,7 @@ async function notes(env,origin){
   L.push('STORIES:');(d.more?.cards||[]).forEach(c=>L.push(`- ${c.title}: ${c.text}`));
   L.push('CERTIFICATES:');(d.certificates?.list||[]).forEach(c=>L.push(`- ${c.name}, ${c.issuer}${c.date?', '+c.date:''}. ${c.note||''}`));
   L.push('APPS HE BUILT (screens on the site are mock-ups):');(d.apps||[]).forEach(a=>L.push(`- ${a.name}: ${a.tagline}. ${(a.bullets||[]).join(' ')} Built with ${(a.tech||[]).join(', ')}.`));
+  L.push('BORN AND RAISED IN YANGON, MYANMAR. COUNTRIES HE HAS BEEN TO (transit = airport transit only; he has never been anywhere else, including Dubai):');(d.travel||[]).forEach(t=>L.push(`- ${t.country}${/^y/i.test(t.transit||'')?' (airport transit only)':''}: ${(t.cities||[]).map(c=>String(c).split('|')[0].trim()).join(', ')}`));
   L.push('ANSWERS ALLEN HAS WRITTEN HIMSELF:');(d.chat?.qa||[]).forEach(q=>{if(!/\{/.test(q.answer))L.push('- '+q.answer)});
   if(resume)L.push('RESUME TEXT:\n'+resume);
   notesCache={text:L.join('\n'),places:d.places?.list||[],phone:p.phoneDisplay||p.phone};notesAt=Date.now();return notesCache;
@@ -88,17 +89,19 @@ const MODES={
   write:'Write the piece Allen asked for (cover letter, essay, statement, application answer, email, LinkedIn post or bio) in his voice. Use real examples and numbers from the notes. Use the length and format he asks for; if he gives none, keep it tight. Plain text with short paragraphs; simple markdown lists only if they help.',
   tech:'Help Allen as a senior IT colleague with a technical question. You may use general technical knowledge here. Give clear, correct, practical steps and say when something depends on the setup. Where his own experience is relevant, connect it.',
   coach:'Act as Allen\'s interview coach. Give a strong model answer in his voice from his real experience, then 2 or 3 short tips, and one likely follow-up question the interviewer might ask.'};
+const TONES={friendly:'Friendly and warm, like talking to a nice colleague.',professional:'Polished and professional, suitable for recruiters and hiring managers.',confident:'Confident and assured. Lead with results and numbers, no hedging.',warm:'Warm, personal and humble, with a bit of heart.',witty:'Light and witty, with a touch of geeky humour, but still useful.',formal:'Formal and respectful, suitable for official letters and applications.',concise:'As short as possible. Only what matters.'};
 async function ask(req,env){const id=await who(req);if(!id)return json({error:'Sign in as Allen to use this.'},401);
   if(!env.GEMINI_API_KEY)return json({error:'The Gemini key is missing on Cloudflare.'},503);
   const now=Date.now(),h=(meHits.get(id)||[]).filter(t=>now-t<3600000);if(h.length>=120)return json({error:'That\'s a lot of questions this hour. Try again in a bit.'},429);h.push(now);meHits.set(id,h);
   let b;try{b=await req.json()}catch(e){return json({error:'bad'},400)}
-  const q=String(b.q||'').slice(0,6000).trim();if(!q)return json({error:'empty'},400);const mode=MODES[b.mode]?b.mode:'me';
+  const q=String(b.q||'').slice(0,6000).trim();if(!q)return json({error:'empty'},400);const mode=MODES[b.mode]?b.mode:'me';const tone=TONES[b.tone]?b.tone:'friendly';
   const hist=(Array.isArray(b.history)?b.history:[]).slice(-12).map(m=>({role:m.me?'user':'model',parts:[{text:String(m.t||'').slice(0,6000)}]}));
   const [k,n]=await Promise.all([env.KB?env.KB.get('kb'):'',notes(env,new URL(req.url).origin)]);
   const today=new Date().toISOString().slice(0,10);
   const sys=`You are "Ask Allen", the private AI clone of Allen (Hein Htet Thu). Only Allen talks to you, inside his own admin portal. He uses you to answer questions about himself (personal, professional, skills, fun facts), and to prepare job applications, interview answers, essays and replies to people, so he doesn't have to write them himself. Today is ${today}.
 How to work:
 - ${MODES[mode]}
+- Tone: ${TONES[tone]}
 - Facts about Allen come ONLY from the KNOWLEDGE BASE and SITE NOTES below. The knowledge base wins if they differ. Never invent jobs, titles, employers, dates, numbers, certificates, places, people or skills.
 - If a fact you need is missing, still give the best answer you can without it, and add one short line at the end starting "Missing from my notes:" naming exactly what to add, so Allen can add it.
 - Things listed as not done yet are not done. Be honest about them and point to the closest real experience.

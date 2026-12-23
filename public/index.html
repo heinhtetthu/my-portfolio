@@ -92,6 +92,7 @@
 <button type="button" id="totop" aria-label="Back to top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
 <script>(()=>{const b=document.getElementById("totop");addEventListener("scroll",()=>b.classList.toggle("show",scrollY>500),{passive:true});b.onclick=()=>scrollTo({top:0,behavior:"smooth"})})()</script>
 <script>document.querySelectorAll(".skseg button").forEach(b=>b.onclick=()=>{document.querySelector(".skw").classList.toggle("vm",b.dataset.v==="m");document.querySelectorAll(".skseg button").forEach(x=>x.setAttribute("aria-pressed",x===b))})</script>
+<script>(()=>{const f=document.querySelector(".facts");if(!f)return;f.addEventListener("pointermove",e=>{const r=f.getBoundingClientRect();f.style.setProperty("--fx",e.clientX-r.left+"px");f.style.setProperty("--fy",e.clientY-r.top+"px");f.style.setProperty("--fo",1)});f.addEventListener("pointerleave",()=>f.style.setProperty("--fo",0))})()</script>
 <script src="/skyline.js"></script><script src="/boot.js"></script>
 </body>
 </html>
