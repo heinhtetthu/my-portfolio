@@ -585,7 +585,7 @@
    },
    {
     "title": "Thailand, my second home",
-    "text": "Born and raised in Yangon. Thailand is my second home: Bangkok, Chiang Mai and Pattaya, many times, especially in 2026. I just spent over two weeks across Malaysia (KL, Cameron Highlands, Genting, Melaka, Johor). I've also been to Singapore, Bali, South Korea (Seoul, Gwangju, Busan, Jeju), Spain (Madrid) and the UK (London, Oxford, Thame, Postcombe)."
+    "text": "I'm from Yangon. Thailand is my second home: Bangkok, Chiang Mai and Pattaya, many times, especially in 2026. I just spent over two weeks across Malaysia (KL, Cameron Highlands, Genting, Melaka, Johor). I've also been to Singapore, Bali, South Korea (Seoul, Gwangju, Busan, Jeju), Spain (Madrid) and the UK (London, Oxford)."
    },
    {
     "title": "Leading since uni",
@@ -1115,7 +1115,7 @@
   "qa": [
    {
     "match": "been to|visited|countries (have|has)|which countries|where have (you|he) been|born|grew up|hometown|where (are|is) (you|he) from|bali|indonesia|second home|cameron|genting|melaka|johor|chiang mai|pattaya|gwangju|jeju|busan|seoul",
-    "answer": "Born and raised in Yangon, Myanmar. I've been to 9 countries: Thailand (my second home: Bangkok, Chiang Mai, Pattaya), Malaysia (KL, Cameron Highlands, Genting, Melaka, Johor), Singapore, Bali in Indonesia, South Korea (Seoul, Gwangju, Busan, Jeju), Spain and the UK, plus airport transits in Qatar and China. Not Dubai yet, but it's on my list.",
+    "answer": "I'm from Yangon, Myanmar. I've travelled to Thailand (my second home: Bangkok, Chiang Mai, Pattaya), Malaysia (KL, Cameron Highlands, Genting, Melaka, Johor), Singapore, Bali in Indonesia, South Korea (Seoul, Gwangju, Busan, Jeju), Spain and the UK. Not Dubai yet, but it's on my list.",
     "followups": [
      "Where is he looking to work?",
      "Has he worked with international teams?"
