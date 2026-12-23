@@ -54,7 +54,7 @@ ${n.text}`;
     if(lvl)gc.thinkingConfig={thinkingLevel:lvl};
     const body={systemInstruction:{parts:[{text:sys}]},contents:[...hist,{role:'user',parts:[{text:q}]}],generationConfig:gc};
     try{
-      const r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`,{method:'POST',headers:{'content-type':'application/json','x-goog-api-key':env.GEMINI_API_KEY},body:JSON.stringify(body),signal:AbortSignal.timeout(9000)});
+      const r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`,{method:'POST',headers:{'content-type':'application/json','x-goog-api-key':env.GEMINI_API_KEY},body:JSON.stringify(body),signal:AbortSignal.timeout(tried.length?9000:5000)});
       if(!r.ok){let m='';try{m=((await r.json()).error||{}).message||''}catch(e){}tried.push(model+' '+r.status+' '+m.slice(0,200));continue}
       const o=await r.json(),txt=(o.candidates?.[0]?.content?.parts||[]).filter(p=>!p.thought).map(p=>p.text||'').join('');
       const a=JSON.parse(txt);if(!a.answer){tried.push(model+' empty');continue}
