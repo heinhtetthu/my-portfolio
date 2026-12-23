@@ -4,10 +4,10 @@
 const T=window.THEMES={
  dusk:null, // the original plum sunset
  nova:{name:'Night globe',deep:[222,62],mid:[210,58],light:[214,36],accent:[186,88],gold:[46,95]},
- dubai:{name:'Desert luxe',deep:[208,48],mid:[30,52],light:[38,52],accent:[174,58],gold:[40,82]},
- singapore:{name:'Neon city',deep:[236,42],mid:[322,55],light:[205,28],accent:[180,92],gold:[52,96]},
- malaysia:{name:'Rainforest',deep:[156,46],mid:[96,30],light:[50,52],accent:[38,86],gold:[14,72]},
- thailand:{name:'Temple red and gold',deep:[352,58],mid:[28,68],light:[42,70],accent:[44,92],gold:[45,95]}
+ dubai:{name:'Desert calm',deep:[205,28],mid:[30,38],light:[36,38],accent:[36,72],gold:[38,75]},
+ singapore:{name:'Lion city',deep:[222,32],mid:[352,55],light:[220,16],accent:[354,74],gold:[45,80]},
+ malaysia:{name:'Rainforest calm',deep:[162,34],mid:[150,22],light:[46,34],accent:[44,86],gold:[44,88]},
+ thailand:{name:'Bangkok warm',deep:[348,36],mid:[22,48],light:[32,40],accent:[40,84],gold:[42,88]}
 };
 const toHsl=h=>{let r=parseInt(h.slice(0,2),16)/255,g=parseInt(h.slice(2,4),16)/255,b=parseInt(h.slice(4,6),16)/255;const mx=Math.max(r,g,b),mn=Math.min(r,g,b),l=(mx+mn)/2;let s=0,hu=0;
  if(mx!==mn){const d=mx-mn;s=l>.5?d/(2-mx-mn):d/(mx+mn);hu=mx===r?(g-b)/d+(g<b?6:0):mx===g?(b-r)/d+2:(r-g)/d+4;hu*=60}return [hu,s,l]};
@@ -30,7 +30,7 @@ window.applyTheme=async key=>{const t=T[key];if(!t){document.documentElement.cla
  document.querySelectorAll('*').forEach(e=>paint(e,t));
  new MutationObserver(ms=>{for(const m of ms){if(m.type==='attributes')continue;m.addedNodes.forEach(n=>{if(n.nodeType===1){paint(n,t);n.querySelectorAll&&n.querySelectorAll('*').forEach(e=>paint(e,t))}})}}).observe(document.body,{childList:true,subtree:true});
  const mc=document.querySelector('meta[name="theme-color"]');if(mc)mc.content=swap(mc.content,t);
- const F={dubai:'Marcellus',singapore:'Space+Grotesk:wght@400;500;600',malaysia:'Fraunces:opsz,wght@9..144,600',thailand:'Prompt:wght@500'}[key];
+ const F={dubai:'DM+Serif+Display',singapore:'Space+Grotesk:wght@500;600',malaysia:'Plus+Jakarta+Sans:wght@600;700',thailand:'Prompt:wght@500;600'}[key];
  if(F){const l=document.createElement('link');l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family='+F+'&display=swap';document.head.append(l)}
  document.documentElement.dataset.theme=key;document.documentElement.classList.remove('thm-wait')};
 })();

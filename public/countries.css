@@ -1,107 +1,52 @@
-/* Per-country designs. Colours come from theme.js (var(--...) only here); this file changes layout, type and shapes. */
-html[data-theme] .band{position:relative}
-html[data-theme] .band>.in{position:relative;z-index:1}
-html[data-theme] .band::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.07;background:currentColor;-webkit-mask-size:var(--ps,64px);mask-size:var(--ps,64px)}
-html[data-theme="nova"] .band::before,html[data-theme="dusk"] .band::before{display:none}
+/* Country pages: same clean sections as the main site. Each country only changes the hero layout,
+   the heading font and the colours (from theme.js). No patterns, no ornaments. */
 
-/* ---------- DUBAI: light desert luxe. Sand pages, centred serif headings, arches, gold hairlines ---------- */
-html[data-theme="dubai"] body{background:var(--cream)}
-html[data-theme="dubai"] h1,html[data-theme="dubai"] h2,html[data-theme="dubai"] h3{font-family:Marcellus,serif;font-weight:400;letter-spacing:.02em}
-html[data-theme="dubai"] nav{justify-content:center}html[data-theme="dubai"] nav>b{position:absolute;left:max(5vw,18px);font-family:Marcellus,serif;letter-spacing:.2em;text-transform:uppercase}
-html[data-theme="dubai"] nav.solid{background:var(--cream);color:var(--plum);box-shadow:0 1px 0 var(--coral)}
-html[data-theme="dubai"] .hero .copy{text-align:center;display:flex;flex-direction:column;align-items:center}
-html[data-theme="dubai"] .hero .copy h1{text-transform:uppercase;letter-spacing:.12em;font-size:clamp(40px,6.4vw,84px)}
-html[data-theme="dubai"] .hero .copy p{margin-inline:auto;text-align:center}
-html[data-theme="dubai"] .hero .row{justify-content:center}
-html[data-theme="dubai"] .btn{border-radius:2px;letter-spacing:.08em;text-transform:uppercase;font-size:14px;border:1px solid currentColor}
-html[data-theme="dubai"] .band,html[data-theme="dubai"] .band.day,html[data-theme="dubai"] #career{background:var(--cream)!important;color:var(--plum)}
-html[data-theme="dubai"] .band:nth-of-type(even){background:var(--peach)!important}
-html[data-theme="dubai"] .band.end{background:linear-gradient(var(--peach),var(--coral))!important}
-html[data-theme="dubai"] .band h2{text-align:center;margin-inline:auto}
-html[data-theme="dubai"] .band h2+p,html[data-theme="dubai"] .chead p{margin-inline:auto;text-align:center}
-html[data-theme="dubai"] .band h2::after{content:"";display:block;width:140px;height:14px;margin:16px auto 0;background:linear-gradient(var(--coral),var(--coral)) center/100% 1px no-repeat,radial-gradient(circle 5px,var(--coral) 98%,#0000) center/14px 14px no-repeat}
-html[data-theme="dubai"] .ask{grid-template-columns:1fr!important;text-align:center}html[data-theme="dubai"] .ask .sugg{justify-content:center}
-html[data-theme="dubai"] .ask .chat{max-width:760px;margin:auto;width:100%;text-align:left}
-html[data-theme="dubai"] .chead{text-align:center;justify-content:center}
-html[data-theme="dubai"] .way,html[data-theme="dubai"] .ed{border-radius:140px 140px 4px 4px/80px 80px 4px 4px;padding-top:40px;text-align:center;border:1px solid var(--coral);background:#fff}
-html[data-theme="dubai"] .chat,html[data-theme="dubai"] .skm,html[data-theme="dubai"] .tl-det{border-radius:90px 90px 6px 6px/50px 50px 6px 6px}
-html[data-theme="dubai"] .facts{background:var(--plum);color:var(--cream);border-block:1px solid var(--coral)}html[data-theme="dubai"] .facts .in>div{text-align:center;border-left:1px solid #ffffff33}html[data-theme="dubai"] .facts .in>div:first-child{border:0}
-html[data-theme="dubai"] .facts b{font-family:Marcellus,serif;font-weight:400}
-html[data-theme="dubai"] #projects .dz button,html[data-theme="dubai"] #projects .dots button{border-color:var(--coral);color:var(--plum)}
-html[data-theme="dubai"] .cpanel{background:#fff;border-color:var(--coral)}
-html[data-theme="dubai"] footer{background:var(--plum);text-align:center}
+/* shared: hero becomes a clean layout with the skyline inside a rounded picture card */
+html[data-theme]:not([data-theme="nova"]):not([data-theme="dusk"]) .hero{height:auto;max-height:none;min-height:min(100svh,920px);display:grid;gap:28px clamp(24px,4vw,64px);padding:clamp(96px,14vh,140px) max(5vw,18px) 48px;overflow:visible}
+html[data-theme]:not([data-theme="nova"]):not([data-theme="dusk"]) .hero .night,html[data-theme]:not([data-theme="nova"]):not([data-theme="dusk"]) .hero .hint{display:none}
+html[data-theme]:not([data-theme="nova"]):not([data-theme="dusk"]) .hero svg{position:relative;inset:auto;width:100%;height:clamp(280px,48vh,520px);clip-path:inset(0 round 28px);box-shadow:0 30px 60px -30px #0008}
+html[data-theme]:not([data-theme="nova"]):not([data-theme="dusk"]) .hero .copy{display:contents}
+html[data-theme]:not([data-theme="nova"]):not([data-theme="dusk"]) .hero h1{margin:0;line-height:.95}
+html[data-theme]:not([data-theme="nova"]):not([data-theme="dusk"]) .hero .copy p{margin:0;max-width:44ch}
+html[data-theme]:not([data-theme="nova"]):not([data-theme="dusk"]) .hero .row{margin:0}
 
-/* ---------- SINGAPORE: dark neon city. All dark, glass cards, numbered sections, mono kickers ---------- */
-html[data-theme="singapore"]{--ps:44px}
-html[data-theme="singapore"] body{background:var(--plum);counter-reset:sec}
+/* DUBAI: light editorial. Big name left, intro right, wide picture below */
+html[data-theme="dubai"] h1,html[data-theme="dubai"] h2,html[data-theme="dubai"] h3{font-family:"DM Serif Display",serif;font-weight:400;letter-spacing:-.01em}
+html[data-theme="dubai"] .hero{background:var(--cream);color:var(--plum);grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);grid-template-areas:"n p" "n b" "s s";align-items:end}
+html[data-theme="dubai"] .hero h1{grid-area:n;font-size:clamp(56px,8.4vw,128px)}
+html[data-theme="dubai"] .hero .copy p{grid-area:p}html[data-theme="dubai"] .hero .row{grid-area:b}html[data-theme="dubai"] .hero svg{grid-area:s}
+
+/* SINGAPORE: dark and crisp. Text left, tall picture right */
 html[data-theme="singapore"] h1,html[data-theme="singapore"] h2,html[data-theme="singapore"] h3{font-family:"Space Grotesk",sans-serif;letter-spacing:-.03em}
-html[data-theme="singapore"] .band::before{-webkit-mask-image:linear-gradient(#000 1px,#0000 1px),linear-gradient(90deg,#000 1px,#0000 1px);mask-image:linear-gradient(#000 1px,#0000 1px),linear-gradient(90deg,#000 1px,#0000 1px);-webkit-mask-size:44px 44px;mask-size:44px 44px;opacity:.08}
-html[data-theme="singapore"] .band,html[data-theme="singapore"] .band.day,html[data-theme="singapore"] #career{background:var(--plum)!important;color:var(--cream);border-top:1px solid color-mix(in srgb,var(--mint) 30%,transparent)}
-html[data-theme="singapore"] .band h2{counter-increment:sec;font-size:clamp(40px,6vw,76px);text-transform:lowercase}
-html[data-theme="singapore"] .band h2::before{content:"0" counter(sec) " /";display:block;font:500 14px/1 ui-monospace,Menlo,monospace;letter-spacing:.2em;color:var(--mint);margin-bottom:14px;text-transform:uppercase}
-html[data-theme="singapore"] .hero .copy{display:flex;flex-direction:column;align-items:flex-end;text-align:right}
-html[data-theme="singapore"] .hero .copy p{text-align:right}
-html[data-theme="singapore"] .hero .copy h1{font-size:clamp(52px,8vw,120px);line-height:.9;text-transform:lowercase;background:linear-gradient(90deg,var(--cream),var(--mint));-webkit-background-clip:text;background-clip:text;color:transparent}
-html[data-theme="singapore"] .way,html[data-theme="singapore"] .chat,html[data-theme="singapore"] .skm,html[data-theme="singapore"] .skdet,html[data-theme="singapore"] .st,html[data-theme="singapore"] .ed,html[data-theme="singapore"] .tl-det{border-radius:4px;background:color-mix(in srgb,var(--wine) 70%,transparent)!important;color:var(--cream)!important;backdrop-filter:blur(10px);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--mint) 50%,transparent),0 0 40px color-mix(in srgb,var(--mint) 12%,transparent)}
-html[data-theme="singapore"] .way a,html[data-theme="singapore"] .skdet *,html[data-theme="singapore"] .ed *{color:var(--cream)}
-html[data-theme="singapore"] .btn,html[data-theme="singapore"] button{border-radius:3px}
-html[data-theme="singapore"] .btn{background:transparent;color:var(--mint);box-shadow:inset 0 0 0 1.5px var(--mint);font-family:ui-monospace,Menlo,monospace;text-transform:uppercase;font-size:14px;letter-spacing:.1em}
-html[data-theme="singapore"] .btn:hover{background:var(--mint);color:var(--plum);box-shadow:0 0 28px var(--mint)}
-html[data-theme="singapore"] .facts{background:transparent;color:var(--cream);border-block:1px solid color-mix(in srgb,var(--mint) 40%,transparent)}html[data-theme="singapore"] .facts b{color:var(--mint);font-family:"Space Grotesk",sans-serif}
-html[data-theme="singapore"] nav.solid{background:color-mix(in srgb,var(--plum) 80%,transparent);backdrop-filter:blur(12px);box-shadow:0 1px 0 color-mix(in srgb,var(--mint) 40%,transparent)}
-html[data-theme="singapore"] .sk,html[data-theme="singapore"] .lvt,html[data-theme="singapore"] .sktabs button{border-radius:3px}
+html[data-theme="singapore"] .hero{background:var(--plum);color:var(--cream);grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);grid-template-rows:1fr auto auto 1fr;grid-template-areas:". s" "n s" "p s" "b s";align-content:center}
+html[data-theme="singapore"] .hero h1{grid-area:n;font-size:clamp(52px,6.6vw,104px)}
+html[data-theme="singapore"] .hero .copy p{grid-area:p}html[data-theme="singapore"] .hero .row{grid-area:b;align-self:start}
+html[data-theme="singapore"] .hero svg{grid-area:s;height:clamp(380px,70vh,680px)}
 
-/* ---------- MALAYSIA: light rainforest journal. Cream pages, big soft serif, leaf cards, hero card ---------- */
-html[data-theme="malaysia"]{--ps:60px}
-html[data-theme="malaysia"] body{background:var(--cream)}
-html[data-theme="malaysia"] h1,html[data-theme="malaysia"] h2,html[data-theme="malaysia"] h3{font-family:Fraunces,serif;font-weight:600;letter-spacing:-.02em}
-html[data-theme="malaysia"] .band::before{-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 60'%3E%3Cpath d='M30 8C42 20 42 32 30 46C18 32 18 20 30 8zM30 14V44' fill='none' stroke='%23000' stroke-width='1.4'/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 60'%3E%3Cpath d='M30 8C42 20 42 32 30 46C18 32 18 20 30 8zM30 14V44' fill='none' stroke='%23000' stroke-width='1.4'/%3E%3C/svg%3E");opacity:.06}
-html[data-theme="malaysia"] .hero .copy{position:absolute;left:max(4vw,14px);bottom:70px;top:auto;max-width:520px;margin:0;padding:30px 32px;background:color-mix(in srgb,var(--cream) 92%,transparent);color:var(--plum);border-radius:40px 8px 40px 8px;box-shadow:0 30px 60px #0004;backdrop-filter:blur(8px)}
-html[data-theme="malaysia"] .hero .copy h1{font-size:clamp(38px,4.6vw,62px)}html[data-theme="malaysia"] .hero .copy p{margin:12px 0 18px}
-html[data-theme="malaysia"] .hero .btn{background:var(--plum);color:var(--cream)}html[data-theme="malaysia"] .hero .btn.alt{background:transparent;color:var(--plum);box-shadow:inset 0 0 0 2px var(--plum)}
-html[data-theme="malaysia"] .band.day,html[data-theme="malaysia"] #career{background:var(--cream)!important}
-html[data-theme="malaysia"] .band:not(.day):not(.end){background:var(--plum);border-radius:56px 56px 0 0;margin-top:-40px}
-html[data-theme="malaysia"] .band.day{border-radius:56px 56px 0 0;margin-top:-40px}
-html[data-theme="malaysia"] .band h2{font-size:clamp(40px,5.6vw,72px);font-style:italic;font-weight:500}
-html[data-theme="malaysia"] .band h2::after{content:"";display:block;width:80px;height:14px;margin-top:12px;background:var(--mint);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 14'%3E%3Cpath d='M0 7Q20 0 40 7T80 7' fill='none' stroke='%23000' stroke-width='3'/%3E%3C/svg%3E");mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 14'%3E%3Cpath d='M0 7Q20 0 40 7T80 7' fill='none' stroke='%23000' stroke-width='3'/%3E%3C/svg%3E")}
-html[data-theme="malaysia"] .way,html[data-theme="malaysia"] .chat,html[data-theme="malaysia"] .skm,html[data-theme="malaysia"] .skdet,html[data-theme="malaysia"] .st,html[data-theme="malaysia"] .ed,html[data-theme="malaysia"] .tl-det{border-radius:44px 8px 44px 8px}
-html[data-theme="malaysia"] .btn{border-radius:22px 4px 22px 4px}
-html[data-theme="malaysia"] .facts{background:var(--mint);color:var(--plum)}html[data-theme="malaysia"] .facts b{font-family:Fraunces,serif;font-style:italic}
-html[data-theme="malaysia"] nav.solid{background:var(--cream);color:var(--plum);box-shadow:0 2px 20px #0002}
-@media (max-width:760px){html[data-theme="malaysia"] .hero .copy{left:12px;right:12px;bottom:auto;top:76px;padding:22px}}
+/* MALAYSIA: light and centred. Name, intro and buttons centred, wide picture below */
+html[data-theme="malaysia"] h1,html[data-theme="malaysia"] h2,html[data-theme="malaysia"] h3{font-family:"Plus Jakarta Sans",sans-serif;font-weight:700;letter-spacing:-.03em}
+html[data-theme="malaysia"] .hero{background:var(--cream);color:var(--plum);grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center}
+html[data-theme="malaysia"] .hero h1{font-size:clamp(52px,7.6vw,112px)}
+html[data-theme="malaysia"] .hero .copy p{margin-inline:auto}html[data-theme="malaysia"] .hero .row{justify-content:center}
 
-/* ---------- THAILAND: temple red and gold. Centred, ornaments, double gold frames, roof edges ---------- */
-html[data-theme="thailand"]{--ps:48px}
-html[data-theme="thailand"] h1,html[data-theme="thailand"] h2,html[data-theme="thailand"] h3{font-family:Prompt,sans-serif;font-weight:500}
-html[data-theme="thailand"] .band::before{-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath d='M24 4L44 24L24 44L4 24z M24 14L34 24L24 34L14 24z' fill='none' stroke='%23000' stroke-width='1.5'/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath d='M24 4L44 24L24 44L4 24z M24 14L34 24L24 34L14 24z' fill='none' stroke='%23000' stroke-width='1.5'/%3E%3C/svg%3E")}
-html[data-theme="thailand"] .hero .copy{text-align:center;display:flex;flex-direction:column;align-items:center}
-html[data-theme="thailand"] .hero .copy h1{padding:10px 34px;border-block:2px solid var(--mint);background:linear-gradient(180deg,var(--cream),var(--mint));-webkit-background-clip:text;background-clip:text;color:transparent}
-html[data-theme="thailand"] .hero .copy p{text-align:center;margin-inline:auto}html[data-theme="thailand"] .hero .row{justify-content:center}
-html[data-theme="thailand"] .band{padding-top:clamp(80px,10vw,130px)}
-html[data-theme="thailand"] .band::after{content:"";position:absolute;left:0;right:0;top:-25px;height:26px;background:inherit;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 26' preserveAspectRatio='none'%3E%3Cpath d='M0 26L30 2L60 26z'/%3E%3C/svg%3E") bottom/60px 100% repeat-x;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 26' preserveAspectRatio='none'%3E%3Cpath d='M0 26L30 2L60 26z'/%3E%3C/svg%3E") bottom/60px 100% repeat-x;pointer-events:none}
-html[data-theme="thailand"] .band h2{text-align:center;display:flex;align-items:center;justify-content:center;gap:18px}
-html[data-theme="thailand"] .band h2::before,html[data-theme="thailand"] .band h2::after{content:"";flex:none;width:clamp(30px,6vw,80px);height:14px;background:var(--mint);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 14'%3E%3Cpath d='M0 7H62' stroke='%23000' stroke-width='2'/%3E%3Cpath d='M72 0L80 7L72 14L64 7z'/%3E%3C/svg%3E") center/100% 100%;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 14'%3E%3Cpath d='M0 7H62' stroke='%23000' stroke-width='2'/%3E%3Cpath d='M72 0L80 7L72 14L64 7z'/%3E%3C/svg%3E") center/100% 100%}
-html[data-theme="thailand"] .band h2::after{transform:scaleX(-1)}
-html[data-theme="thailand"] .band h2+p,html[data-theme="thailand"] .chead p{margin-inline:auto;text-align:center}html[data-theme="thailand"] .chead{justify-content:center;text-align:center}
-html[data-theme="thailand"] .way,html[data-theme="thailand"] .chat,html[data-theme="thailand"] .skm,html[data-theme="thailand"] .skdet,html[data-theme="thailand"] .st,html[data-theme="thailand"] .ed,html[data-theme="thailand"] .tl-det{border-radius:6px;outline:2px solid var(--mint);outline-offset:-8px;box-shadow:0 0 0 3px var(--mint)}
-html[data-theme="thailand"] .btn{border-radius:6px;box-shadow:0 0 0 2px var(--mint)}
-html[data-theme="thailand"] .facts{background:var(--mint);color:var(--plum)}html[data-theme="thailand"] .facts .in>div{text-align:center}
-@media (max-width:760px){html[data-theme="thailand"] .band h2{gap:8px}}
-/* fixes */
-html[data-theme] .hero .copy h1,html[data-theme] .hero .copy p{text-shadow:0 2px 18px color-mix(in srgb,var(--plum) 85%,transparent)}
-html[data-theme="singapore"] .hero .copy h1,html[data-theme="thailand"] .hero .copy h1{text-shadow:none;filter:drop-shadow(0 3px 14px color-mix(in srgb,var(--plum) 90%,transparent))}
-html[data-theme="malaysia"] .hero .copy h1,html[data-theme="malaysia"] .hero .copy p{text-shadow:none}
-html[data-theme="dubai"] #ask .sugg button{background:#fff;color:var(--plum);box-shadow:inset 0 0 0 1px var(--coral)}
-html[data-theme="dubai"] #ask .sugg button:hover{background:var(--plum);color:var(--cream)}
-html[data-theme="singapore"] .sktabs button{color:var(--cream);border-color:color-mix(in srgb,var(--mint) 45%,transparent)}
-html[data-theme="singapore"] .sktabs button[aria-pressed=true]{background:var(--mint);color:var(--plum);border-color:var(--mint)}
-html[data-theme="singapore"] .tl-bar{box-shadow:0 0 0 1px var(--mint)}
-html[data-theme="malaysia"] .band:not(.day):not(.end),html[data-theme="malaysia"] .band.day{margin-top:0}
-html[data-theme="malaysia"] .band~.band{margin-top:-40px}
-html[data-theme="dubai"] .cchips button{color:var(--plum);border-color:var(--coral)}
-html[data-theme="dubai"] .cchips button[aria-pressed=true]{background:var(--plum);color:var(--cream)}
-html[data-theme="singapore"] .app{color:var(--plum)}
-html[data-theme="singapore"] #apps .dz button,html[data-theme="singapore"] #apps .tabs button{color:var(--cream)}
-html[data-theme="singapore"] .hero .btn{background:var(--mint);color:var(--plum);box-shadow:none}html[data-theme="singapore"] .hero .btn.alt{background:color-mix(in srgb,var(--plum) 75%,transparent);color:var(--mint);box-shadow:inset 0 0 0 1.5px var(--mint)}
-html[data-theme="singapore"] .hero .copy p{background:color-mix(in srgb,var(--plum) 55%,transparent);padding:6px 10px;border-radius:4px;backdrop-filter:blur(4px)}
-html[data-theme="dubai"] .hero .copy p,html[data-theme="thailand"] .hero .copy p{background:color-mix(in srgb,var(--plum) 45%,transparent);padding:8px 14px;border-radius:8px;backdrop-filter:blur(3px)}
+/* THAILAND: warm and light. Picture left, text right */
+html[data-theme="thailand"] h1,html[data-theme="thailand"] h2,html[data-theme="thailand"] h3{font-family:Prompt,sans-serif;font-weight:600;letter-spacing:-.01em}
+html[data-theme="thailand"] .hero{background:var(--peach);color:var(--plum);grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);grid-template-rows:1fr auto auto 1fr;grid-template-areas:"s ." "s n" "s p" "s b";align-content:center}
+html[data-theme="thailand"] .hero h1{grid-area:n;font-size:clamp(52px,6.4vw,100px)}
+html[data-theme="thailand"] .hero .copy p{grid-area:p}html[data-theme="thailand"] .hero .row{grid-area:b;align-self:start}
+html[data-theme="thailand"] .hero svg{grid-area:s;height:clamp(380px,70vh,680px)}
+
+/* buttons on light heroes */
+html[data-theme="dubai"] .hero .btn,html[data-theme="malaysia"] .hero .btn,html[data-theme="thailand"] .hero .btn{background:var(--plum);color:var(--cream)}
+html[data-theme="dubai"] .hero .btn.alt,html[data-theme="malaysia"] .hero .btn.alt,html[data-theme="thailand"] .hero .btn.alt{background:transparent;color:var(--plum);box-shadow:inset 0 0 0 1.5px var(--plum)}
+html[data-theme="singapore"] .hero .btn{background:var(--mint);color:#fff}html[data-theme="singapore"] .hero .btn.alt{background:transparent;color:var(--cream);box-shadow:inset 0 0 0 1.5px #ffffff55}
+
+/* phones and tablets: stack everything */
+@media (max-width:860px){
+ html[data-theme]:not([data-theme="nova"]):not([data-theme="dusk"]) .hero{grid-template-columns:minmax(0,1fr)!important;grid-template-rows:none!important;grid-template-areas:"n" "p" "b" "s"!important;padding-top:92px;min-height:0}
+ html[data-theme]:not([data-theme="nova"]):not([data-theme="dusk"]) .hero svg{height:300px!important}
+ html[data-theme="malaysia"] .hero{grid-template-areas:none!important}
+}
+html[data-theme]:not([data-theme="nova"]):not([data-theme="dusk"]) .hero svg{background:linear-gradient(var(--plum),var(--wine) 34%,var(--coral) 68%,var(--peach) 90%)}
+html[data-theme="dubai"] nav:not(.solid),html[data-theme="malaysia"] nav:not(.solid),html[data-theme="thailand"] nav:not(.solid){color:var(--plum)}
+html[data-theme="malaysia"] .hero svg{order:9;width:100%}
