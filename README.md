@@ -45,3 +45,19 @@ public/
 ```
 
 Preview locally: `cd public && python3 -m http.server 8080`, then open http://localhost:8080.
+
+## AI chat (Gemini)
+
+The "Can he do this?" chat asks Gemini through `public/_worker.js` (`/api/chat`). Gemini only gets the facts in `content.json` and `resume.html`, and is told not to make anything up. If Gemini is off or fails, the chat uses the written answers in `content.json`.
+
+To switch it on:
+
+1. Get a free API key at https://aistudio.google.com/apikey
+2. In Cloudflare: **Workers & Pages > heinhtetthu > Settings > Variables and Secrets > Add**. Type **Secret**, name `GEMINI_API_KEY`, paste the key, then save.
+3. Redeploy (push any change, or run the deploy workflow again).
+
+Optional: add a plain variable `GEMINI_MODEL` to pick a different model (default `gemini-flash-latest`).
+
+## Countries and themes
+
+Each country in **Admin > Countries** gets its own link (for example `/singapore`), hero picture, colour theme, and resume and cover letter PDFs. Colour themes live in `public/theme.js`. The main site uses the 3D globe (`public/globe.js`).

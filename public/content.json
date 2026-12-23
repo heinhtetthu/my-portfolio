@@ -1675,7 +1675,7 @@
    {
     "slug": "",
     "name": "Main site (no country)",
-    "skyline": "neutral",
+    "skyline": "globe",
     "heroText": "I'm Allen, an IT support specialist open to roles abroad. I keep people working, and build the tools that make support easier.",
     "contactText": "I'm open to IT support roles abroad and happy to talk now. Copy a detail below and the sky will celebrate.",
     "resumeLine": "Open to relocation",
@@ -1684,7 +1684,11 @@
     "nextCompany": "Your company, next",
     "nextLabel": "Next role",
     "phone": "",
-    "phoneDisplay": ""
+    "phoneDisplay": "",
+    "theme": "nova",
+    "city": "",
+    "lat": "",
+    "lon": ""
    },
    {
     "slug": "dubai",
@@ -1698,7 +1702,11 @@
     "nextCompany": "Dubai, next",
     "nextLabel": "Dubai",
     "phone": "",
-    "phoneDisplay": ""
+    "phoneDisplay": "",
+    "theme": "dubai",
+    "city": "Dubai",
+    "lat": 25.2,
+    "lon": 55.27
    },
    {
     "slug": "malaysia",
@@ -1712,7 +1720,11 @@
     "nextCompany": "Malaysia, next",
     "nextLabel": "Malaysia",
     "phone": "",
-    "phoneDisplay": ""
+    "phoneDisplay": "",
+    "theme": "malaysia",
+    "city": "Kuala Lumpur",
+    "lat": 3.14,
+    "lon": 101.69
    },
    {
     "slug": "singapore",
@@ -1726,7 +1738,11 @@
     "nextCompany": "Singapore, next",
     "nextLabel": "Singapore",
     "phone": "",
-    "phoneDisplay": ""
+    "phoneDisplay": "",
+    "theme": "singapore",
+    "city": "Singapore",
+    "lat": 1.35,
+    "lon": 103.82
    },
    {
     "slug": "thailand",
@@ -1740,7 +1756,11 @@
     "nextCompany": "Thailand, next",
     "nextLabel": "Thailand",
     "phone": "",
-    "phoneDisplay": ""
+    "phoneDisplay": "",
+    "theme": "thailand",
+    "city": "Bangkok",
+    "lat": 13.75,
+    "lon": 100.5
    }
   ]
  }

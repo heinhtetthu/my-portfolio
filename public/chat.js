@@ -26,8 +26,15 @@ const answer=raw=>{let q=' '+raw.toLowerCase().replace(/[\u2019']/g,"'").replace
 const log=$('#log');
 const bub=(t,me)=>{const b=document.createElement('p');b.className=me?'u':'a';b.textContent=t;log.append(b);log.scrollTop=log.scrollHeight;return b};
 const follow=f=>{$$('#log .fu').forEach(x=>x.remove());if(!f||!f.length)return;const d=document.createElement('div');d.className='fu';d.innerHTML=f.map(s=>`<button type="button">${s}</button>`).join('');d.querySelectorAll('button').forEach(b=>b.onclick=()=>ask(b.textContent));log.append(d);log.scrollTop=log.scrollHeight};
-const ask=q=>{q=q.trim();if(!q)return;$$('#log .fu').forEach(x=>x.remove());bub(q,true);const w=bub('',false);w.classList.add('typing');w.innerHTML='<i></i><i></i><i></i>';
-  setTimeout(()=>{const [a,f]=answer(q);w.classList.remove('typing');w.textContent=a;follow(f);log.scrollTop=log.scrollHeight},calm?0:550+Math.min(800,q.length*10))};
+// AI answers (Gemini, through /api/chat) when it's switched on; the answers above are the backup
+let aiOff=false;const hist=[];
+const ai=async q=>{if(aiOff)return null;const c=new AbortController(),t=setTimeout(()=>c.abort(),12000);
+  try{const r=await fetch('/api/chat',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({q,history:hist.slice(-8),place:(window.PLACE||{}).slug||''}),signal:c.signal});
+   if(r.status===503||r.status===404||r.status===405){aiOff=true;return null}if(!r.ok)return null;const o=await r.json();return o.answer?o:null}catch(e){return null}finally{clearTimeout(t)}};
+const ask=async q=>{q=q.trim();if(!q)return;$$('#log .fu').forEach(x=>x.remove());bub(q,true);const w=bub('',false);w.classList.add('typing');w.innerHTML='<i></i><i></i><i></i>';
+  const t0=Date.now(),[la,lf]=answer(q),o=await ai(q);const a=o?o.answer:la,f=o&&o.followups&&o.followups.length?o.followups:lf;
+  await new Promise(r=>setTimeout(r,calm||o?0:Math.max(0,550+Math.min(800,q.length*10)-(Date.now()-t0))));
+  hist.push({me:1,t:q},{t:a});w.classList.remove('typing');w.textContent=a;follow(f);log.scrollTop=log.scrollHeight};
 window.askAllen=ask;
 bub(pick('hi',['Hi, I\'m Allen. Ask me if I can do something, and I\'ll tell you honestly. Typos are fine.','Hi, I\'m Allen. Ask me anything about my work. I answer honestly, typos welcome.']),false);
 const S=SITE.chat.suggestions;
