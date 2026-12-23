@@ -17,6 +17,7 @@ const fill=o=>{for(const k in o){const v=o[k];if(typeof v==='string')o[k]=v.repl
 if(P.skyline==='globe')await new Promise(ok=>{const e=document.createElement('script');e.src='/globe.js?v='+(d.version||1);e.onload=()=>{startGlobe(PL.filter(x=>x.slug));ok()};e.onerror=ok;document.head.append(e)});
 else if(window.applySkyline)applySkyline(P.skyline||'neutral');
 if(window.applyTheme)await applyTheme(P.theme||'');
+if(P.slug&&['dubai','singapore','malaysia','thailand'].includes(P.theme))await new Promise(ok=>{const e=document.createElement('script');e.src='/culture.js?v='+(d.version||1);e.onload=()=>{try{startCulture(P.theme)}catch(x){console.error(x)}ok()};e.onerror=ok;document.head.append(e)});
 if(P.slug){document.title=document.title.replace(/( \| .*)?$/,'')+' | '+P.name;document.querySelectorAll('[data-doc]').forEach(a=>a.href='/'+a.dataset.doc+'.html?for='+P.slug)}
 const esc=t=>String(t??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
 const get=p=>p.split('.').reduce((o,k)=>o&&o[k],d);
