@@ -1,0 +1,45 @@
+/* Per-country design touches. Colours come from theme.js, so only use var(--...) colours here. */
+:root{--cards:.way,.chat,.skm,.skdet,.st,.ed,.tl-det}
+html[data-theme] .band{position:relative}
+html[data-theme] .band>.in{position:relative;z-index:1}
+html[data-theme] .band::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.07;background:currentColor;-webkit-mask-size:var(--ps,64px);mask-size:var(--ps,64px)}
+html[data-theme="nova"] .band::before,html[data-theme="dusk"] .band::before{display:none}
+html[data-theme] .band::after{content:"";position:absolute;left:0;right:0;top:-1px;height:var(--dh,0);pointer-events:none;background:inherit;z-index:1}
+
+/* DUBAI: arches, eight-point stars, dunes */
+html[data-theme="dubai"]{--ps:72px}
+html[data-theme="dubai"] h1,html[data-theme="dubai"] h2,html[data-theme="dubai"] h3{font-family:Marcellus,Urbanist,serif;font-weight:400;letter-spacing:.01em}
+html[data-theme="dubai"] .band::before{-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 72 72'%3E%3Cpath d='M36 10l7 12 13-4-4 13 12 7-12 7 4 13-13-4-7 12-7-12-13 4 4-13-12-7 12-7-4-13 13 4z' fill='none' stroke='%23000' stroke-width='2'/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 72 72'%3E%3Cpath d='M36 10l7 12 13-4-4 13 12 7-12 7 4 13-13-4-7 12-7-12-13 4 4-13-12-7 12-7-4-13 13 4z' fill='none' stroke='%23000' stroke-width='2'/%3E%3C/svg%3E")}
+html[data-theme="dubai"] .way,html[data-theme="dubai"] .ed{border-radius:120px 120px 18px 18px/70px 70px 18px 18px;padding-top:34px}
+html[data-theme="dubai"] .chat,html[data-theme="dubai"] .skm,html[data-theme="dubai"] .tl-det{border-radius:60px 60px 22px 22px/40px 40px 22px 22px}
+html[data-theme="dubai"] .band{--dh:34px}
+html[data-theme="dubai"] .band::after{-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 34' preserveAspectRatio='none'%3E%3Cpath d='M0 34V20Q150 0 330 16T700 12T1000 18T1200 8V34z'/%3E%3C/svg%3E") bottom/100% 100% no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 34' preserveAspectRatio='none'%3E%3Cpath d='M0 34V20Q150 0 330 16T700 12T1000 18T1200 8V34z'/%3E%3C/svg%3E") bottom/100% 100% no-repeat;transform:translateY(-33px)}
+html[data-theme="dubai"] h2::after{content:"";display:block;width:64px;height:10px;margin-top:14px;background:var(--mint);-webkit-mask:radial-gradient(circle 5px,#000 98%,#0000) 0 0/16px 10px;mask:radial-gradient(circle 5px,#000 98%,#0000) 0 0/16px 10px}
+
+/* SINGAPORE: sleek glass, sharp corners, fine grid, neon edges */
+html[data-theme="singapore"]{--ps:40px}
+html[data-theme="singapore"] h1,html[data-theme="singapore"] h2,html[data-theme="singapore"] h3{font-family:"Space Grotesk",Urbanist,sans-serif;letter-spacing:-.02em}
+html[data-theme="singapore"] .band::before{-webkit-mask-image:linear-gradient(#000 1px,#0000 1px),linear-gradient(90deg,#000 1px,#0000 1px);mask-image:linear-gradient(#000 1px,#0000 1px),linear-gradient(90deg,#000 1px,#0000 1px);-webkit-mask-size:40px 40px;mask-size:40px 40px;opacity:.09}
+html[data-theme="singapore"] .way,html[data-theme="singapore"] .chat,html[data-theme="singapore"] .skm,html[data-theme="singapore"] .skdet,html[data-theme="singapore"] .st,html[data-theme="singapore"] .ed,html[data-theme="singapore"] .tl-det{border-radius:6px;box-shadow:0 0 0 1px color-mix(in srgb,var(--mint) 55%,transparent),0 12px 40px color-mix(in srgb,var(--mint) 18%,transparent)}
+html[data-theme="singapore"] .btn,html[data-theme="singapore"] button{border-radius:6px}
+html[data-theme="singapore"] .btn:hover{box-shadow:0 0 0 2px var(--mint),0 0 24px color-mix(in srgb,var(--mint) 60%,transparent)}
+html[data-theme="singapore"] h2::after{content:"";display:block;width:90px;height:3px;margin-top:16px;background:linear-gradient(90deg,var(--mint),var(--coral))}
+
+/* MALAYSIA: soft leaf shapes, batik dots, waves */
+html[data-theme="malaysia"]{--ps:56px}
+html[data-theme="malaysia"] h1,html[data-theme="malaysia"] h2,html[data-theme="malaysia"] h3{font-family:Fraunces,Urbanist,serif;font-weight:600;letter-spacing:-.01em}
+html[data-theme="malaysia"] .band::before{-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 56 56'%3E%3Cpath d='M28 8C38 18 38 30 28 40C18 30 18 18 28 8z' fill='none' stroke='%23000' stroke-width='1.6'/%3E%3Ccircle cx='4' cy='4' r='2'/%3E%3Ccircle cx='52' cy='52' r='2'/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 56 56'%3E%3Cpath d='M28 8C38 18 38 30 28 40C18 30 18 18 28 8z' fill='none' stroke='%23000' stroke-width='1.6'/%3E%3Ccircle cx='4' cy='4' r='2'/%3E%3Ccircle cx='52' cy='52' r='2'/%3E%3C/svg%3E")}
+html[data-theme="malaysia"] .way,html[data-theme="malaysia"] .chat,html[data-theme="malaysia"] .skm,html[data-theme="malaysia"] .skdet,html[data-theme="malaysia"] .st,html[data-theme="malaysia"] .ed,html[data-theme="malaysia"] .tl-det{border-radius:34px 6px 34px 6px}
+html[data-theme="malaysia"] .band{--dh:30px}
+html[data-theme="malaysia"] .band::after{-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 30' preserveAspectRatio='none'%3E%3Cpath d='M0 30V15Q30 0 60 15T120 15V30z'/%3E%3C/svg%3E") bottom/120px 100% repeat-x;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 30' preserveAspectRatio='none'%3E%3Cpath d='M0 30V15Q30 0 60 15T120 15V30z'/%3E%3C/svg%3E") bottom/120px 100% repeat-x;transform:translateY(-29px)}
+html[data-theme="malaysia"] h2::after{content:"";display:block;width:70px;height:14px;margin-top:12px;background:var(--mint);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 70 14'%3E%3Cpath d='M0 7Q17 0 35 7T70 7' fill='none' stroke='%23000' stroke-width='3'/%3E%3C/svg%3E");mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 70 14'%3E%3Cpath d='M0 7Q17 0 35 7T70 7' fill='none' stroke='%23000' stroke-width='3'/%3E%3C/svg%3E")}
+
+/* THAILAND: gold frames, temple-roof points, lattice */
+html[data-theme="thailand"]{--ps:48px}
+html[data-theme="thailand"] h1,html[data-theme="thailand"] h2,html[data-theme="thailand"] h3{font-family:Prompt,Urbanist,sans-serif;font-weight:500}
+html[data-theme="thailand"] .band::before{-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath d='M24 4L44 24L24 44L4 24z M24 14L34 24L24 34L14 24z' fill='none' stroke='%23000' stroke-width='1.5'/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath d='M24 4L44 24L24 44L4 24z M24 14L34 24L24 34L14 24z' fill='none' stroke='%23000' stroke-width='1.5'/%3E%3C/svg%3E")}
+html[data-theme="thailand"] .way,html[data-theme="thailand"] .chat,html[data-theme="thailand"] .skm,html[data-theme="thailand"] .skdet,html[data-theme="thailand"] .st,html[data-theme="thailand"] .ed,html[data-theme="thailand"] .tl-det{border-radius:10px;outline:2px solid color-mix(in srgb,var(--mint) 70%,transparent);outline-offset:-7px}
+html[data-theme="thailand"] .band{--dh:26px}
+html[data-theme="thailand"] .band::after{-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 26' preserveAspectRatio='none'%3E%3Cpath d='M0 26L30 2L60 26z'/%3E%3C/svg%3E") bottom/60px 100% repeat-x;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 26' preserveAspectRatio='none'%3E%3Cpath d='M0 26L30 2L60 26z'/%3E%3C/svg%3E") bottom/60px 100% repeat-x;transform:translateY(-25px)}
+html[data-theme="thailand"] h2::after{content:"";display:block;width:84px;height:12px;margin-top:14px;background:var(--mint);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 84 12'%3E%3Cpath d='M0 6H32M52 6H84' stroke='%23000' stroke-width='2'/%3E%3Cpath d='M42 0L48 6L42 12L36 6z'/%3E%3C/svg%3E");mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 84 12'%3E%3Cpath d='M0 6H32M52 6H84' stroke='%23000' stroke-width='2'/%3E%3Cpath d='M42 0L48 6L42 12L36 6z'/%3E%3C/svg%3E")}
+@media (max-width:760px){html[data-theme] .band{--dh:18px}html[data-theme="dubai"] .way,html[data-theme="dubai"] .ed{border-radius:80px 80px 16px 16px/44px 44px 16px 16px}}

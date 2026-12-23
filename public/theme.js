@@ -30,5 +30,7 @@ window.applyTheme=async key=>{const t=T[key];if(!t){document.documentElement.cla
  document.querySelectorAll('*').forEach(e=>paint(e,t));
  new MutationObserver(ms=>{for(const m of ms){if(m.type==='attributes')continue;m.addedNodes.forEach(n=>{if(n.nodeType===1){paint(n,t);n.querySelectorAll&&n.querySelectorAll('*').forEach(e=>paint(e,t))}})}}).observe(document.body,{childList:true,subtree:true});
  const mc=document.querySelector('meta[name="theme-color"]');if(mc)mc.content=swap(mc.content,t);
+ const F={dubai:'Marcellus',singapore:'Space+Grotesk:wght@400;500;600',malaysia:'Fraunces:opsz,wght@9..144,600',thailand:'Prompt:wght@500'}[key];
+ if(F){const l=document.createElement('link');l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family='+F+'&display=swap';document.head.append(l)}
  document.documentElement.dataset.theme=key;document.documentElement.classList.remove('thm-wait')};
 })();
