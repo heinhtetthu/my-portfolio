@@ -22,5 +22,5 @@ jobs:
         uses: cloudflare/wrangler-action@v3
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          accountId: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+          accountId: dc5aeee954df4d2a9547d18d0c0866aa
           command: pages deploy public --project-name=heinhtetthu --branch=main --commit-dirty=true

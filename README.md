@@ -25,7 +25,7 @@ The token stays in your browser only. If you lose a device, delete the token on 
 1. In Cloudflare, go to **My Profile > API Tokens > Create Token > Create Custom Token**. Give it **Account > Cloudflare Pages > Edit** only, then create it and copy it.
 2. In this repo, go to **Settings > Secrets and variables > Actions > New repository secret**. Name: `CLOUDFLARE_API_TOKEN`, value: the token.
 
-The account ID is already saved as the repository variable `CLOUDFLARE_ACCOUNT_ID`.
+The Cloudflare account ID is already in the workflow file (it is not a secret).
 
 ## Folder map
 
