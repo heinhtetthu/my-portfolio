@@ -5,7 +5,7 @@ const T=window.THEMES={
  dusk:null, // the original plum sunset
  nova:{name:'Night globe',deep:[222,62],mid:[190,72],light:[214,36],accent:[186,88],gold:[46,95]},
  dubai:{name:'Desert calm',deep:[205,28],mid:[30,38],light:[36,38],accent:[36,72],gold:[38,75]},
- singapore:{name:'Lion city',deep:[222,32],mid:[36,62],light:[220,16],accent:[40,88],gold:[45,80]},
+ singapore:{name:'Lion city',deep:[228,34],mid:[246,52],light:[232,18],accent:[250,82],gold:[262,70]},
  malaysia:{name:'Rainforest calm',deep:[162,34],mid:[150,22],light:[46,34],accent:[44,86],gold:[44,88]},
  thailand:{name:'Bangkok warm',deep:[348,36],mid:[22,48],light:[32,40],accent:[40,84],gold:[42,88]}
 };
