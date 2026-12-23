@@ -2,14 +2,12 @@
  "profile": {
   "name": "Hein Htet Thu",
   "nickname": "Allen",
-  "heroText": "I'm Allen, an IT support specialist moving to Dubai in early 2027. I keep people working, and build the tools that make support easier.",
   "phone": "+971502978582",
   "phoneDisplay": "+971 50 297 8582",
   "email": "heinhtetthu@outlook.com",
   "linkedin": "https://www.linkedin.com/in/hein-htet-thu/",
   "linkedinLabel": "in/hein-htet-thu",
-  "contactTitle": "Need someone on your IT desk?",
-  "contactText": "I'm moving to Dubai in early 2027 and happy to talk now. Copy a detail below and the sky will celebrate."
+  "contactTitle": "Need someone on your IT desk?"
  },
  "facts": [
   {
@@ -493,10 +491,10 @@
    {
     "level": "Next level",
     "title": "Your IT team",
-    "company": "Dubai, from early 2027",
+    "company": "{nextCompany}",
     "start": "2027-01",
     "end": "",
-    "dates": "Early 2027",
+    "dates": "Next",
     "lane": 1,
     "color": "var(--mint)",
     "highlights": [
@@ -508,7 +506,7 @@
      "IT support",
      "IT operations"
     ],
-    "barLabel": "Dubai"
+    "barLabel": "{nextLabel}"
    }
   ],
   "education": [
@@ -1115,7 +1113,7 @@
    "Can he set up an office network?",
    "Has he won anything?",
    "Tell me a joke",
-   "When can he start?"
+   "Where is he looking to work?"
   ],
   "openers": [
    "Yes.",
@@ -1304,7 +1302,7 @@
     "match": "abroad|travel|madrid|spain|\\buk\\b|england|london|international|overseas|saas|time ?zone|korea\\b|across countries|exchange|singapore|thailand|asean|temasek|polytechnic|chosun",
     "answer": "Yes. I went to Madrid in 2025 and the UK in 2026 to work with a US-based company on a pest-control SaaS platform. I also worked remotely for a US company for 16 months. Before that, I joined six exchange programmes in Singapore, Thailand and Korea (2018 to 2021), including six months at Republic Polytechnic in Singapore.",
     "followups": [
-     "Are you moving to Dubai?"
+     "Where are you looking to work?"
     ]
    },
    {
@@ -1423,9 +1421,9 @@
    },
    {
     "match": "arabic|\\bhindi|\\burdu|\\bfrench|\\bgerman|\\bmandarin|\\bchinese|\\btagalog",
-    "answer": "Not yet. I speak English (C1), Burmese, and basic Japanese, Korean and Bahasa Indonesia. I'd love to learn some Arabic in Dubai.",
+    "answer": "Not yet. I speak English (C1), Burmese, and basic Japanese, Korean and Bahasa Indonesia. I'd love to pick up the local language wherever I land.",
     "followups": [
-     "Are you moving to Dubai?"
+     "Where are you looking to work?"
     ]
    },
    {
@@ -1436,15 +1434,15 @@
     ]
    },
    {
-    "match": "dubai|uae|visa|relocat|move|start|join|available|notice|when|where (are|is) (you|he)|based|location",
-    "answer": "I'm moving to Dubai in early 2027 and happy to interview now. Email me and we can talk about dates.",
+    "match": "dubai|uae|malaysia|kuala lumpur|bangkok|visa|relocat|move|start|join|available|notice|when|where (are|is) (you|he)|based|location|countr",
+    "answer": "{moveAnswer}",
     "followups": [
      "How can I contact you?"
     ]
    },
    {
     "match": "contact|email|phone|call|whatsapp|linkedin|reach|interview",
-    "answer": "Email heinhtetthu@outlook.com or call +971 50 297 8582. My LinkedIn is linkedin.com/in/hein-htet-thu.",
+    "answer": "Email heinhtetthu@outlook.com or call {phoneDisplay}. My LinkedIn is linkedin.com/in/hein-htet-thu.",
     "followups": []
    },
    {
@@ -1610,9 +1608,9 @@
     ]
    },
    {
-    "match": "weather|hot in dubai|heat|summer in dubai",
+    "match": "weather|hot outside|heat|summer",
     "answers": [
-     "Dubai heat? I'll bring sunscreen and keep the server room colder than the street.",
+     "Hot outside? I'll bring sunscreen and keep the laptops cool.",
      "Hot outside, cool heads inside. That's the IT way."
     ],
     "followups": [
@@ -1634,7 +1632,7 @@
     "match": "\\b(bye|goodbye|see you|cya)\\b",
     "answers": [
      "Bye! Logging off politely.",
-     "See you. I hope we meet in Dubai.",
+     "See you. I hope we work together soon.",
      "Goodbye! Don't forget to lock your screen."
     ],
     "followups": [
@@ -1669,6 +1667,80 @@
     "followups": [
      "What can't he do yet?"
     ]
+   }
+  ]
+ },
+ "places": {
+  "list": [
+   {
+    "slug": "",
+    "name": "Main site (no country)",
+    "skyline": "neutral",
+    "heroText": "I'm Allen, an IT support specialist open to roles abroad. I keep people working, and build the tools that make support easier.",
+    "contactText": "I'm open to IT support roles abroad and happy to talk now. Copy a detail below and the sky will celebrate.",
+    "resumeLine": "Open to relocation",
+    "coverLine": "I'm open to relocating for the right role, and I'd welcome the chance to talk about how I can support your users and employees.",
+    "moveAnswer": "I'm looking at IT support roles in Dubai, Malaysia, Singapore and Thailand, and I'm happy to interview now. Email me and we can talk about dates.",
+    "nextCompany": "Your company, next",
+    "nextLabel": "Next role",
+    "phone": "",
+    "phoneDisplay": ""
+   },
+   {
+    "slug": "dubai",
+    "name": "Dubai",
+    "skyline": "dubai",
+    "heroText": "I'm Allen, an IT support specialist looking for my next role in Dubai. I keep people working, and build the tools that make support easier.",
+    "contactText": "I'm looking for IT support roles in Dubai and happy to talk now. Copy a detail below and the sky will celebrate.",
+    "resumeLine": "Open to roles in Dubai",
+    "coverLine": "I'm looking for my next role in Dubai, and I'd welcome the chance to talk about how I can support your users and employees.",
+    "moveAnswer": "I'm looking for IT support roles in Dubai and happy to interview now. Email me and we can talk about dates.",
+    "nextCompany": "Dubai, next",
+    "nextLabel": "Dubai",
+    "phone": "",
+    "phoneDisplay": ""
+   },
+   {
+    "slug": "malaysia",
+    "name": "Malaysia",
+    "skyline": "malaysia",
+    "heroText": "I'm Allen, an IT support specialist looking for my next role in Malaysia. I keep people working, and build the tools that make support easier.",
+    "contactText": "I'm looking for IT support roles in Malaysia and happy to talk now. Copy a detail below and the sky will celebrate.",
+    "resumeLine": "Open to roles in Malaysia",
+    "coverLine": "I'm looking for my next role in Malaysia, and I'd welcome the chance to talk about how I can support your users and employees.",
+    "moveAnswer": "I'm looking for IT support roles in Malaysia and happy to interview now. Email me and we can talk about dates.",
+    "nextCompany": "Malaysia, next",
+    "nextLabel": "Malaysia",
+    "phone": "",
+    "phoneDisplay": ""
+   },
+   {
+    "slug": "singapore",
+    "name": "Singapore",
+    "skyline": "singapore",
+    "heroText": "I'm Allen, an IT support specialist looking for my next role in Singapore. I keep people working, and build the tools that make support easier.",
+    "contactText": "I'm looking for IT support roles in Singapore and happy to talk now. Copy a detail below and the sky will celebrate.",
+    "resumeLine": "Open to roles in Singapore",
+    "coverLine": "I'm looking for my next role in Singapore, and I'd welcome the chance to talk about how I can support your users and employees.",
+    "moveAnswer": "I'm looking for IT support roles in Singapore and happy to interview now. Email me and we can talk about dates.",
+    "nextCompany": "Singapore, next",
+    "nextLabel": "Singapore",
+    "phone": "",
+    "phoneDisplay": ""
+   },
+   {
+    "slug": "thailand",
+    "name": "Thailand",
+    "skyline": "thailand",
+    "heroText": "I'm Allen, an IT support specialist looking for my next role in Thailand. I keep people working, and build the tools that make support easier.",
+    "contactText": "I'm looking for IT support roles in Thailand and happy to talk now. Copy a detail below and the sky will celebrate.",
+    "resumeLine": "Open to roles in Thailand",
+    "coverLine": "I'm looking for my next role in Thailand, and I'd welcome the chance to talk about how I can support your users and employees.",
+    "moveAnswer": "I'm looking for IT support roles in Thailand and happy to interview now. Email me and we can talk about dates.",
+    "nextCompany": "Thailand, next",
+    "nextLabel": "Thailand",
+    "phone": "",
+    "phoneDisplay": ""
    }
   ]
  }

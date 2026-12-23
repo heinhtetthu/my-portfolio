@@ -18,6 +18,10 @@ jobs:
       - uses: actions/checkout@v4
       - name: Check content.json is valid
         run: node -e "JSON.parse(require('fs').readFileSync('public/content.json','utf8'))"
+      - name: Make resume and cover letter PDFs for every country
+        run: |
+          npm install --no-save --no-package-lock puppeteer-core@24
+          node tools/make-pdfs.js "$(command -v google-chrome || command -v chromium)"
       - name: Deploy public/ to heinhtetthu.pages.dev
         uses: cloudflare/wrangler-action@v3
         with:

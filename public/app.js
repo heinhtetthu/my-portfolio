@@ -8,7 +8,7 @@ let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
 for(let i=0;i<70;i++)mk($('#stars'),'circle',{cx:rnd()*1600,cy:rnd()*330,r:.8+rnd()*1.5,fill:'#fff1e2',opacity:.3+rnd()*.6});
 $$('.tower').forEach((g,n)=>{
   const [x,y,w,h,sx,sy]=g.dataset.c.split(' ').map(Number),b=g.querySelector('.body'),c=mk(g,'clipPath',{id:'c'+n});
-  c.append(b.cloneNode());c.firstChild.removeAttribute('class');c.firstChild.setAttribute('clip-rule','evenodd');
+  c.append(b.cloneNode());c.firstChild.removeAttribute('class');c.firstChild.setAttribute('clip-rule',b.getAttribute('fill-rule')==='evenodd'?'evenodd':'nonzero');
   const q=mk(g,'g',{'clip-path':`url(#c${n})`});
   for(let r=0;r<h/(sy+9);r++)for(let k=0;k<w/(sx+7);k++)if(rnd()>.22)mk(q,'rect',{class:'w',x:x+5+k*(sx+7),y:y+8+r*(sy+9),width:sx-3,height:sy-4,fill:rnd()>.8?'#7be3d3':'#f7e2b5',style:`--d:${Math.round((h-r*24)*1.1+rnd()*160)}`});
   g.setAttribute('tabindex',0);g.setAttribute('role','button');g.setAttribute('aria-label',g.dataset.t);g.setAttribute('aria-pressed',false);
@@ -127,10 +127,10 @@ $$('[data-copy]').forEach(b=>{const t=b.textContent;b.onclick=async()=>{try{awai
 
 // resume and cover letter: read here, download where the host allows it
 const DN={resume:['Resume','Hein_Htet_Thu_Resume.pdf'],'cover-letter':['Cover letter','Hein_Htet_Thu_Cover_Letter.pdf']},dl=$('#dl');let cur,saver=null;
-$$('[data-doc]').forEach(a=>a.onclick=e=>{e.preventDefault();cur=a.dataset.doc;$('#dt').textContent=DN[cur][0];$('#df').src=cur+'.html';dl.href=cur+'.pdf';dl.download=DN[cur][1];$('#doc').showModal()});
+$$('[data-doc]').forEach(a=>a.onclick=e=>{e.preventDefault();cur=a.dataset.doc;$('#dt').textContent=DN[cur][0];const P=window.PLACE||{};$('#df').src='/'+cur+'.html'+(P.slug?'?for='+P.slug:'');dl.href='/'+cur+(P.slug?'-'+P.slug:'')+'.pdf';dl.download=DN[cur][1];$('#doc').showModal()});
 $('#dx').onclick=()=>$('#doc').close();$('#doc').onclick=e=>{if(e.target.id==='doc')e.target.close()};
 if(window.claude&&claude.use)claude.use('downloads').then(d=>{saver=d;dl.hidden=!d}).catch(()=>{});else dl.hidden=false;
-dl.onclick=async e=>{if(!saver)return;e.preventDefault();try{const b=await(await fetch(cur+'.pdf')).blob();await saver.save({filename:DN[cur][1],data:b})}catch{dl.textContent='Not saved, try again';setTimeout(()=>dl.textContent='Download PDF',2500)}};
+dl.onclick=async e=>{if(!saver)return;e.preventDefault();try{const b=await(await fetch(dl.href)).blob();await saver.save({filename:DN[cur][1],data:b})}catch{dl.textContent='Not saved, try again';setTimeout(()=>dl.textContent='Download PDF',2500)}};
 
 
 // apps carousel
