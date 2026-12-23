@@ -19,16 +19,16 @@ $('#skTabs').insertAdjacentHTML('afterbegin','<button type="button" data-k="hit"
 const tabs=$$('#skTabs button,#skStat button'),small=matchMedia('(max-width:640px)');
 const tab=k=>{tabs.forEach(x=>x.setAttribute('aria-pressed',x.dataset.k===k));chips.forEach(c=>c.hidden=k==='hit'?!c.classList.contains('hit'):k[0]==='l'&&k.length===2?SK[+c.dataset.i][2]!==+k[1]:k!=='all'&&c.dataset.c!==k);const f=chips.find(c=>!c.hidden);if(f)det(+f.dataset.i)};
 tabs.forEach(b=>b.onclick=()=>tab(b.dataset.k));
-tab(small.matches?'sup':'all');
+tab('sup');
 $('#skRoles').innerHTML=ROLES.map((r,i)=>`<button type="button" data-i="${i}">${r[0]}</button>`).join('');
 const match=t=>{t=' '+t.toLowerCase()+' ';
   const hit=SK.map((s,i)=>new RegExp(s[3]).test(t)?i:-1).filter(i=>i>=0),gap=GAP.filter(g=>new RegExp(g[0]).test(t)).map(g=>g[1]);
   chips.forEach(c=>c.classList.toggle('hit',hit.includes(+c.dataset.i)));
   if(!hit.length&&!gap.length){$('#skRes').innerHTML='<p>I couldn\'t find skills in that text. Try pasting the requirements part of the job ad.</p>';return}
   const pc=Math.round(hit.length/(hit.length+gap.length*1.5)*100),deg=pc*3.6;
-  $('#skRes').innerHTML=`<div class="ring" style="--p:0deg"><b>${pc}%</b></div><div><p><b>${hit.length} skill${hit.length>1?'s':''} you asked for</b> ${hit.length>1?'are':'is'} part of my work${hit.filter(i=>SK[i][2]===3).length*2>=hit.length?', most of them every day':''}.</p>${gap.length?`<p class="gap">Not yet: ${gap.join(', ')}. I'll say so honestly, and I learn fast.</p>`:'<p class="gap ok">Nothing in your list that I haven\'t done.</p>'}<p class="small">Matched skills are lit up below. Tap one for details.</p></div>`;
+  $('#skRes').innerHTML=`<div class="ring" style="--p:0deg"><b>${pc}%</b></div><div><p><b>${hit.length} skill${hit.length>1?'s':''} you asked for</b> ${hit.length>1?'are':'is'} part of my work${hit.filter(i=>SK[i][2]===3).length*2>=hit.length?', most of them every day':''}.</p>${gap.length?`<p class="gap">Not yet: ${gap.join(', ')}. I'll say so honestly, and I learn fast.</p>`:'<p class="gap ok">Nothing in your list that I haven\'t done.</p>'}<p class="small">Matched skills are ready in <button type="button" class="skgo" onclick="document.querySelector('.skseg [data-v=x]').click()">Browse my skills</button>, under Your match.</p></div>`;
   const r=$('#skRes .ring');requestAnimationFrame(()=>requestAnimationFrame(()=>r.style.setProperty('--p',deg+'deg')));
-  tabs[0].hidden=!hit.length;tab(hit.length&&small.matches?'hit':'all');const f=chips.find(c=>c.classList.contains('hit'));if(f)det(+f.dataset.i)};
+  tabs[0].hidden=!hit.length;tab(hit.length?'hit':'all');const f=chips.find(c=>c.classList.contains('hit'));if(f)det(+f.dataset.i)};
 $$('#skRoles button').forEach(b=>b.onclick=()=>{const r=ROLES[+b.dataset.i];$('#skAd').value=r[1];$$('#skRoles button').forEach(x=>x.setAttribute('aria-pressed',x===b));match(r[1])});
 $('#skGo').onclick=()=>{const v=$('#skAd').value.trim();$$('#skRoles button').forEach(x=>x.setAttribute('aria-pressed',false));if(v)match(v);else $('#skAd').focus()};
 }
