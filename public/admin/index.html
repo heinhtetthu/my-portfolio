@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Portfolio admin</title>
+<link rel="icon" href="/favicon-32.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Urbanist:wght@600&display=swap">
+<link rel="stylesheet" href="admin.css">
+</head>
+<body>
+<div id="login" class="login" hidden>
+ <form id="loginF" class="card">
+  <img src="/favicon-192.png" alt="" width="72" height="72">
+  <h1>Portfolio admin</h1>
+  <p>Sign in with a GitHub access token that can edit <b id="repoName">heinhtetthu/my-portfolio</b>. Changes you save go to GitHub, and the site updates by itself in about a minute.</p>
+  <label>GitHub token<input id="tok" type="password" autocomplete="off" required placeholder="github_pat_..."></label>
+  <label class="check"><input id="remember" type="checkbox" checked> Remember on this device</label>
+  <button type="submit" class="pri">Sign in</button>
+  <p class="err" id="loginErr" role="alert"></p>
+  <details><summary>How do I get a token?</summary><ol><li>Open <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">GitHub, new fine-grained token</a>.</li><li>Name it "Portfolio admin" and pick an expiry date.</li><li>Under Repository access, choose <b>Only select repositories</b> and pick <b>my-portfolio</b>.</li><li>Under Permissions, set <b>Contents</b> to <b>Read and write</b>.</li><li>Create it, copy it, and paste it above. Keep it private.</li></ol></details>
+  <details><summary>Repository settings</summary><label>Owner<input id="cfgOwner"></label><label>Repository<input id="cfgRepo"></label><label>Branch<input id="cfgBranch"></label></details>
+ </form>
+</div>
+<div id="app" class="app" hidden>
+ <header class="top">
+  <button type="button" class="menu" id="menu" aria-label="Sections">&#9776;</button>
+  <b class="brand">Portfolio admin</b>
+  <span class="state" id="state">All saved</span>
+  <div class="acts">
+   <button type="button" id="undo" class="ghost" disabled>Discard changes</button>
+   <button type="button" id="preview" class="ghost">Preview</button>
+   <button type="button" id="save" class="pri" disabled>Save and publish</button>
+  </div>
+ </header>
+ <nav class="side" id="side"></nav>
+ <main class="main" id="main"></main>
+ <div class="toast" id="toast" role="status"></div>
+</div>
+<script src="admin.js"></script>
+</body>
+</html>

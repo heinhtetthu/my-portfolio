@@ -1,0 +1,1675 @@
+{
+ "profile": {
+  "name": "Hein Htet Thu",
+  "nickname": "Allen",
+  "heroText": "I'm Allen, an IT support specialist moving to Dubai in early 2027. I keep people working, and build the tools that make support easier.",
+  "phone": "+971502978582",
+  "phoneDisplay": "+971 50 297 8582",
+  "email": "heinhtetthu@outlook.com",
+  "linkedin": "https://www.linkedin.com/in/hein-htet-thu/",
+  "linkedinLabel": "in/hein-htet-thu",
+  "contactTitle": "Need someone on your IT desk?",
+  "contactText": "I'm moving to Dubai in early 2027 and happy to talk now. Copy a detail below and the sky will celebrate."
+ },
+ "facts": [
+  {
+   "number": 150,
+   "suffix": "+",
+   "label": "users supported every day"
+  },
+  {
+   "number": 4,
+   "suffix": "",
+   "label": "businesses in the group I support"
+  },
+  {
+   "number": 8,
+   "suffix": "",
+   "label": "apps and sites built, shown below"
+  },
+  {
+   "number": 4,
+   "suffix": "",
+   "label": "languages, with fluent English (C1)"
+  }
+ ],
+ "skills": {
+  "list": [
+   {
+    "name": "First-level support",
+    "group": "sup",
+    "level": 3,
+    "match": "support|help ?desk|first.?line|level 1|\\bl1\\b|end.?user|troubleshoot",
+    "how": "I'm the person 150+ colleagues call when something breaks, in person or remotely.",
+    "proof": "Google IT Support certificate"
+   },
+   {
+    "name": "Windows and macOS",
+    "group": "sup",
+    "level": 3,
+    "match": "windows|mac ?os|\\bmac\\b|operating system",
+    "how": "I fix and set up Windows and Mac machines every week.",
+    "proof": "Google IT Support, Operating Systems course"
+   },
+   {
+    "name": "Printers, scanners and hardware",
+    "group": "sup",
+    "level": 3,
+    "match": "printer|scanner|hardware|peripheral|laptop|desktop",
+    "how": "Setup, jams, drivers, repairs and warranty claims with vendors.",
+    "proof": "Daily work at AEQ"
+   },
+   {
+    "name": "Ticketing and ITIL",
+    "group": "sup",
+    "level": 3,
+    "match": "ticket|itil|incident|service desk|sla|request",
+    "how": "I log, track and close requests, and I built our own ticketing tool.",
+    "proof": "Internal ticketing tool I built"
+   },
+   {
+    "name": "Onboarding and offboarding",
+    "group": "sup",
+    "level": 3,
+    "match": "onboard|offboard|new (joiner|starter|hire)|leaver",
+    "how": "Accounts, laptop, access and a short welcome for every new joiner.",
+    "proof": "Keepit app: one-step offboarding"
+   },
+   {
+    "name": "IT asset management",
+    "group": "sup",
+    "level": 3,
+    "match": "asset|inventory|cmdb|licen[cs]e",
+    "how": "Every laptop, phone and licence tracked, with renewal reminders.",
+    "proof": "Keepit app I built"
+   },
+   {
+    "name": "User guides and training",
+    "group": "sup",
+    "level": 3,
+    "match": "train|sop|documentation|guide|knowledge base|workshop",
+    "how": "I write SOPs and run workshops on Microsoft 365, AI and security.",
+    "proof": "Workshops for every employee"
+   },
+   {
+    "name": "Microsoft 365 admin",
+    "group": "sys",
+    "level": 3,
+    "match": "microsoft 365|office 365|m365|o365|exchange|outlook|teams|sharepoint|onedrive",
+    "how": "Users, licences, mailboxes and Teams in the Admin Center.",
+    "proof": "Daily work, Copilot course"
+   },
+   {
+    "name": "Microsoft Intune",
+    "group": "sys",
+    "level": 3,
+    "match": "intune|mdm|endpoint|mobile device management|autopilot",
+    "how": "I enrol PCs, laptops and phones and manage them from Intune.",
+    "proof": "LinkedIn Learning Intune course"
+   },
+   {
+    "name": "Microsoft Defender",
+    "group": "sys",
+    "level": 3,
+    "match": "defender|antivirus|endpoint security|edr",
+    "how": "Device protection plus compromised-account clean-up.",
+    "proof": "Google IT Security course"
+   },
+   {
+    "name": "Active Directory",
+    "group": "sys",
+    "level": 3,
+    "match": "active directory|\\bad\\b|entra|azure ad|group policy|gpo|permission",
+    "how": "Accounts, groups and permissions for joiners, movers and leavers.",
+    "proof": "Daily work at AEQ"
+   },
+   {
+    "name": "Security awareness",
+    "group": "sys",
+    "level": 2,
+    "match": "phish|security awareness|cyber|mfa|2fa|password",
+    "how": "I run sessions so staff spot phishing before they click.",
+    "proof": "Google IT Security course"
+   },
+   {
+    "name": "Windows Server and Linux basics",
+    "group": "sys",
+    "level": 2,
+    "match": "server|linux|ubuntu|sysadmin|system admin",
+    "how": "Server basics, plus Linux for my own apps.",
+    "proof": "Linux Lab server course, Google System Administration"
+   },
+   {
+    "name": "Google Workspace",
+    "group": "sys",
+    "level": 2,
+    "match": "google workspace|g ?suite|gmail",
+    "how": "I support Google Workspace users too.",
+    "proof": "Daily work"
+   },
+   {
+    "name": "TCP/IP, DNS and DHCP",
+    "group": "net",
+    "level": 3,
+    "match": "tcp|\\bip\\b|dns|dhcp|subnet",
+    "how": "The basics I check first when a network misbehaves.",
+    "proof": "Google Computer Networking course"
+   },
+   {
+    "name": "LAN, Wi-Fi and VPN",
+    "group": "net",
+    "level": 3,
+    "match": "lan|wan|wi-?fi|wifi|wireless|vpn|access point",
+    "how": "I planned the Wi-Fi and cabling for a 3-floor office.",
+    "proof": "Office move project"
+   },
+   {
+    "name": "Routers and switches",
+    "group": "net",
+    "level": 2,
+    "match": "router|switch|cisco|firewall|network device",
+    "how": "Basic setup and troubleshooting. Advanced firewall work I'm still learning.",
+    "proof": "Office move project"
+   },
+   {
+    "name": "CCTV and access control",
+    "group": "net",
+    "level": 2,
+    "match": "cctv|camera|access control|biometric|fingerprint",
+    "how": "I planned CCTV and fingerprint doors with the installers.",
+    "proof": "Office move project"
+   },
+   {
+    "name": "Office moves and fit-outs",
+    "group": "net",
+    "level": 3,
+    "match": "office move|relocation|fit.?out|autocad|floor plan|cabling",
+    "how": "7 months, 3 floors, AutoCAD and SketchUp plans, 12+ vendors, on time.",
+    "proof": "Office move project"
+   },
+   {
+    "name": "Cloud and ERP",
+    "group": "net",
+    "level": 2,
+    "match": "cloud|erp|odoo|migration|saas",
+    "how": "I'm leading our move from an on-premise ERP to the cloud.",
+    "proof": "Odoo 17 course (36 hours)"
+   },
+   {
+    "name": "AI-assisted coding",
+    "group": "dev",
+    "level": 3,
+    "match": "\\bai\\b|copilot|chatgpt|claude|automation|vibe",
+    "how": "I build real tools with AI, from idea to working app.",
+    "proof": "Keepit, Operight, JavUp, ScreenOCR"
+   },
+   {
+    "name": "React, Next.js and TypeScript",
+    "group": "dev",
+    "level": 2,
+    "match": "react|next\\.?js|typescript|javascript|web app|front.?end",
+    "how": "The stack behind most of my web apps.",
+    "proof": "Apps section"
+   },
+   {
+    "name": "Python",
+    "group": "dev",
+    "level": 2,
+    "match": "python|script",
+    "how": "Scripts that save time, like emailing 800+ people with their certificates.",
+    "proof": "Google and Michigan Python courses"
+   },
+   {
+    "name": "SQL and databases",
+    "group": "dev",
+    "level": 2,
+    "match": "sql|database|postgres|sqlite|mysql",
+    "how": "I design the databases behind my apps.",
+    "proof": "IBM SQL course, SQL Server course"
+   },
+   {
+    "name": "Power BI and reports",
+    "group": "dev",
+    "level": 2,
+    "match": "power ?bi|dashboard|report|excel|analytics",
+    "how": "Dashboards, plus PDF and Excel reports from my apps.",
+    "proof": "Power BI course (IAT)"
+   },
+   {
+    "name": "Docker and GitHub",
+    "group": "dev",
+    "level": 2,
+    "match": "docker|container|\\bgit\\b|github|devops",
+    "how": "How I package and version my own apps.",
+    "proof": "Docker and GitHub Foundations"
+   },
+   {
+    "name": "Cloudflare and Firebase",
+    "group": "dev",
+    "level": 2,
+    "match": "cloudflare|firebase|supabase|vercel|hosting",
+    "how": "Where my apps and this site live.",
+    "proof": "Operight runs on Cloudflare"
+   },
+   {
+    "name": "Leading IT technicians",
+    "group": "lead",
+    "level": 3,
+    "match": "lead|manag|supervis|team|mentor",
+    "how": "I lead the group's IT support techs and I'm still hands-on.",
+    "proof": "Head of IT and Digital at AEQ"
+   },
+   {
+    "name": "Built IT from scratch",
+    "group": "lead",
+    "level": 3,
+    "match": "in.?house|insourc|build (a|the) team|set up|from scratch",
+    "how": "When our vendor failed, I set up in-house IT and hired the first tech.",
+    "proof": "Javelin Services"
+   },
+   {
+    "name": "Vendor management",
+    "group": "lead",
+    "level": 3,
+    "match": "vendor|supplier|contractor|procure|purchas|budget",
+    "how": "12+ vendors on the office move, plus repairs and renewals.",
+    "proof": "Office move project"
+   },
+   {
+    "name": "Project management",
+    "group": "lead",
+    "level": 3,
+    "match": "project|plan|deadline|stakeholder|ms project|jira|miro|notion",
+    "how": "Office move, ERP move, a SaaS project and a hackathon win as PM.",
+    "proof": "Best Idea Award, UXMM Buildathon"
+   },
+   {
+    "name": "Running a business",
+    "group": "lead",
+    "level": 2,
+    "match": "general manager|business|okulus|client|customer",
+    "how": "I run Okulus Offices, our smart office business.",
+    "proof": "Okulus Offices"
+   },
+   {
+    "name": "Working across countries",
+    "group": "lead",
+    "level": 3,
+    "match": "international|remote|time zone|multicultural|travel|global|exchange",
+    "how": "A remote job for a US company, work trips to Madrid and the UK, and six exchanges in Singapore, Thailand and Korea.",
+    "proof": "Openfor, Madrid 2025, UK 2026, Temasek Foundation SCALE"
+   },
+   {
+    "name": "Graphic design",
+    "group": "art",
+    "level": 3,
+    "match": "design|illustrator|photoshop|figma|canva|graphic",
+    "how": "Posts, brochures and branding for three companies.",
+    "proof": "Photoshop course (Udemy)"
+   },
+   {
+    "name": "Video and content",
+    "group": "art",
+    "level": 2,
+    "match": "video|content|photo|edit",
+    "how": "A 3-month corporate video and the \"Meet Javelin\" series.",
+    "proof": "Javelin Services"
+   },
+   {
+    "name": "Digital marketing and ads",
+    "group": "art",
+    "level": 2,
+    "match": "marketing|ads|advert|social media|seo|campaign",
+    "how": "My ads brought 30% more service inquiries at Javelin.",
+    "proof": "WordPress and SEO course"
+   },
+   {
+    "name": "Events and CSR",
+    "group": "art",
+    "level": 2,
+    "match": "event|csr|party|sponsor",
+    "how": "Staff parties for 100+ and rebuilding homes after the Mandalay earthquake.",
+    "proof": "Javelin Services"
+   },
+   {
+    "name": "English",
+    "group": "lang",
+    "level": 3,
+    "match": "english|communicat|written|verbal",
+    "how": "Fluent. CEFR C1 from the British Council.",
+    "proof": "EnglishScore C1"
+   },
+   {
+    "name": "Burmese",
+    "group": "lang",
+    "level": 3,
+    "match": "burmese|myanmar",
+    "how": "My first language.",
+    "proof": ""
+   },
+   {
+    "name": "Japanese, Korean, Bahasa Indonesia",
+    "group": "lang",
+    "level": 1,
+    "match": "japanese|korean|indonesian|bahasa",
+    "how": "Basic. Enough for a friendly chat.",
+    "proof": "5 weeks in Korea (GKS 2019)"
+   }
+  ],
+  "roles": [
+   {
+    "name": "IT Support Specialist",
+    "ad": "IT support specialist for 200 users. Windows, macOS, Microsoft 365, Intune, Active Directory, printers, ticketing, onboarding, good English, VPN, Wi-Fi."
+   },
+   {
+    "name": "Service Desk Analyst",
+    "ad": "Service desk analyst. ITIL incident and request management, ticketing, SLA, first-line support, password resets, Microsoft 365, Outlook, Teams, documentation, ServiceNow."
+   },
+   {
+    "name": "IT Operations Engineer",
+    "ad": "IT operations engineer. Windows Server, Active Directory, networking, TCP/IP, DNS, DHCP, firewall, VPN, Intune, Defender, vendor management, Azure, asset management."
+   },
+   {
+    "name": "IT Executive (SME)",
+    "ad": "IT executive for a growing company. Manage the IT team, vendors and budget, office network and CCTV, Microsoft 365, cloud ERP, projects, training staff."
+   }
+  ],
+  "gaps": [
+   {
+    "match": "azure",
+    "label": "Azure"
+   },
+   {
+    "match": "aws|amazon web",
+    "label": "AWS"
+   },
+   {
+    "match": "ccna|ccnp",
+    "label": "Cisco certification"
+   },
+   {
+    "match": "sccm|mecm|configuration manager",
+    "label": "SCCM"
+   },
+   {
+    "match": "servicenow",
+    "label": "ServiceNow"
+   },
+   {
+    "match": "jamf",
+    "label": "Jamf"
+   },
+   {
+    "match": "vmware|hyper-?v|virtuali",
+    "label": "VMware or Hyper-V"
+   },
+   {
+    "match": "arabic",
+    "label": "Arabic"
+   },
+   {
+    "match": "itil (v4 )?(foundation|certif)",
+    "label": "ITIL certificate"
+   },
+   {
+    "match": "comptia|a\\+|network\\+",
+    "label": "CompTIA certificate"
+   },
+   {
+    "match": "powershell",
+    "label": "PowerShell scripting"
+   }
+  ]
+ },
+ "career": {
+  "jobs": [
+   {
+    "level": "Level 1",
+    "title": "Business IT Assistant",
+    "company": "Openfor.co, California (remote)",
+    "start": "2020-10",
+    "end": "2022-03",
+    "dates": "Oct 2020 to Feb 2022",
+    "lane": 0,
+    "color": "var(--coral)",
+    "highlights": [
+     "Joined as an intern and was picked from 8 interns for a permanent role.",
+     "Supported employees and clients across time zones, fully remote.",
+     "Managed a small team and led a website redesign with new backend features."
+    ],
+    "tags": [
+     "Remote support",
+     "Time zones",
+     "Web"
+    ],
+    "barLabel": ""
+   },
+   {
+    "level": "Level 2",
+    "title": "Digital Marketing Executive",
+    "company": "Javelin Services, Yangon",
+    "start": "2022-01",
+    "end": "2023-12",
+    "dates": "Jan 2022 to Dec 2023",
+    "lane": 1,
+    "color": "var(--teal)",
+    "highlights": [
+     "Reported to the chairman and ran our whole digital presence.",
+     "My ads brought 30% more service inquiries.",
+     "When our IT vendor failed, I built an in-house IT team from scratch. That led to my promotion."
+    ],
+    "tags": [
+     "Digital marketing",
+     "Ads",
+     "IT setup",
+     "Video"
+    ],
+    "barLabel": ""
+   },
+   {
+    "level": "Level 3",
+    "title": "Head of IT & Digital",
+    "company": "Aequitas Holdings (AEQ)",
+    "start": "2023-12",
+    "end": "now",
+    "dates": "Dec 2023 to now",
+    "lane": 0,
+    "color": "var(--plum)",
+    "highlights": [
+     "Hands-on support every day for 150+ users: accounts, Intune, Defender, devices and Wi-Fi.",
+     "Ran our 3-floor office move: 7 months, 12+ vendors, on time.",
+     "Built our ticketing, asset and LMS tools, and I run Okulus Offices."
+    ],
+    "tags": [
+     "Microsoft 365",
+     "Intune",
+     "Defender",
+     "Active Directory",
+     "Networks",
+     "Leading a team"
+    ],
+    "barLabel": ""
+   },
+   {
+    "level": "Next level",
+    "title": "Your IT team",
+    "company": "Dubai, from early 2027",
+    "start": "2027-01",
+    "end": "",
+    "dates": "Early 2027",
+    "lane": 1,
+    "color": "var(--mint)",
+    "highlights": [
+     "Looking for an IT support or IT operations role with a strong team.",
+     "Happy to interview now, online or in person.",
+     "Bringing six years of support, building and leading."
+    ],
+    "tags": [
+     "IT support",
+     "IT operations"
+    ],
+    "barLabel": "Dubai"
+   }
+  ],
+  "education": [
+   {
+    "years": "2015 to 2016",
+    "title": "Level 4 Diploma in Business Computing",
+    "school": "NCC Education, UK",
+    "note": "My first step into computing: programming, databases and business IT.",
+    "icon": "chip"
+   },
+   {
+    "years": "2015 to 2020",
+    "title": "Mechanical Engineering studies",
+    "school": "Yangon Technological University",
+    "note": "COVID-19 and the political crisis stopped it. That is how I found IT, and I never looked back.",
+    "icon": "gear"
+   },
+   {
+    "years": "2025 to 2026",
+    "title": "BSc Information Technology (Top-Up)",
+    "school": "European International University, Paris",
+    "note": "Topping up my IT experience with a full degree.",
+    "icon": "cap"
+   }
+  ]
+ },
+ "more": {
+  "cards": [
+   {
+    "title": "Leading teams",
+    "text": "I lead the IT support technicians, the digital marketing team and the creative team across the group."
+   },
+   {
+    "title": "Built IT from scratch",
+    "text": "When our IT vendor failed, I set up an in-house IT department, hired the first team member and took the work back in-house."
+   },
+   {
+    "title": "The 3-floor office move",
+    "text": "Seven months, AutoCAD and SketchUp plans, power, network and security layouts, HVAC and power-load checks, and 12+ vendors. On time and on budget."
+   },
+   {
+    "title": "Running Okulus Offices",
+    "text": "I helped the chairman shape the smart office idea for one floor, and now run Okulus Offices as its general manager."
+   },
+   {
+    "title": "Madrid 2025, UK 2026",
+    "text": "I travelled to Madrid and the UK to work with a US-based company on a pest-control SaaS platform for Javelin."
+   },
+   {
+    "title": "Digital transformation",
+    "text": "Leading our move from an on-premise ERP to the cloud, plus workshops, infrastructure upgrades, security awareness and automated workflows."
+   },
+   {
+    "title": "Rebuilding homes in Mandalay",
+    "text": "I manage our CSR project to rebuild homes for families hit by the Mandalay earthquake."
+   },
+   {
+    "title": "Creative work",
+    "text": "A 3-month corporate video, the \"Meet Javelin\" interview series, artist-made company calendars, and ads that grew our reach."
+   },
+   {
+    "title": "Staff parties for 100+",
+    "text": "I organised the annual staff parties two years running, one on a cruise and one at a big hotel. Both got great feedback."
+   },
+   {
+    "title": "First hackathon, two awards",
+    "text": "At the Into the AI Ocean Buildathon (Nov 2026) I was project manager for a team of strangers. Our AI stock dashboard, StockSense, won Best Idea and SGD 1,000 in funding."
+   },
+   {
+    "title": "Python that emailed 800 people",
+    "text": "As a volunteer team lead for Myanmar's first virtual university student forum, I wrote a Python script that emailed 800+ people and made every certificate."
+   },
+   {
+    "title": "Six exchanges abroad",
+    "text": "Six exchange programmes from 2018 to 2021: six months at Republic Polytechnic, Singapore (Temasek Foundation SCALE), GKS at Chosun University in Korea, forums at SUTD and SMU in Singapore, and two ASEAN youth programmes in Thailand."
+   },
+   {
+    "title": "Leading since uni",
+    "text": "Picked from 8 interns for a permanent role at Openfor. Before that: AIESEC team leader with 12 startup partners, MC for a JICA energy conference, and helper at the US Embassy's Makerfest 2020."
+   }
+  ]
+ },
+ "certificates": {
+  "steps": [
+   {
+    "name": "Technical Support Fundamentals",
+    "date": "Mar 2025",
+    "code": "6TNZMBP0MJHI"
+   },
+   {
+    "name": "Computer Networking",
+    "date": "Feb 2025",
+    "code": "QXR2Q0RCTQX5"
+   },
+   {
+    "name": "Operating Systems",
+    "date": "Apr 2025",
+    "code": "S6B5J6P5IRFE"
+   },
+   {
+    "name": "System Administration",
+    "date": "Nov 2025",
+    "code": "KCNQTCH8R88S"
+   },
+   {
+    "name": "IT Security",
+    "date": "Jan 2026",
+    "code": "B1WYOUFRZ8ZE"
+   },
+   {
+    "name": "Job Search with AI",
+    "date": "Jan 2026",
+    "code": "CCYNVCCX4TPN"
+   }
+  ],
+  "list": [
+   {
+    "name": "Google IT Support Professional Certificate",
+    "issuer": "Google, Coursera",
+    "date": "2026-01",
+    "topic": "it",
+    "tags": "Help desk, Networking, Operating systems, System administration, IT security",
+    "note": "Six courses, from support basics to security.",
+    "link": "https://coursera.org/verify/professional-cert/KIDS9J5Q60E5"
+   },
+   {
+    "name": "Cloud Management with Microsoft Intune",
+    "issuer": "LinkedIn Learning",
+    "date": "2026-02",
+    "topic": "it",
+    "tags": "Intune, Device management, Cloud management",
+    "note": "Enrolling and managing devices from the cloud. 2 h 40 min.",
+    "link": ""
+   },
+   {
+    "name": "Introduction to Microsoft 365 Copilot",
+    "issuer": "Microsoft, Coursera",
+    "date": "2024-06",
+    "topic": "it",
+    "tags": "Microsoft 365, Copilot, AI at work",
+    "note": "Plus a hands-on Copilot workshop by Styava the same month.",
+    "link": ""
+   },
+   {
+    "name": "Server Basic Course",
+    "issuer": "The Linux Lab, Myanmar",
+    "date": "2018-12",
+    "topic": "it",
+    "tags": "Linux, Servers",
+    "note": "20 hours of hands-on server basics.",
+    "link": ""
+   },
+   {
+    "name": "Level 4 Diploma in Computing",
+    "issuer": "NCC Education, UK",
+    "date": "2016-07",
+    "topic": "it",
+    "tags": "Computing, Programming, Databases",
+    "note": "UK qualification regulated by Ofqual.",
+    "link": ""
+   },
+   {
+    "name": "Docker Foundations Professional Certificate",
+    "issuer": "Docker, LinkedIn Learning",
+    "date": "2026-01",
+    "topic": "ops",
+    "tags": "Docker, Docker Compose, Containers",
+    "note": "Learning path plus Learning Docker, Your First Project and Docker Compose.",
+    "link": ""
+   },
+   {
+    "name": "Odoo 17 Development Course",
+    "issuer": "Institute of Advanced Technologies",
+    "date": "2026-02",
+    "topic": "ops",
+    "tags": "Odoo, ERP, Python",
+    "note": "36 hours, Dec 2025 to Feb 2026.",
+    "link": ""
+   },
+   {
+    "name": "GitHub Foundations",
+    "issuer": "GitHub",
+    "date": "2025",
+    "topic": "ops",
+    "tags": "Git, GitHub, Version control",
+    "note": "How I keep my own apps versioned and shared.",
+    "link": ""
+   },
+   {
+    "name": "Microsoft Power BI Basic",
+    "issuer": "Institute of Advanced Technologies",
+    "date": "2025-11",
+    "topic": "data",
+    "tags": "Power BI, Dashboards, Reports",
+    "note": "24 hours, Oct to Nov 2025.",
+    "link": ""
+   },
+   {
+    "name": "Databases and SQL for Data Science",
+    "issuer": "IBM, Coursera",
+    "date": "2025",
+    "topic": "data",
+    "tags": "SQL, Databases",
+    "note": "Writing queries and working with real databases.",
+    "link": ""
+   },
+   {
+    "name": "Crash Course on Python",
+    "issuer": "Google, Coursera",
+    "date": "2025",
+    "topic": "data",
+    "tags": "Python, Automation",
+    "note": "Python for everyday IT tasks.",
+    "link": ""
+   },
+   {
+    "name": "Data Analytics and Visualization Job Simulation",
+    "issuer": "Accenture, Forage",
+    "date": "2024-05",
+    "topic": "data",
+    "tags": "Data cleaning, Data modelling, Visualisation, Presenting",
+    "note": "Cleaned, modelled and presented data to a client.",
+    "link": ""
+   },
+   {
+    "name": "IBM Data Science courses",
+    "issuer": "IBM, Coursera",
+    "date": "2021-06",
+    "topic": "data",
+    "tags": "Python, Data science tools, Jupyter",
+    "note": "Tools for Data Science, Python for Data Science, AI and Development, and a Python project.",
+    "link": "https://coursera.org/verify/H8N8U8FUA266"
+   },
+   {
+    "name": "Python 3 Programming Specialization",
+    "issuer": "University of Michigan, Coursera",
+    "date": "2020-10",
+    "topic": "data",
+    "tags": "Python, APIs, OpenCV",
+    "note": "Five courses, plus Programming for Everybody.",
+    "link": ""
+   },
+   {
+    "name": "CS50x Introduction to Computer Science",
+    "issuer": "Harvard University, edX",
+    "date": "2020",
+    "topic": "data",
+    "tags": "C, Python, SQL, Web",
+    "note": "Nine problem sets and a final project.",
+    "link": ""
+   },
+   {
+    "name": "Querying Microsoft SQL Server 2012",
+    "issuer": "Microsoft Learning Partner",
+    "date": "2016-05",
+    "topic": "data",
+    "tags": "SQL Server, T-SQL",
+    "note": "Official Microsoft course 70-461.",
+    "link": ""
+   },
+   {
+    "name": "Web Scraping with Python and Statistics Foundations",
+    "issuer": "LinkedIn Learning",
+    "date": "",
+    "topic": "data",
+    "tags": "Python, Web scraping, Statistics",
+    "note": "Two short courses.",
+    "link": ""
+   },
+   {
+    "name": "HTML and JavaScript",
+    "issuer": "SoloLearn",
+    "date": "2018-11",
+    "topic": "web",
+    "tags": "HTML, JavaScript",
+    "note": "HTML Fundamentals (2017) and JavaScript (2018).",
+    "link": ""
+   },
+   {
+    "name": "WordPress Websites and SEO",
+    "issuer": "Coursera Project Network",
+    "date": "2022-01",
+    "topic": "web",
+    "tags": "WordPress, SEO",
+    "note": "Build a full WordPress site, then grow its search traffic.",
+    "link": "https://coursera.org/verify/W6XQYX6SEUL6"
+   },
+   {
+    "name": "Professional Adobe Photoshop CC",
+    "issuer": "Udemy",
+    "date": "2021-05",
+    "topic": "web",
+    "tags": "Photoshop, Photo editing",
+    "note": "10.5 hours with advanced training.",
+    "link": ""
+   },
+   {
+    "name": "SketchUp Fundamentals",
+    "issuer": "SketchUp",
+    "date": "2024-06",
+    "topic": "web",
+    "tags": "SketchUp, 3D layouts",
+    "note": "3D models for spaces and layouts.",
+    "link": ""
+   },
+   {
+    "name": "Autodesk Fusion 360, two courses",
+    "issuer": "Autodesk, Coursera",
+    "date": "2020-10",
+    "topic": "web",
+    "tags": "3D CAD, Product design",
+    "note": "Mechanical design and manufacturing, one with honors.",
+    "link": "https://coursera.org/verify/FTCGB4FXB9U8"
+   },
+   {
+    "name": "AI Career Readiness Training",
+    "issuer": "ASEAN Foundation, with LinkedIn",
+    "date": "2026-10",
+    "topic": "more",
+    "tags": "AI at work",
+    "note": "Using AI tools well at work.",
+    "link": ""
+   },
+   {
+    "name": "Into the AI Ocean Buildathon",
+    "issuer": "UXMM",
+    "date": "2026-11",
+    "topic": "more",
+    "tags": "AI products, Project management",
+    "note": "Project manager for StockSense, an AI stock dashboard. Won the Best Idea Award and SGD 1,000 in funding.",
+    "link": ""
+   },
+   {
+    "name": "AI CEOs Workshop",
+    "issuer": "Engbrain, Bangkok",
+    "date": "2026-11",
+    "topic": "more",
+    "tags": "AI workflows, Claude",
+    "note": "A hands-on day building real business workflows with AI.",
+    "link": ""
+   },
+   {
+    "name": "English, CEFR C1 Advanced",
+    "issuer": "EnglishScore, British Council",
+    "date": "2021-08",
+    "topic": "more",
+    "tags": "English",
+    "note": "Score 500. Fluent in speaking, reading and writing.",
+    "link": ""
+   },
+   {
+    "name": "Pest Awareness Training",
+    "issuer": "Javelin Services",
+    "date": "2022-01",
+    "topic": "more",
+    "tags": "Pest control",
+    "note": "Knowing the business behind our pest-control software.",
+    "link": ""
+   },
+   {
+    "name": "Microsoft Project",
+    "issuer": "Skill Aid Institute",
+    "date": "2019-09",
+    "topic": "more",
+    "tags": "Project planning, Scheduling",
+    "note": "Three-day course in planning and tracking projects.",
+    "link": ""
+   },
+   {
+    "name": "GKS 2019 for ASEAN Science and Engineering",
+    "issuer": "Chosun University, Korea",
+    "date": "2019-08",
+    "topic": "more",
+    "tags": "Engineering, Teamwork abroad",
+    "note": "Five weeks in Korea on a government programme.",
+    "link": ""
+   },
+   {
+    "name": "Business Management and Administration",
+    "issuer": "Myanmar Institute of Business (ICM, UK)",
+    "date": "",
+    "topic": "more",
+    "tags": "Business, Management",
+    "note": "Single subject diploma.",
+    "link": ""
+   }
+  ]
+ },
+ "apps": [
+  {
+   "name": "Keepit",
+   "tagline": "IT assets and renewals in one place",
+   "icon": "img/keepit.svg",
+   "style": "",
+   "bullets": [
+    "Every laptop, phone and monitor, who has it, plus repairs, borrows and QR labels",
+    "Licences, subscriptions and domains, with Telegram reminders before they expire",
+    "Employee 360 and one-step offboarding that returns every asset"
+   ],
+   "tech": [
+    "Python",
+    "React",
+    "PostgreSQL",
+    "Docker"
+   ],
+   "linkLabel": "See the code on GitHub",
+   "linkUrl": "https://github.com/heinhtetthu/keepit",
+   "note": "Merges two earlier tools I built, AssetWise and Renewly.",
+   "rows": [
+    {
+     "label": "MacBook Pro 14",
+     "value": "Assigned",
+     "tone": "g"
+    },
+    {
+     "label": "Dell monitor 27\"",
+     "value": "In repair",
+     "tone": "r"
+    },
+    {
+     "label": "Microsoft 365 licence",
+     "value": "Renews in 12 days",
+     "tone": "y"
+    },
+    {
+     "label": "Domain renewal",
+     "value": "Reminder sent",
+     "tone": "g"
+    }
+   ]
+  },
+  {
+   "name": "Operight",
+   "tagline": "Inventory assistant for small retail and food businesses",
+   "icon": "img/operight.webp",
+   "style": "",
+   "bullets": [
+    "Stock by branch, batch and expiry date",
+    "A full, auditable history of every stock movement",
+    "Clear risk alerts and reports, with roles for admins, editors and viewers"
+   ],
+   "tech": [
+    "Next.js",
+    "TypeScript",
+    "Cloudflare Workers",
+    "D1",
+    "Firebase"
+   ],
+   "linkLabel": "Open Operight",
+   "linkUrl": "https://operight.heinhtetthu.workers.dev/",
+   "note": "Runs fully on Cloudflare.",
+   "rows": [
+    {
+     "label": "Rice 5 kg, batch B12",
+     "value": "Expires in 4 days",
+     "tone": "r"
+    },
+    {
+     "label": "Cooking oil 1 L",
+     "value": "Low stock",
+     "tone": "y"
+    },
+    {
+     "label": "Flour 1 kg",
+     "value": "Healthy",
+     "tone": "g"
+    },
+    {
+     "label": "Stock out, Branch 2",
+     "value": "Logged 09:42",
+     "tone": "g"
+    }
+   ]
+  },
+  {
+   "name": "JavUp Training",
+   "tagline": "Daily training for pest-control technicians",
+   "icon": "img/javup.webp",
+   "style": "",
+   "bullets": [
+    "Daily quizzes in English, Burmese and Vietnamese",
+    "An installable app with reminders and saved drafts",
+    "Pest Patrol, a small game that unlocks after each quiz"
+   ],
+   "tech": [
+    "TypeScript",
+    "Web app (PWA)",
+    "Web Push"
+   ],
+   "linkLabel": "",
+   "linkUrl": "",
+   "note": "Built for Javelin Services. Private code, demo on request.",
+   "rows": [
+    {
+     "label": "Today's quiz",
+     "value": "10 questions",
+     "tone": "y"
+    },
+    {
+     "label": "Termite signs",
+     "value": "Correct",
+     "tone": "g"
+    },
+    {
+     "label": "Bait station check",
+     "value": "Correct",
+     "tone": "g"
+    },
+    {
+     "label": "Pest Patrol",
+     "value": "Unlocked",
+     "tone": "g"
+    }
+   ]
+  },
+  {
+   "name": "SagaPyaw",
+   "tagline": "Burmese text-to-speech that runs in the browser",
+   "icon": "img/saga.webp",
+   "style": "wave",
+   "bullets": [
+    "Four natural Burmese voices on an open AI model",
+    "Runs on the device and works offline after the first download",
+    "Natural pauses, speed and pitch you can control"
+   ],
+   "tech": [
+    "TypeScript",
+    "On-device AI",
+    "Service worker"
+   ],
+   "linkLabel": "",
+   "linkUrl": "",
+   "note": "Personal project. Private code, demo on request.",
+   "rows": []
+  },
+  {
+   "name": "Expense Tracker",
+   "tagline": "Travel and everyday spending on iPhone",
+   "icon": "img/expense.webp",
+   "style": "",
+   "bullets": [
+    "Cash in several currencies, with exchange logs",
+    "Mark travel costs as reclaimable and track who owes what",
+    "Charts and PDF reports, with all data kept on the phone"
+   ],
+   "tech": [
+    "React Native",
+    "Expo",
+    "SQLite"
+   ],
+   "linkLabel": "",
+   "linkUrl": "",
+   "note": "Personal project. Private code, demo on request.",
+   "rows": [
+    {
+     "label": "Taxi, Madrid",
+     "value": "EUR 18.50",
+     "tone": "y"
+    },
+    {
+     "label": "Exchange USD to GBP",
+     "value": "Logged",
+     "tone": "g"
+    },
+    {
+     "label": "Hotel deposit",
+     "value": "Reclaimable",
+     "tone": "r"
+    },
+    {
+     "label": "Lunch, London",
+     "value": "GBP 12.00",
+     "tone": "y"
+    }
+   ]
+  },
+  {
+   "name": "Okulus Offices",
+   "tagline": "Website for the smart office I run",
+   "icon": "img/okulus-lobby.webp",
+   "style": "photo",
+   "bullets": [
+    "Private offices, hot desks and meeting rooms",
+    "Built from the brief to launch",
+    "Photos of the real space we fitted out on level 3"
+   ],
+   "tech": [
+    "TypeScript",
+    "React",
+    "Vercel"
+   ],
+   "linkLabel": "Visit the website",
+   "linkUrl": "https://okulus-website.vercel.app",
+   "note": "I'm also the general manager of Okulus Offices.",
+   "rows": []
+  }
+ ],
+ "chat": {
+  "suggestions": [
+   "Can he manage Intune?",
+   "Why should we hire him?",
+   "What can't he do yet?",
+   "Can he lead a team?",
+   "Can he set up an office network?",
+   "Has he won anything?",
+   "Tell me a joke",
+   "When can he start?"
+  ],
+  "openers": [
+   "Yes.",
+   "Yep.",
+   "Absolutely.",
+   "Short answer: yes.",
+   "Yes, happily."
+  ],
+  "unknown": [
+   "Good question. That isn't something I've listed here, so I won't guess. Email me at heinhtetthu@outlook.com and I'll give you a straight answer.",
+   "404: answer not found. I'd rather not make one up. Email heinhtetthu@outlook.com and I'll reply properly.",
+   "That one's outside my knowledge base, and I don't do guesswork. Try rephrasing, or email heinhtetthu@outlook.com.",
+   "Hmm, my parser didn't catch that. Try a skill or a task, like \"Can he manage Intune?\""
+  ],
+  "qa": [
+   {
+    "match": "who (are|is)|about (you|him|allen)|introduce|summary|tell me about (yourself|you|him|allen)|your background|day to day|daily work|what do (you|he) do",
+    "answer": "I'm Allen, Head of IT & Digital at Aequitas Holdings, a group of three companies: pest control, travel and smart offices. Day to day I'm hands-on IT support for 150+ people: Microsoft 365, Intune, Defender, Active Directory, networks and devices. I also lead the IT, marketing and creative teams, and I build our internal tools.",
+    "followups": [
+     "How many years of experience?",
+     "Why should we hire you?",
+     "Which tools did you build?"
+    ]
+   },
+   {
+    "match": "why (should|would|hire|you|him)|strength|stand out|best at|good fit|what makes",
+    "answer": "Three reasons. I fix problems fast and explain them in plain words. I've built things most support people haven't: an in-house IT team, a 3-floor office network and our own ticketing and asset tools. And I'm honest about what I don't know yet, then I learn it.",
+    "followups": [
+     "What don't you know yet?",
+     "Can you lead a team?"
+    ]
+   },
+   {
+    "match": "weak|don.?t (you |he )?know|not good|can.?t (you |he )?do|\\bdo yet|gaps?|improv|learning next|lack",
+    "answer": "Honestly: I haven't run Azure or AWS in production, I don't have a Cisco or CompTIA certificate yet, and I haven't used ServiceNow or SCCM. My firewall skills are basic. These are next on my list, and the Google IT Support certificate gave me a solid base.",
+    "followups": [
+     "Do you know Azure?",
+     "What certificates do you have?"
+    ]
+   },
+   {
+    "match": "how (many|much|long)|years|experience|senior|junior",
+    "answer": "About six years in all: 16 months of remote IT support for a US company (2020 to 2022), then IT and digital at Javelin Services, and three years now as Head of IT & Digital at Aequitas Holdings, supporting 150+ users.",
+    "followups": [
+     "What did you do at Javelin?",
+     "What do you do day to day?"
+    ]
+   },
+   {
+    "match": "intune|mdm|mobile device management|enrol|enroll|autopilot|endpoint manager",
+    "answer": "Yes. I enrol laptops, PCs and phones in Microsoft Intune for the group and manage them from there, alongside Microsoft Defender for device security. I also completed LinkedIn Learning's Cloud Management with Microsoft Intune course.",
+    "followups": [
+     "What about Defender?",
+     "How do you onboard new staff?"
+    ]
+   },
+   {
+    "match": "defender|antivirus|security|phish|malware|virus|awareness|cyber|mfa|2fa|password|hack(ed)?\\b|compromis",
+    "answer": "Yes. I use Microsoft Defender to keep devices safe, handle compromised-account cases (reset, sign out all sessions, check for misuse), and run security awareness sessions so staff spot phishing before they click.",
+    "followups": [
+     "Do you know Intune?",
+     "Do you train staff?"
+    ]
+   },
+   {
+    "match": "microsoft 365|office 365|m365|o365|exchange (online|server|admin)|outlook|teams|onedrive|sharepoint|admin cent|copilot|licen[cs]e",
+    "answer": "Yes, every day. I manage users, licences and mailboxes in the Microsoft 365 Admin Center, fix Outlook, Teams and OneDrive problems, and train staff to use the tools well, including Microsoft 365 Copilot.",
+    "followups": [
+     "Do you know Active Directory?",
+     "Do you know Intune?"
+    ]
+   },
+   {
+    "match": "google workspace|g ?suite|gmail|google drive",
+    "answer": "Yes. I support Google Workspace users too, alongside Microsoft 365.",
+    "followups": [
+     "Do you manage Microsoft 365?"
+    ]
+   },
+   {
+    "match": "active directory|\\bad\\b|azure ad|entra|account|permission|onboard|offboard|new (joiner|starter|staff|hire)|leaver|group policy|gpo",
+    "answer": "Yes. I create and update accounts and permissions for new joiners, role changes and leavers, in Active Directory and Microsoft 365. I even built an app that offboards a person and returns their assets in one step.",
+    "followups": [
+     "Which tools did you build?",
+     "Do you know Intune?"
+    ]
+   },
+   {
+    "match": "help ?desk|support|troubleshoot|fix|laptop|desktop|printer|scanner|hardware|software install|first.?line|level 1|\\bl1\\b|\\bl2\\b|end.?user|broken|not working",
+    "answer": "Yes, that's my daily work. I give first-level support to 150+ users on Windows, macOS, Microsoft 365, printers and Wi-Fi, on site and remotely, and escalate what needs a specialist.",
+    "followups": [
+     "Do you use ticketing and ITIL?",
+     "Can you set up an office network?"
+    ]
+   },
+   {
+    "match": "ticket|itil|service desk|sla|incident|request|escalat|asset|servicenow|jira",
+    "answer": "Yes. I work with ITIL practices for incidents, requests and assets, and I built our own ticketing and asset tools, so I know the process from both sides. I haven't used ServiceNow yet, but the ideas are the same.",
+    "followups": [
+     "Which tools did you build?",
+     "Do you have an ITIL certificate?"
+    ]
+   },
+   {
+    "match": "itil (cert|foundation)|certified itil",
+    "answer": "Not yet. I use ITIL practices every day, and the ITIL 4 Foundation certificate is one I'd like to take next.",
+    "followups": [
+     "What certificates do you have?"
+    ]
+   },
+   {
+    "match": "network|wi-?fi|wifi|lan|wan|dns|dhcp|tcp|vpn|router|switch|cabl|firewall|access point|internet",
+    "answer": "Yes. I handle TCP/IP, DNS, DHCP, LAN and Wi-Fi, VPNs and basic router and switch setup, and I directed the cabling and access points for our 3-floor office. For advanced firewall work I'd be honest that I'm at a basic level.",
+    "followups": [
+     "Tell me about the office move",
+     "Do you have a Cisco certificate?"
+    ]
+   },
+   {
+    "match": "cisco|ccna|ccnp|comptia|a\\+|network\\+|security\\+",
+    "answer": "Not yet. My networking comes from real work and the Google IT Support certificate. A CCNA or CompTIA certificate is on my list.",
+    "followups": [
+     "What certificates do you have?"
+    ]
+   },
+   {
+    "match": "cctv|camera|access control|fingerprint|biometric|door",
+    "answer": "Yes. I planned and oversaw the CCTV and fingerprint access control for our 3-floor office, working with the vendors who installed them.",
+    "followups": [
+     "Tell me about the office move"
+    ]
+   },
+   {
+    "match": "office move|move (an |the )?office|relocat(e|ion) (an |the )?office|fit.?out|autocad|sketchup|\\bcad\\b|electrical|contractor|floor plan|build.?out|construction|hvac",
+    "answer": "Our 3-floor office move was my biggest project. Over seven months I drew the AutoCAD and SketchUp plans, the power, network and security layouts, checked power loads and HVAC, worked with 12+ vendors and finished on time and on budget.",
+    "followups": [
+     "Do you manage vendors?",
+     "Can you set up an office network?"
+    ]
+   },
+   {
+    "match": "vendor|supplier|procure|purchas|budget|negotiat|quote",
+    "answer": "Yes. I handle our IT vendors for repairs, renewals and warranty claims, and I managed 12+ vendors on the office move. I also built Keepit to track renewals so nothing expires by surprise.",
+    "followups": [
+     "Tell me about the office move"
+    ]
+   },
+   {
+    "match": "vendor fail|insourc|in.?house|from scratch|set up an? it|build an? it|new it (team|department)",
+    "answer": "Yes. When our IT vendor failed at Javelin, I built an in-house IT department from scratch, hired and managed the first team member, and took the work back in-house. That led to my promotion.",
+    "followups": [
+     "Can you lead a team?"
+    ]
+   },
+   {
+    "match": "javelin|pest|digital marketing executive",
+    "answer": "I joined Javelin Services, a big pest-control company, in 2022 as Digital Marketing Executive reporting to the chairman. My ads brought 30% more service inquiries. When the IT vendor failed I built in-house IT, and that led to my role as Head of IT & Digital for the whole group.",
+    "followups": [
+     "Tell me about Madrid and the UK",
+     "What do you do day to day?"
+    ]
+   },
+   {
+    "match": "openfor|first job|intern|us.?based|remote (job|work)|work remote",
+    "answer": "My first IT job was remote, for Openfor.co in California (2020 to 2022). I was picked from 8 interns for a permanent role as Business IT Assistant, supporting staff and clients across time zones, and I led a website redesign.",
+    "followups": [
+     "How many years of experience?"
+    ]
+   },
+   {
+    "match": "lead|manag|team|supervis|mentor|coach|head of|people",
+    "answer": "Yes. I lead the group's IT support technicians, plus the digital marketing and creative teams, and I'm the general manager of Okulus Offices. I'm still hands-on every day.",
+    "followups": [
+     "Did you build a team from scratch?",
+     "Tell me about Okulus Offices"
+    ]
+   },
+   {
+    "match": "okulus|smart office|co.?working|serviced office|general manager|\\bgm\\b|run(ning)? a business|business",
+    "answer": "I run Okulus Offices, our smart office business on level 3 of our building, as its general manager. I helped the chairman shape the idea during the office move.",
+    "followups": [
+     "Tell me about the office move"
+    ]
+   },
+   {
+    "match": "abroad|travel|madrid|spain|\\buk\\b|england|london|international|overseas|saas|time ?zone|korea\\b|across countries|exchange|singapore|thailand|asean|temasek|polytechnic|chosun",
+    "answer": "Yes. I went to Madrid in 2025 and the UK in 2026 to work with a US-based company on a pest-control SaaS platform. I also worked remotely for a US company for 16 months. Before that, I joined six exchange programmes in Singapore, Thailand and Korea (2018 to 2021), including six months at Republic Polytechnic in Singapore.",
+    "followups": [
+     "Are you moving to Dubai?"
+    ]
+   },
+   {
+    "match": "transform|automat|workflow|streamlin|process|digiti[sz]|new tools|change management|erp|odoo|migrat",
+    "answer": "Yes. I'm leading our move from an on-premise ERP to the cloud, I finished a 36-hour Odoo 17 development course, and I've run workshops, upgrades and automated workflows across the group.",
+    "followups": [
+     "Do you know Azure or AWS?"
+    ]
+   },
+   {
+    "match": "azure|aws|amazon web|google cloud|gcp",
+    "answer": "Not in production yet. My cloud work is the ERP move and my own apps on Cloudflare, Firebase and Supabase. I'd be glad to get certified on Azure if your team uses it.",
+    "followups": [
+     "What don't you know yet?"
+    ]
+   },
+   {
+    "match": "sccm|mecm|configuration manager|jamf|vmware|hyper-?v|virtuali|powershell",
+    "answer": "Not yet, honestly. I manage devices with Intune today. These are tools I'd pick up quickly on the job.",
+    "followups": [
+     "Do you know Intune?"
+    ]
+   },
+   {
+    "match": "cloudflare|firebase|supabase|vercel|host",
+    "answer": "Yes. My own apps run on Cloudflare Workers and D1, Firebase and Supabase, and this site is on Cloudflare Pages.",
+    "followups": [
+     "Can you build an app?"
+    ]
+   },
+   {
+    "match": "hackathon|buildathon|award|prize|\\bwon\\b|stocksense|competition",
+    "answer": "At my first buildathon, Into the AI Ocean by UXMM (Nov 2026), I was project manager for a team I had just met. Our AI stock dashboard, StockSense, won the Best Idea Award and SGD 1,000 in funding to keep building.",
+    "followups": [
+     "Can you manage projects?"
+    ]
+   },
+   {
+    "match": "project manag|projects?|deadline|plan(ning)?|stakeholder|ms project|miro|notion",
+    "answer": "Yes. I've run a 7-month office move, our cloud ERP move, an international SaaS project and a hackathon team. I plan in Microsoft Project and Miro.",
+    "followups": [
+     "Tell me about the office move",
+     "Tell me about the hackathon"
+    ]
+   },
+   {
+    "match": "tools? (did )?(you|he) (built|build)|which tools|built|keepit|operight|javup|screenocr|own app",
+    "answer": "I built our ticketing tool, Keepit for IT assets and renewals, an LMS app, JavUp for technician training, Operight for inventory and ScreenOCR for Mac. Most are in the Apps section. Company tools use sample data there.",
+    "followups": [
+     "Can you build an app?"
+    ]
+   },
+   {
+    "match": "web|site|app|develop|code|coding|program|react|next|javascript|typescript|software",
+    "answer": "Yes. I build web and mobile apps with AI-assisted coding: React, Next.js, TypeScript, Python and React Native. Keepit, Operight and JavUp are a few you can see in the Apps section.",
+    "followups": [
+     "Which tools did you build?",
+     "Do you know Python?"
+    ]
+   },
+   {
+    "match": "\\bai\\b|chatgpt|claude|gpt|artificial|vibe",
+    "answer": "Yes. I use AI every day to build tools and work faster, and I train staff to use it well. I took the AI CEOs Workshop in Bangkok and an AI career course with LinkedIn in 2026.",
+    "followups": [
+     "Tell me about the hackathon"
+    ]
+   },
+   {
+    "match": "python|sql|data|power ?bi|report|dashboard|excel|database|postgres|script",
+    "answer": "Yes. I use SQL, Python and Power BI for data and dashboards, and my apps make PDF and Excel reports. As a volunteer, I once wrote a Python script that emailed 800+ forum applicants and made all their certificates.",
+    "followups": [
+     "What certificates do you have?"
+    ]
+   },
+   {
+    "match": "design|graphic|illustrator|photoshop|figma|canva|video|brand|creative",
+    "answer": "Yes. I design graphics, brochures and social posts in Illustrator, Photoshop, Figma and Canva, edit video, and lead the creative team. I produced a 3-month corporate video and the \"Meet Javelin\" series.",
+    "followups": [
+     "Do you do marketing?"
+    ]
+   },
+   {
+    "match": "marketing|ads|advert|social media|campaign|sponsor|seo",
+    "answer": "Yes. I lead the digital marketing team and run ads. At Javelin my ads brought 30% more service inquiries.",
+    "followups": [
+     "Do you do events and CSR?"
+    ]
+   },
+   {
+    "match": "event|csr|party|charity|earthquake|mandalay|volunteer|aiesec|jica",
+    "answer": "Yes. I organise staff parties for 100+ people and lead our CSR project rebuilding homes after the Mandalay earthquake. Earlier I volunteered with AIESEC, JICA and the US Embassy's Makerfest.",
+    "followups": [
+     "Can you lead a team?"
+    ]
+   },
+   {
+    "match": "train|workshop|teach|document|guide|sop|present|explain",
+    "answer": "Yes. I write user guides and SOPs and run workshops for staff on Microsoft 365, AI, security and design tools. I explain tech in plain words.",
+    "followups": [
+     "Do you speak English well?"
+    ]
+   },
+   {
+    "match": "mac|linux|windows|server|ios|android|operating",
+    "answer": "Yes. I support Windows, Windows Server, macOS, Linux, iOS and Android. I even built a Mac menu bar app, ScreenOCR.",
+    "followups": [
+     "Can you build an app?"
+    ]
+   },
+   {
+    "match": "docker|github|git\\b|container|devops",
+    "answer": "Yes. I use Docker and GitHub for my own apps and hold the Docker Foundations and GitHub Foundations certificates.",
+    "followups": [
+     "What certificates do you have?"
+    ]
+   },
+   {
+    "match": "arabic|\\bhindi|\\burdu|\\bfrench|\\bgerman|\\bmandarin|\\bchinese|\\btagalog",
+    "answer": "Not yet. I speak English (C1), Burmese, and basic Japanese, Korean and Bahasa Indonesia. I'd love to learn some Arabic in Dubai.",
+    "followups": [
+     "Are you moving to Dubai?"
+    ]
+   },
+   {
+    "match": "english|language|speak|communicat|japanese|korean|bahasa|indonesian|burmese|myanmar",
+    "answer": "Yes. My English is fluent (CEFR C1, British Council). I also speak Burmese, and basic Japanese, Korean and Bahasa Indonesia.",
+    "followups": [
+     "Do you train staff?"
+    ]
+   },
+   {
+    "match": "dubai|uae|visa|relocat|move|start|join|available|notice|when|where (are|is) (you|he)|based|location",
+    "answer": "I'm moving to Dubai in early 2027 and happy to interview now. Email me and we can talk about dates.",
+    "followups": [
+     "How can I contact you?"
+    ]
+   },
+   {
+    "match": "contact|email|phone|call|whatsapp|linkedin|reach|interview",
+    "answer": "Email heinhtetthu@outlook.com or call +971 50 297 8582. My LinkedIn is linkedin.com/in/hein-htet-thu.",
+    "followups": []
+   },
+   {
+    "match": "salary|\\bpay\\b|\\brate\\b|package|compensation|expect",
+    "answer": "Happy to talk about that directly. Email me at heinhtetthu@outlook.com.",
+    "followups": [
+     "How can I contact you?"
+    ]
+   },
+   {
+    "match": "degree|study|educat|universit|college|bsc|bachelor|diploma|school",
+    "answer": "I studied a BSc in Information Technology (top-up) at European International University, Paris (2025 to 2026). Before that I earned a Level 4 Diploma in Business Computing from NCC Education, UK and studied mechanical engineering at Yangon Technological University, until COVID-19 and the political crisis stopped it.",
+    "followups": [
+     "What certificates do you have?"
+    ]
+   },
+   {
+    "match": "certif|qualif|course|google it",
+    "answer": "My main one is the Google IT Support Professional Certificate. I also hold certificates in Microsoft Intune, Docker, GitHub, Odoo, Power BI, SQL and Python, 30 in all. You can filter them in the Certificates section.",
+    "followups": [
+     "What don't you know yet?"
+    ]
+   }
+  ],
+  "smalltalk": [
+   {
+    "match": "^\\s*(hi|hello|hey|yo|hiya|salam|mingalar(ba)?|good (morning|afternoon|evening)|sup|howdy)\\b",
+    "answers": [
+     "Hi! Ask me anything about my work. Intune, networks, leading a team, you name it.",
+     "Hello, world! That's my favourite first line. What would you like to know?",
+     "Hey! I'm online, patched and ready. Ask away.",
+     "Hi there. No ticket needed, just ask."
+    ],
+    "followups": [
+     "What do you do day to day?",
+     "Why should we hire him?"
+    ]
+   },
+   {
+    "match": "how are you|how.?s it going|how are things|what.?s up",
+    "answers": [
+     "Running at 100% uptime, thanks. How can I help?",
+     "All green on my dashboard. You?",
+     "Fully updated, no pending restarts. What would you like to know?"
+    ],
+    "followups": [
+     "What do you do day to day?"
+    ]
+   },
+   {
+    "match": "are you (a |an )?(bot|ai|robot|real|human|chatgpt)|is this (a |an )?(bot|ai)|who am i talking",
+    "answers": [
+     "I'm a small script Allen wrote, answering from his real experience. The real Allen is one email away: heinhtetthu@outlook.com.",
+     "Technically a bot, emotionally a help desk. My answers come from Allen's real work, and he's happy to talk in person."
+    ],
+    "followups": [
+     "How can I contact you?"
+    ]
+   },
+   {
+    "match": "joke|make me laugh|something funny|\\bfun fact\\b",
+    "answers": [
+     "Why did the PC go to the doctor? It had a virus. I gave it Defender and a hug.",
+     "There are 10 kinds of people: those who understand binary and those who don't.",
+     "I told a UDP joke once. Not sure if anyone got it.",
+     "A user said their keyboard stopped working. It was upside down. Still counts as a solved ticket.",
+     "DNS: it's not DNS. There's no way it's DNS. It was DNS."
+    ],
+    "followups": [
+     "Tell me another joke",
+     "Why should we hire him?"
+    ]
+   },
+   {
+    "match": "turn(ed|ing)? it off and on|restart(ed)? it|reboot",
+    "answers": [
+     "Always step one. Step two is checking the cable. Step three is a ticket, so nothing gets lost.",
+     "Classic. It fixes more than people think, but I still find out why it broke."
+    ],
+    "followups": [
+     "Do you use ticketing and ITIL?"
+    ]
+   },
+   {
+    "match": "fix my (printer|laptop|pc|computer|wifi|wi-fi|phone|mac)|my (printer|laptop|pc|computer|wifi|wi-fi) (is|isn.?t|won.?t|doesn.?t)",
+    "answers": [
+     "I can, but first: is it plugged in? Kidding. Mostly. Printers and Wi-Fi are my daily bread, for 150+ users.",
+     "Printers and I have an understanding. They jam, I win. That's my daily work for 150+ people."
+    ],
+    "followups": [
+     "Can you set up an office network?"
+    ]
+   },
+   {
+    "match": "tabs or spaces|tabs vs spaces|vim|emacs|dark mode|light mode",
+    "answers": [
+     "Spaces. Dark mode. And I'll respect your choice as long as it's in the ticket.",
+     "Whatever the team's style guide says. I pick my battles, and that isn't one."
+    ],
+    "followups": [
+     "Can you build an app?"
+    ]
+   },
+   {
+    "match": "windows or mac|mac or windows|windows vs mac|mac vs windows|favou?rite (os|operating)",
+    "answers": [
+     "Both, every day. Windows for the office, macOS for half the team, Linux for my side projects. No favourites, I support them all.",
+     "The one that's working. I support Windows, macOS and Linux, so I don't take sides."
+    ],
+    "followups": [
+     "Do you know Intune?"
+    ]
+   },
+   {
+    "match": "coffee|\\btea\\b|caffeine",
+    "answers": [
+     "Coffee or tea, the printer still jams. I fix it either way.",
+     "Fuel is optional. Uptime is not."
+    ],
+    "followups": [
+     "What do you do day to day?"
+    ]
+   },
+   {
+    "match": "meaning of life|\\b42\\b",
+    "answers": [
+     "42. Also: good backups.",
+     "42, obviously. But for IT, it's backups, MFA and clear tickets."
+    ],
+    "followups": [
+     "Do you know Defender?"
+    ]
+   },
+   {
+    "match": "superpower|super power|secret weapon",
+    "answers": [
+     "Explaining tech in plain words. People leave my desk understanding what happened, not just that it works.",
+     "Building the tool when the right one doesn't exist. That's how our ticketing and asset tools started."
+    ],
+    "followups": [
+     "Which tools did you build?"
+    ]
+   },
+   {
+    "match": "sudo|rm -rf|hack (me|this|you)|password (is|please)|what.?s the password",
+    "answers": [
+     "Nice try. Permission denied, and logged.",
+     "sudo make me a sandwich? Request denied. I only take tickets.",
+     "I'd never share a password. Not even in a chat with myself."
+    ],
+    "followups": [
+     "Do you know Defender?"
+    ]
+   },
+   {
+    "match": "hobb(y|ies)|free time|for fun|weekend",
+    "answers": [
+     "Building apps, mostly. Some people do crosswords, I ship side projects. You can see a few in the Apps section.",
+     "Side projects and learning new tools. My certificate list got to 30 somehow."
+    ],
+    "followups": [
+     "Which tools did you build?"
+    ]
+   },
+   {
+    "match": "weather|hot in dubai|heat|summer in dubai",
+    "answers": [
+     "Dubai heat? I'll bring sunscreen and keep the server room colder than the street.",
+     "Hot outside, cool heads inside. That's the IT way."
+    ],
+    "followups": [
+     "When can he start?"
+    ]
+   },
+   {
+    "match": "thank|thanks|thx|cheers|appreciate",
+    "answers": [
+     "Anytime! Ticket closed.",
+     "My pleasure. Marking this as resolved.",
+     "Happy to help. Anything else before I close the ticket?"
+    ],
+    "followups": [
+     "How can I contact you?"
+    ]
+   },
+   {
+    "match": "\\b(bye|goodbye|see you|cya)\\b",
+    "answers": [
+     "Bye! Logging off politely.",
+     "See you. I hope we meet in Dubai.",
+     "Goodbye! Don't forget to lock your screen."
+    ],
+    "followups": [
+     "How can I contact you?"
+    ]
+   },
+   {
+    "match": "^\\s*(lol|haha+|lmao|rofl|nice|cool|awesome|wow)[\\s!.]*$",
+    "answers": [
+     "Glad you're enjoying it. Want a real question next?",
+     "I aim for one laugh per ticket."
+    ],
+    "followups": [
+     "Why should we hire him?",
+     "Tell me a joke"
+    ]
+   },
+   {
+    "match": "who (made|built|designed) (this|the) (site|website|page|chat)",
+    "answers": [
+     "Allen did, with AI-assisted coding. It runs on Cloudflare Pages, and yes, he fixes his own bugs."
+    ],
+    "followups": [
+     "Can you build an app?"
+    ]
+   },
+   {
+    "match": "why (shouldn.?t|not) (we )?hire",
+    "answers": [
+     "Only if you want your printer problems to stay a mystery. Honestly though, ask me what I can't do yet. I'll tell you."
+    ],
+    "followups": [
+     "What can't he do yet?"
+    ]
+   }
+  ]
+ }
+}
