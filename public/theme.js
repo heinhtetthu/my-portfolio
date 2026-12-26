@@ -1,11 +1,11 @@
 // Colour themes. Keeps each colour's lightness (so contrast stays the same) and moves its hue and saturation
-// into the theme's family: deep (dark backgrounds), mid, light (text and cards), accent (was teal/mint), gold.
+// into the theme's family (an optional third number scales lightness, e.g. .8 = 20% darker): deep (dark backgrounds), mid, light (text and cards), accent (was teal/mint), gold.
 (()=>{
 const T=window.THEMES={
  dusk:null, // the original plum sunset
  nova:{name:'Night globe',deep:[222,62],mid:[190,72],light:[214,36],accent:[186,88],gold:[46,95]},
  dubai:{name:'Desert calm',deep:[205,28],mid:[30,38],light:[36,38],accent:[36,72],gold:[38,75]},
- singapore:{name:'Lion city',deep:[228,34],mid:[246,52],light:[232,18],accent:[250,82],gold:[262,70]},
+ singapore:{name:'Lion city',deep:[228,34],mid:[246,34,.8],light:[232,18],accent:[248,48,.82],gold:[256,40,.85]},
  malaysia:{name:'Rainforest calm',deep:[162,34],mid:[150,22],light:[46,34],accent:[44,86],gold:[44,88]},
  thailand:{name:'Bangkok warm',deep:[348,36],mid:[22,48],light:[32,40],accent:[40,84],gold:[42,88]}
 };
@@ -17,7 +17,7 @@ function map(hex,t){hex=hex.toLowerCase();if(hex.length===3)hex=hex.replace(/./g
  const [h,s,l]=toHsl(hex);let out=hex;
  if(s>.08&&l>.04&&l<.97){let fam;
   if(h>=150&&h<=200)fam='accent';else if(h>=38&&h<=60&&s>.6)fam='gold';else fam=l<.33?'deep':l<.66?'mid':'light';
-  const [nh,ns]=t[fam];out=toHex(nh,Math.min(1,ns/100*(fam==='light'?Math.max(.6,s+.2):1)),l)}
+  const [nh,ns,lk=1]=t[fam];out=toHex(nh,Math.min(1,ns/100*(fam==='light'?Math.max(.6,s+.2):1)),Math.min(.97,l*lk))}
  return cache[key]=out}
 const RE=/#([0-9a-fA-F]{8}|[0-9a-fA-F]{6}|[0-9a-fA-F]{3,4})(?![0-9a-fA-F])/g;
 const RG=/rgba?\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)\s*(,\s*[\d.]+\s*)?\)/g;

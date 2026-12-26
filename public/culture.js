@@ -273,7 +273,7 @@ window.startCulture=function(key){const S=SCENES[key];if(!S)return;const P=windo
  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in-view');io.unobserve(e.target)}}),{threshold:.3});
  document.querySelectorAll('section.band h2,.local .lc').forEach(e=>io.observe(e));
  // light cursor trail in the country's style (mouse only)
- if(matchMedia('(pointer:fine)').matches&&!reduce){const col={dubai:'#f2c27a',singapore:'#9a8cff',malaysia:'#d8ff8a',thailand:'#ffb347'}[key];let lt=0;
+ if(matchMedia('(pointer:fine)').matches&&!reduce){const col={dubai:'#f2c27a',singapore:'#7b72c9',malaysia:'#d8ff8a',thailand:'#ffb347'}[key];let lt=0;
   addEventListener('pointermove',e=>{const n=performance.now();if(n-lt<40||e.target.closest('.hero'))return;lt=n;const d=document.createElement('i');d.className='trail';d.style.cssText=`left:${e.clientX}px;top:${e.clientY}px;background:${col}`;document.body.append(d);setTimeout(()=>d.remove(),900)})}
 };
 })();
