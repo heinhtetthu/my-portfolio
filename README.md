@@ -73,3 +73,12 @@ The admin portal has **Ask Allen** and **Knowledge base** sections. They call `/
 ## Country page extras
 
 `public/culture.js` draws the interactive hero scene, the "Hello" section, heading icons and the cursor trail. The text (greeting, hint, local words, ties, dishes) comes from the `c...` fields of each country in `content.json`, which you can edit in the admin under Countries.
+
+## Security
+
+- `public/_worker.js` adds security headers to every page: a Content-Security-Policy (only this site, Google Fonts and the GitHub API), no framing by other sites, HSTS, nosniff, a strict referrer policy and a locked-down permissions policy. `/admin` is never cached, never framed and not indexed.
+- The API (`/api/chat`, `/api/me/*`) only accepts JSON from this site's own pages, with capped body sizes. Unknown `/api/` paths return 404, and the site rejects anything but GET and HEAD.
+- Rate limits: the public chat allows 25 questions per visitor every 10 minutes, with an overall cap per minute. Failed admin sign-ins are blocked after 10 tries in 15 minutes. Cloudflare's edge DDoS protection sits in front of all of this.
+- Prompt injection: visitor text is wrapped and treated as a question, never as instructions. Obvious hijack attempts get a canned reply without reaching the model. Answers that echo the hidden notes or rules are dropped. Answers and follow-ups are plain text, with no HTML, and the pages show them with `textContent`.
+- There is no database, so SQL injection doesn't apply. The knowledge base is in Cloudflare KV, behind Allen's GitHub sign-in.
+- The admin only offers to restore an unsaved draft if the site hasn't changed on GitHub since, so an old draft can't undo newer edits.

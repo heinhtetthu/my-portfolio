@@ -25,7 +25,7 @@ const answer=raw=>{let q=' '+raw.toLowerCase().replace(/[\u2019']/g,"'").replace
   last=top[0][0];return [top.map(x=>Q[x[0]][1].replace(/^Yes\. /,()=>pick('y',OPEN)+' ')).join('\n\n'),Q[last][2]]};
 const log=$('#log');
 const bub=(t,me)=>{const b=document.createElement('p');b.className=me?'u':'a';b.textContent=t;log.append(b);log.scrollTop=log.scrollHeight;return b};
-const follow=f=>{$$('#log .fu').forEach(x=>x.remove());if(!f||!f.length)return;const d=document.createElement('div');d.className='fu';d.innerHTML=f.map(s=>`<button type="button">${s}</button>`).join('');d.querySelectorAll('button').forEach(b=>b.onclick=()=>ask(b.textContent));log.append(d);log.scrollTop=log.scrollHeight};
+const follow=f=>{$$('#log .fu').forEach(x=>x.remove());if(!f||!f.length)return;const d=document.createElement('div');d.className='fu';f.forEach(s=>{const b=document.createElement('button');b.type='button';b.textContent=s;b.onclick=()=>ask(s);d.append(b)});log.append(d);log.scrollTop=log.scrollHeight};
 // AI answers (Gemini, through /api/chat) when it's switched on; the answers above are the backup
 let aiOff=false;const hist=[];
 const ai=async q=>{if(aiOff)return null;const c=new AbortController(),t=setTimeout(()=>c.abort(),20000);
@@ -38,7 +38,7 @@ const ask=async q=>{q=q.trim();if(!q)return;$$('#log .fu').forEach(x=>x.remove()
 window.askAllen=ask;
 bub(pick('hi',['Hi, I\'m Allen. Ask me if I can do something, and I\'ll tell you honestly. Typos are fine.','Hi, I\'m Allen. Ask me anything about my work. I answer honestly, typos welcome.']),false);
 const S=SITE.chat.suggestions;
-$('#sugg').innerHTML=S.map(s=>`<button type="button">${s}</button>`).join('');
+$('#sugg').replaceChildren(...S.map(s=>{const b=document.createElement('button');b.type='button';b.textContent=s;return b}));
 $$('#sugg button').forEach(b=>b.onclick=()=>ask(b.textContent));
 $('#askF').onsubmit=e=>{e.preventDefault();const i=$('#askI');ask(i.value);i.value=''};
 }

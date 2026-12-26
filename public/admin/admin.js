@@ -1,7 +1,7 @@
 // Portfolio admin: edit public/content.json and save it to GitHub
 (()=>{
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-const esc=t=>String(t??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
+const esc=t=>String(t??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
 const CFG=Object.assign({owner:'heinhtetthu',repo:'my-portfolio',branch:'main',path:'public/content.json'},JSON.parse(localStorage.getItem('admCfg')||'{}'));
 let token=localStorage.getItem('admTok')||sessionStorage.getItem('admTok')||'';
 let data=null,saved='',sha='',cur='home',openIdx=-1,filter='';
@@ -53,11 +53,14 @@ const b64e=s=>{const b=typeof s==='string'?new TextEncoder().encode(s):s;let o='
 const b64d=s=>new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\n/g,'')),c=>c.charCodeAt(0)));
 const toast=(h,ms=4000)=>{const t=$('#toast');t.innerHTML=h;t.classList.add('on');clearTimeout(toast.t);if(ms)toast.t=setTimeout(()=>t.classList.remove('on'),ms)};
 const dirty=()=>JSON.stringify(data)!==saved;
-const mark=()=>{const d=dirty();$('#state').textContent=d?'Unsaved changes':'All saved';$('#state').classList.toggle('dirty',d);$('#save').disabled=!d;$('#undo').disabled=!d;if(d)localStorage.setItem('siteDraft',JSON.stringify(data))};
+const mark=()=>{const d=dirty();$('#state').textContent=d?'Unsaved changes':'All saved';$('#state').classList.toggle('dirty',d);$('#save').disabled=!d;$('#undo').disabled=!d;if(d){localStorage.setItem('siteDraft',JSON.stringify(data));localStorage.setItem('siteDraftBase',sha||'')}};
 addEventListener('beforeunload',e=>{const k=document.getElementById('kbt');if((data&&dirty())||(k&&k.value!==kbSaved)){e.preventDefault();e.returnValue=''}});
 
 async function load(){const r=await gh('/contents/'+CFG.path+'?ref='+CFG.branch);sha=r.sha;data=JSON.parse(b64d(r.content));saved=JSON.stringify(data);
- const dr=localStorage.getItem('siteDraft');if(dr&&dr!==saved&&confirm('You have unsaved changes from last time. Keep them?'))data=JSON.parse(dr);else localStorage.removeItem('siteDraft')}
+ // Only offer an old draft if the site hasn't changed on GitHub since, so it can't undo newer edits.
+ const dr=localStorage.getItem('siteDraft'),base=localStorage.getItem('siteDraftBase');
+ if(dr&&dr!==saved&&base===sha&&confirm('You have unsaved changes from last time. Keep them?'))data=JSON.parse(dr);
+ else{if(dr&&dr!==saved&&base!==sha)setTimeout(()=>toast('Your old unsaved changes were cleared, because the site was updated since. You are editing the latest version.',8000),500);localStorage.removeItem('siteDraft');localStorage.removeItem('siteDraftBase')}}
 async function login(e){e&&e.preventDefault();const t=$('#tok').value.trim()||token;if(!t)return;token=t;$('#loginErr').textContent='';
  ['owner','repo','branch'].forEach(k=>{const v=$('#cfg'+k[0].toUpperCase()+k.slice(1)).value.trim();if(v)CFG[k]=v});localStorage.setItem('admCfg',JSON.stringify({owner:CFG.owner,repo:CFG.repo,branch:CFG.branch}));
  try{await load();if($('#remember').checked)localStorage.setItem('admTok',token);else sessionStorage.setItem('admTok',token);start()}
@@ -119,7 +122,7 @@ async function upload(path,file){toast('Uploading '+esc(file.name)+'...',0);let 
  const b=new Uint8Array(await file.arrayBuffer());await gh('/contents/'+path,{method:'PUT',body:JSON.stringify({message:'Upload '+path.slice(7)+' from admin',content:b64e(b),branch:CFG.branch,...(s?{sha:s}:{})})});toast('Uploaded '+esc(path.slice(7)))}
 async function save(){if(!dirty())return;$('#save').disabled=true;toast('Saving to GitHub...',0);
  try{const r=await gh('/contents/'+CFG.path,{method:'PUT',body:JSON.stringify({message:'Update site content from admin',content:b64e(JSON.stringify(data,null,1)+'\n'),sha,branch:CFG.branch})});
-  sha=r.content.sha;saved=JSON.stringify(data);localStorage.removeItem('siteDraft');mark();
+  sha=r.content.sha;saved=JSON.stringify(data);localStorage.removeItem('siteDraft');localStorage.removeItem('siteDraftBase');mark();
   toast(`Saved. The live site updates in about a minute. <a href="https://github.com/${CFG.owner}/${CFG.repo}/actions" target="_blank" rel="noopener">Watch it deploy</a>`,10000)}
  catch(e){$('#save').disabled=false;toast(e.status===409?'Someone changed the content on GitHub since you opened it. Reload the page, then make your change again.':'Save failed: '+esc(e.message),10000)}}
 // ---------- Dashboard, Ask Allen and the knowledge base ----------

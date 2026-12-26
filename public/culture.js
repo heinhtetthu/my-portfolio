@@ -245,6 +245,8 @@ const ICON={dubai:'<path d="M12 1l3 5.6 5.8-2.4-2.4 5.8L24 13l-5.6 3 2.4 5.8-5.8
 window.startCulture=function(key){const S=SCENES[key];if(!S)return;const P=window.PLACE||{},ls=a=>Array.isArray(a)?a.map(s=>String(s).trim()).filter(Boolean):null;
  const L={...LOCAL[key]};if(P.cGreet!=null)L.greet=P.cGreet;if(P.cScript!=null)L.script=P.cScript;if(P.cHint)L.hint=P.cHint;if(P.cTitle)L.title=P.cTitle;if(P.cLead)L.lead=P.cLead;
  if(ls(P.cTies)&&ls(P.cTies).length)L.ties=ls(P.cTies);if(ls(P.cWords)&&ls(P.cWords).length)L.words=ls(P.cWords).map(w=>{const i=w.indexOf('=');return i<0?[w,'']:[w.slice(0,i).trim(),w.slice(i+1).trim()]});
+ // text from content.json goes into HTML, so escape it
+ const esc=t=>String(t??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');['greet','script','hint','title','lead','city'].forEach(k=>L[k]=esc(L[k]));L.ties=L.ties.map(esc);
  const hero=document.querySelector('.hero');document.documentElement.classList.add('culture');
  // hero: greeting above the name, and a hint chip
  const cp=hero.querySelector('.copy');const gr=document.createElement('div');gr.className='greet';gr.innerHTML=(L.script?`<span lang="${key==='thailand'?'th':'ar'}">${L.script}</span>`:'')+`<b>${L.greet}</b>`;cp.prepend(gr);
