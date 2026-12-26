@@ -72,4 +72,4 @@ The admin portal has **Ask Allen** and **Knowledge base** sections. They call `/
 
 ## Country page extras
 
-`public/culture.js` draws the interactive hero scene, the "Hello" section, the food menu, heading icons and the cursor trail. The text (greeting, hint, local words, ties, dishes) comes from the `c...` fields of each country in `content.json`, which you can edit in the admin under Countries.
+`public/culture.js` draws the interactive hero scene, the "Hello" section, heading icons and the cursor trail. The text (greeting, hint, local words, ties, dishes) comes from the `c...` fields of each country in `content.json`, which you can edit in the admin under Countries.

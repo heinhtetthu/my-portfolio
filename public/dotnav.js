@@ -1,5 +1,5 @@
 // Fixed right-side dot menu: one dot per section, the current one stretches, hover or focus shows its name.
-(()=>{const N={top:'Intro',numbers:'In numbers',local:'Hello',food:'On the menu',skills:'Skills',ask:'Ask me',projects:'Projects',apps:'Apps',career:'Career',certificates:'Certificates',contact:'Contact'};
+(()=>{const N={top:'Intro',numbers:'In numbers',local:'Hello',skills:'Skills',ask:'Ask me',projects:'Projects',apps:'Apps',career:'Career',certificates:'Certificates',contact:'Contact'};
 const nav=document.createElement('div');nav.className='dotnav';nav.setAttribute('role','navigation');nav.setAttribute('aria-label','Sections');document.body.appendChild(nav);
 let io,cur='',tip;
 function label(s){return N[s.id]||(s.querySelector('h2')||{}).textContent||s.id}

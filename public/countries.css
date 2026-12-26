@@ -106,29 +106,6 @@ html.culture section.band>.in{position:relative;z-index:1}
 html[data-theme="nova"] .facts{background:linear-gradient(90deg,#0a1a3d,#0e2a55 55%,#0a1a3d);color:#dcecff;border-top:1px solid #5fe3f222;border-bottom:1px solid #5fe3f222}
 html[data-theme="nova"] .facts b{color:#5fe3f2}
 
-/* food menu: restaurant-menu cards that flip to a chef's note */
-.food .lead{margin-top:12px;font-size:18px}
-.food .fgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:30px;perspective:1100px}
-.dish{position:relative;height:340px;border:0;padding:0;background:none;font:inherit;color:inherit;cursor:pointer;text-align:left;transform-style:preserve-3d;transform:rotateX(var(--rx,0)) rotateY(var(--ry,0));transition:transform .25s;opacity:0;translate:0 30px}
-.dish.in-view{opacity:1;translate:0 0;transition:transform .25s,opacity .6s calc(var(--i)*.1s),translate .7s calc(var(--i)*.1s) cubic-bezier(.2,.8,.2,1)}
-.dish>span{position:absolute;inset:0;border-radius:20px;padding:22px;display:flex;flex-direction:column;gap:6px;backface-visibility:hidden;transition:transform .75s cubic-bezier(.3,1.2,.5,1)}
-.dish .fr{background:var(--cream);color:var(--plum);box-shadow:0 20px 44px -20px #000c;outline:1px solid color-mix(in srgb,var(--plum) 22%,transparent);outline-offset:-9px}
-.dish .bk{background:linear-gradient(160deg,var(--plum),var(--wine));color:var(--cream);transform:rotateY(180deg);box-shadow:0 20px 44px -20px #000c;outline:1px solid color-mix(in srgb,var(--mint) 45%,transparent);outline-offset:-9px}
-.dish[aria-pressed=true] .fr{transform:rotateY(-180deg)}.dish[aria-pressed=true] .bk{transform:rotateY(0)}
-.dish .fh{display:flex;justify-content:space-between;align-items:center}
-.dish .crs{font-size:11.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;opacity:.6}
-.dish .no{font-style:normal;font-size:13px;font-weight:700;opacity:.35}
-.dish .cloche{width:54px;height:34px;margin:14px 0 6px;fill:none;stroke:var(--coral);stroke-width:2.4;stroke-linecap:round;transition:transform .5s cubic-bezier(.3,1.6,.4,1)}
-.dish:hover .cloche{transform:translateY(-5px) rotate(-6deg)}
-.dish b{font-size:22px;line-height:1.15}
-.dish .loc{font-size:15px;color:color-mix(in srgb,var(--coral) 80%,var(--plum));font-weight:600}
-.dish .ds{font-size:15px;line-height:1.45;opacity:.85;margin-top:4px}
-.dish em{margin-top:auto;font-style:normal;font-size:13px;font-weight:600;opacity:.75;border-top:1px dashed color-mix(in srgb,currentColor 30%,transparent);padding-top:10px}
-.dish em u{text-decoration:none;font-weight:700}.dish .ar{display:inline-block;transition:transform .3s}.dish:hover .ar{transform:translateX(4px)}
-.dish .bk b{color:var(--mint);font-size:21px;margin-top:10px}.dish .bk .ds{opacity:.95;font-size:16px}
-@media (max-width:980px){.food .fgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:520px){.food .fgrid{gap:12px}.dish{height:330px}.dish>span{padding:16px}.dish b{font-size:18px}.dish .ds{font-size:13.5px}.dish .bk .ds{font-size:14px}.dish .cloche{width:42px;height:26px;margin:8px 0 2px}.dish em{font-size:12px}}
-@media (prefers-reduced-motion:reduce){.dish{opacity:1;translate:none}}
 
 /* numbers band: slow-moving gradient, a soft light that follows the pointer, tiles that lift */
 .facts{position:relative;overflow:hidden;isolation:isolate;--g1:var(--coral);--g2:color-mix(in srgb,var(--coral),var(--peach) 45%);--g3:color-mix(in srgb,var(--coral),var(--mint) 35%);background:linear-gradient(110deg,var(--g1),var(--g2),var(--g1),var(--g3),var(--g1));background-size:300% 100%;animation:fflow 18s linear infinite}
@@ -153,3 +130,9 @@ html[data-theme="nova"] .gcert .gnow a{color:#5fe3f2}
 html[data-theme="nova"] .gcert .btn{background:#5fe3f2;color:#0a1a3d}
 /* numbers band: number on top, label underneath */
 .facts b{display:block;width:max-content;margin-bottom:6px}.facts .in>div{display:flex;flex-direction:column;align-items:flex-start}.facts span{display:block;line-height:1.35;max-width:26ch}
+/* country pages: calmer numbers band, a deep gradient in the page's own colours instead of a bright solid strip */
+html.culture .facts{color:var(--cream);--g1:color-mix(in srgb,var(--plum) 92%,var(--coral));--g2:color-mix(in srgb,var(--plum) 74%,var(--coral));--g3:color-mix(in srgb,var(--plum) 80%,var(--mint));background:linear-gradient(115deg,var(--g1),var(--g2) 30%,var(--g1) 55%,var(--g3) 80%,var(--g1));background-size:300% 100%;border-block:1px solid color-mix(in srgb,var(--coral) 25%,transparent)}
+html.culture .facts b{color:color-mix(in srgb,var(--coral) 70%,#fff)}
+html.culture .facts span{opacity:.88}
+html.culture .facts::before{background:radial-gradient(420px circle at var(--fx,50%) var(--fy,50%),color-mix(in srgb,var(--coral) 30%,transparent),transparent 60%)}
+html.culture .facts .in>div:hover{background:#ffffff12}
