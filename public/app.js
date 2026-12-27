@@ -44,7 +44,7 @@ const carousel=(track,tabs,dots,prev,next,names)=>{
   mark(0);return go};
 
 
-carousel($('#prTrack'),$('#prT'),$('#prD'),$('#prP'),$('#prN'),['Support tools','Office move','Cloud ERP','Websites and design']);
+carousel($('#prTrack'),$('#prT'),$('#prD'),$('#prP'),$('#prN'),['Support tools','Office move','Cloud ERP','Websites and design','Automations']);
 
 // tickets
 const T=[['Outlook won\'t open and I have a meeting in 10 minutes!',['Reinstall Windows','Get them into Outlook on the web, then fix the app','Ask them to wait for a vendor'],1,'Right. Get the person working first, then start Outlook in safe mode and check the add-ins.'],
@@ -75,6 +75,22 @@ const cv_=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim
 const dress=i=>{const s=$('#site').style;s.setProperty('--b',P[i][1]);s.setProperty('--f',P[i][2]);s.setProperty('--a',P[i][3]);$$('#pal button').slice(0,4).forEach((b,k)=>b.setAttribute('aria-pressed',k===i))};
 $('#pal').innerHTML=P.map(p=>`<button type="button">${p[0]}</button>`).join('')+'<button type="button">Flip layout</button>';
 $$('#pal button').forEach((b,i)=>b.onclick=()=>i<4?dress(i):$('#pg').classList.toggle('flip'));dress(0);
+
+// automations: pick a workflow, run it, watch each step finish
+{
+const W=[['Messages',['A customer sends a message','The workflow reads the question','A helpful reply goes out','New leads are passed to the team'],'Customer answered, lead passed on.'],
+['Comments',['Someone comments on a post','The workflow checks what they need','A reply goes up under the post','New leads are passed to the team'],'Comment answered, nobody left waiting.'],
+['Content',['A topic goes in','A draft post is created','The post gets a date and time','It goes out on schedule'],'Post scheduled.'],
+['Network alert',['The office network is checked','A device stops answering','An alert is sent straight away','I start fixing it'],'Alert sent. Time to fix it.']];
+let w=0,tm=[];const F=$('#auF'),S=$('#auS'),R=$('#auR');
+const pickW=i=>{w=i;tm.forEach(clearTimeout);R.disabled=false;R.textContent='Run it';S.textContent='';$$('#auT button').forEach((b,k)=>b.setAttribute('aria-pressed',k===i));F.innerHTML=W[i][1].map(x=>`<li>${x}</li>`).join('')};
+$('#auT').innerHTML=W.map(x=>`<button type="button">${x[0]}</button>`).join('');
+$$('#auT button').forEach((b,i)=>b.onclick=()=>pickW(i));
+R.onclick=()=>{const li=[...F.children],end=()=>{S.textContent=W[w][2];R.disabled=false;R.textContent='Run it again'};li.forEach(x=>x.classList.remove('ok'));S.textContent='';
+  if(calm){li.forEach(x=>x.classList.add('ok'));end();return}
+  R.disabled=true;R.textContent='Running';tm=li.map((x,i)=>setTimeout(()=>{x.classList.add('ok');if(i===li.length-1)end()},350+i*700))};
+pickW(0);
+}
 
 // certificates: filter by topic, year or skill; tap a card to flip it
 const CT=[['all','All'],['it','IT and systems'],['ops','DevOps'],['data','Data and code'],['web','Design and web'],['more','Growth']];

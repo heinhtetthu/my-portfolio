@@ -136,3 +136,5 @@ html.culture .facts b{color:color-mix(in srgb,var(--coral) 70%,#fff)}
 html.culture .facts span{opacity:.88}
 html.culture .facts::before{background:radial-gradient(420px circle at var(--fx,50%) var(--fy,50%),color-mix(in srgb,var(--coral) 30%,transparent),transparent 60%)}
 html.culture .facts .in>div:hover{background:#ffffff12}
+/* Singapore: white text on the purple project buttons, dark text was hard to read */
+html[data-theme=singapore] .pr .chips button[aria-pressed=true],html[data-theme=singapore] .pr.slide .kick,html[data-theme=singapore] .aurun button,html[data-theme=singapore] .flow li.ok::before{color:#fff}
