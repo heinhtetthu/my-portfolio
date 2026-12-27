@@ -1,0 +1,260 @@
+/* Ask Allen and the knowledge base */
+.main[data-view='ask'],
+.main[data-view='knowledge'] {
+  display: flex;
+  flex-direction: column;
+  padding-bottom: 18px;
+}
+.main[data-view='ask'] > *,
+.main[data-view='knowledge'] > * {
+  width: 100%;
+}
+.main[data-view='ask'] {
+  padding-top: 16px;
+  overflow: hidden;
+}
+
+/* top: title and modes */
+.ask-top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+}
+.ask-top h1 {
+  margin-right: auto;
+  font-size: 24px;
+}
+.modes {
+  display: flex;
+  flex: none;
+  gap: 22px;
+  margin-top: 6px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  border-bottom: 1px solid var(--rule);
+}
+.modes button {
+  flex: none;
+  padding: 11px 0;
+  border-bottom: 3px solid transparent;
+  border-radius: 0;
+  color: var(--dim);
+}
+.modes button:hover {
+  color: var(--ink);
+}
+.modes button:focus-visible {
+  outline-offset: -3px;
+}
+.modes [aria-pressed='true'] {
+  color: var(--ink);
+  border-color: var(--ink);
+}
+
+/* the conversation. It is as wide as the screen, so the scrollbar sits at the edge */
+.main[data-view='ask'] > .log {
+  position: relative;
+  flex: 1;
+  max-width: none;
+  padding: 24px 0;
+  overflow: auto;
+}
+.log > * {
+  max-width: 760px;
+  margin-inline: auto;
+}
+.log > * + * {
+  margin-top: 26px;
+}
+.mine {
+  width: fit-content;
+  max-width: min(560px, 85%);
+  /* lines up with the right edge of the 760px column */
+  margin-right: max(0px, calc((100% - 760px) / 2));
+  padding: 10px 16px;
+  background: var(--sky);
+  border-radius: 16px 16px 4px 16px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.answer {
+  max-width: 68ch;
+  font-size: 16px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+.answer > * + * {
+  margin-top: 10px;
+}
+.answer ul,
+.answer ol {
+  padding-left: 22px;
+  list-style: disc;
+}
+.answer ol {
+  list-style: decimal;
+}
+.log article footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin-top: 14px;
+  font-size: 13.5px;
+}
+.log article > button {
+  margin-top: 10px;
+}
+.log small {
+  font-size: 13.5px;
+  color: var(--dim);
+}
+.log .over {
+  color: var(--red);
+}
+.missing {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 14px;
+  padding: 8px 8px 8px 14px;
+  border: 1px solid var(--rule);
+  border-radius: 9px;
+  color: var(--dim);
+}
+.missing button {
+  flex: none;
+}
+.typing {
+  display: flex;
+  gap: 5px;
+  padding: 8px 0;
+}
+.typing i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--teal);
+  animation: blink 0.5s infinite alternate;
+}
+.typing i:nth-child(2) {
+  animation-delay: 0.15s;
+}
+.typing i:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+/* an empty chat, and the ideas in it */
+.welcome {
+  padding-top: clamp(0px, 5vh, 56px);
+}
+.welcome h2 {
+  font-size: 30px;
+}
+.welcome p {
+  margin: 6px 0 20px;
+  color: var(--dim);
+}
+.ideas {
+  border-top: 1px solid var(--rule);
+}
+.ideas li {
+  border-bottom: 1px solid var(--rule);
+}
+.ideas button {
+  width: 100%;
+  justify-content: flex-start;
+  padding: 12px 6px;
+  border-radius: 0;
+  font-weight: 500;
+  font-size: 15px;
+  line-height: 1.4;
+  text-align: left;
+}
+.ideas button:hover {
+  background: #f6fafe;
+}
+
+/* the question box */
+.composer {
+  flex: none;
+  padding: 6px;
+  border: 1.5px solid #b9c9dc;
+  border-radius: 16px;
+  background: #fff;
+}
+.composer:focus-within {
+  border-color: var(--teal);
+  box-shadow: 0 0 0 3px #14708a2e;
+}
+.composer textarea {
+  padding: 10px 12px;
+  border: 0;
+  box-shadow: none;
+  font-size: 16px;
+  overflow: auto;
+}
+.ask-note {
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: var(--sky);
+  font-size: 14px;
+}
+.ask-bar,
+.ask-tools {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.ask-bar {
+  justify-content: space-between;
+  gap: 10px;
+}
+.ask-tools {
+  flex-wrap: wrap;
+}
+.ask-bar .pri {
+  flex: none;
+  align-self: flex-end;
+  min-width: 76px;
+}
+.pick {
+  width: auto;
+  max-width: 260px;
+  padding: 8px 10px;
+  border: 0;
+  border-radius: 9px;
+  background: none;
+  color: var(--dim);
+  font: 500 14px/1.3 var(--body);
+  cursor: pointer;
+}
+button.pick {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+select.pick {
+  field-sizing: content;
+}
+.pick:hover {
+  background: var(--sky);
+  color: var(--ink);
+}
+
+.kb {
+  flex: 1;
+  min-height: 55vh;
+  overflow: auto;
+  line-height: 1.65;
+  padding: 16px 18px;
+}
+/* Messages go to the top here, so they don't cover the question box. */
+body:has(.composer) .toast {
+  top: 64px;
+  bottom: auto;
+  width: max-content;
+}

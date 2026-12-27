@@ -1,10 +1,14 @@
 // Who is signed in and which repository they edit. The token stays in this browser.
-const TOKEN_KEY = 'admTok';
+const TOKEN_KEY = 'admTok'; // index.html looks for it too
 const REPO_KEY = 'admCfg';
 
 export const CONTENT_PATH = 'public/content.json';
 
+/** Off the live site, the admin can be tried without signing in. Then nothing is ever sent to GitHub. */
+export const canPractise = location.hostname !== 'heinhtetthu.pages.dev';
+
 export const session = {
+  isPractice: false,
   token: localStorage.getItem(TOKEN_KEY) || sessionStorage.getItem(TOKEN_KEY) || '',
   repo: {
     owner: 'heinhtetthu',

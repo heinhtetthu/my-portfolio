@@ -1,128 +1,224 @@
-// Form fields for the list and object screens.
-import { $, $$, esc } from '../../js/core/dom.js';
-import { pickAndUpload, servedPath } from './uploads.js';
+// Form inputs, one function per field type in schema.js. The bigger ones are in field-lists.js and field-maps.js.
+import { chipsField, pointsField, rowsField } from './field-lists.js';
+import { citiesField, pinField } from './field-maps.js';
+import { acceptDrops, uploadTo } from './uploads.js';
+import { button, fitHeight, h } from './ui.js';
 
-const ROW_TONES = [
-  ['g', 'Green'],
-  ['y', 'Yellow'],
-  ['r', 'Red'],
-];
-
-const optionList = (options, value) =>
-  options
-    .map(
-      ([key, name]) =>
-        `<option value="${esc(key)}"${String(value ?? '') === key ? ' selected' : ''}>${esc(name)}</option>`,
-    )
-    .join('');
-const input = (id, value, type = 'text') => `<input id="${id}" type="${type}" value="${esc(value)}">`;
-const textarea = (id, value) => `<textarea id="${id}">${esc(value)}</textarea>`;
-const linesOf = (text) =>
-  text
-    .split('\n')
-    .map((line) => line.trim())
-    .filter(Boolean);
-const row = ({ label = '', value = '', tone = 'g' }) => `<div>
-    <input placeholder="Label" value="${esc(label)}"><input placeholder="Value" value="${esc(value)}">
-    <select>${optionList(ROW_TONES, tone)}</select>
-    <button type="button" class="danger" aria-label="Remove row">&times;</button>
-  </div>`;
+const MENU_FROM = 5; // a select with this many options is a menu, a shorter one is a row of buttons
+let fieldCount = 0;
 
 /**
- * Field types. html draws the input, which must carry the id. read turns it back into the value for content.json
- * (left out: the plain text). isValid can refuse a value.
+ * A labelled input for one field of `item`. onChange(key, value) runs on every edit.
+ * Each type below gets { id, value, item, options, save }. save(value) stores it, save(value, key) stores another field.
  */
-const TYPES = {
-  text: { html: (id, value) => input(id, value) },
-  month: { html: (id, value) => input(id, value, 'month') },
-  number: { html: (id, value) => input(id, value, 'number'), read: (node) => +node.value || 0 },
-  textarea: { html: textarea },
-  /** A list of texts, one per line. */
-  lines: { html: (id, value) => textarea(id, (value || []).join('\n')), read: (node) => linesOf(node.value) },
-  /** Words separated by |, used as a regular expression. */
-  keywords: { html: (id, value) => input(id, value), isValid: isRegExp },
-  select: {
-    html: (id, value, { options }) => `<select id="${id}">${optionList(options, value)}</select>`,
-    read: (node, { numeric }) => (numeric ? +node.value : node.value),
-  },
-  /** The path of an image in the site, with an upload button. */
-  image: {
-    hint: 'Path of an image in the site, like img/keepit.svg',
-    html: (id, value) =>
-      `<div class="img"><img src="/${esc(value)}" alt="">${input(id, value)}<button type="button" class="up">Upload</button></div>`,
-  },
-  /** Lines on an app's mock phone screen: [{ label, value, tone }]. */
-  rows: {
-    hint: 'Sample lines on the phone screen. Colour: green, yellow or red.',
-    html: (id, value) => `<div class="rows" id="${id}">${(value || []).map(row).join('')}</div>
-      <button type="button" class="ghost addrow" style="margin-top:6px">Add a row</button>`,
-    read: (node) =>
-      [...node.children]
-        .map((item) => {
-          const [label, value, tone] = $$('input,select', item).map((control) => control.value);
-          return { label, value, tone };
-        })
-        .filter(({ label, value }) => label || value),
-  },
-};
-const typeOf = (field) => TYPES[field.type || 'text'];
-const idOf = (field) => `f_${field.key}`;
-
-function isRegExp(text) {
-  try {
-    return Boolean(new RegExp(text));
-  } catch {
-    return false;
-  }
+export function field({ key, label, type = 'text', options, numeric, hint }, item, onChange) {
+  const id = `field${++fieldCount}`;
+  const save = (value, otherKey = key) => onChange(otherKey, numeric ? +value : value);
+  const input = TYPES[type]({ id, value: item[key], item, options, save });
+  const isPlain = input.matches('input, textarea, select');
+  const labelProps = { class: 'lb', id: `${id}label` };
+  return h(
+    'div',
+    { class: 'fd', 'data-key': key, role: isPlain ? null : 'group', 'aria-labelledby': isPlain ? null : `${id}label` },
+    isPlain ? h('label', { ...labelProps, for: id }, label) : h('span', labelProps, label),
+    input,
+    hint && h('small', { class: 'hint' }, hint),
+  );
 }
 
-export const formHtml = (fields, values) =>
-  fields
-    .map((field) => {
-      const type = typeOf(field);
-      const hint = field.hint || type.hint;
-      return `<label for="${idOf(field)}">${field.label}${hint ? `<small>${esc(hint)}</small>` : ''}</label>
-        ${type.html(idOf(field), values[field.key], field)}`;
-    })
-    .join('');
-
-/** The form's values, or null while one of them isn't valid. */
-function readForm(form, fields) {
-  const values = {};
-  let isValid = true;
-  for (const field of fields) {
-    const node = $(`#${idOf(field)}`, form);
-    const type = typeOf(field);
-    values[field.key] = type.read ? type.read(node, field) : node.value;
-    if (type.isValid) {
-      const ok = type.isValid(node.value);
-      node.classList.toggle('bad', !ok);
-      isValid &&= ok;
-    }
-  }
-  return isValid ? values : null;
-}
-
-/** Make a drawn form work. onChange gets all values after every valid edit. */
-export function wireForm(form, fields, onChange) {
-  const update = () => {
-    const values = readForm(form, fields);
-    if (values) onChange(values);
+/** Makes a one-line input. With a `pattern`, text that doesn't fit it is marked, but still kept. */
+const lineInput =
+  (props = {}, pattern) =>
+  ({ id, value, save }) => {
+    const check = () => {
+      const isBad = Boolean(pattern) && input.value.trim() !== '' && !pattern.test(input.value.trim());
+      input.classList.toggle('bad', isBad);
+      input.setAttribute('aria-invalid', isBad);
+    };
+    const oninput = () => {
+      save(input.value);
+      check();
+    };
+    const input = h('input', { id, value: value ?? '', ...props, oninput });
+    check();
+    return input;
   };
-  form.addEventListener('input', update);
-  form.addEventListener('click', ({ target }) => {
-    if (target.matches('.addrow')) target.previousElementSibling.insertAdjacentHTML('beforeend', row({}));
-    if (target.matches('.rows button')) {
-      target.parentElement.remove();
-      update();
-    }
-    if (target.matches('.up')) {
-      const [picture, path] = target.parentElement.children;
-      pickAndUpload('image/*', '', (uploaded) => {
-        path.value = servedPath(uploaded);
-        picture.src = `/${path.value}`;
-        update();
-      });
-    }
+
+function textareaField({ id, value, save }) {
+  const oninput = () => {
+    save(box.value);
+    fitHeight(box);
+  };
+  const box = h('textarea', { id, value: value ?? '', rows: 2, oninput });
+  requestAnimationFrame(() => fitHeight(box));
+  return box;
+}
+
+function numberField({ id, value, save }) {
+  const input = h('input', { id, type: 'number', value: value ?? 0, oninput: () => save(+input.value || 0) });
+  const add = (amount) => () => {
+    input.value = (+input.value || 0) + amount;
+    save(+input.value);
+  };
+  return h(
+    'div',
+    { class: 'step' },
+    button('−', add(-1), { 'aria-label': 'One less' }),
+    input,
+    button('+', add(1), { 'aria-label': 'One more' }),
+  );
+}
+
+function selectField({ id, value, options, save }) {
+  if (options.length < MENU_FROM) return radioButtons(options, value, save);
+  const option = ([key, label]) => h('option', { value: key, selected: String(value ?? '') === key }, label);
+  return h('select', { id, onchange: (e) => save(e.target.value) }, options.map(option));
+}
+
+function colourField({ value, options, save }) {
+  const box = radioButtons(options, value, save, 'sw');
+  [...box.children].forEach((swatch, i) => {
+    const [, name, colour] = options[i];
+    swatch.replaceChildren();
+    swatch.title = name;
+    swatch.setAttribute('aria-label', name);
+    swatch.style.setProperty('--c', colour);
   });
+  return box;
+}
+
+/** When a job ended: a month, 'now' for the current job, or '' for one in the future. */
+function endField({ value, save }) {
+  const kindOf = (end) => (end && end !== 'now' ? 'date' : (end ?? ''));
+  const oninput = () => {
+    save(month.value);
+    kinds.select(kindOf(month.value));
+  };
+  const month = h('input', {
+    type: 'month',
+    'aria-label': 'End month',
+    value: kindOf(value) === 'date' ? value : '',
+    hidden: kindOf(value) !== 'date',
+    oninput,
+  });
+  const choices = [
+    ['date', 'Ended'],
+    ['now', 'Still here'],
+    ['', 'In the future'],
+  ];
+  const kinds = radioButtons(choices, kindOf(value), (kind) => {
+    month.hidden = kind !== 'date';
+    save(kind === 'date' ? month.value : kind);
+  });
+  return h('div', { class: 'stack' }, kinds, month);
+}
+
+function imageField({ value, save }) {
+  const picture = h('img', { src: `/${value || ''}`, alt: '' });
+  const path = h('span', {}, value || 'No image yet');
+  const upload = async (dropped) => {
+    const uploaded = await uploadTo('', 'image/*', dropped);
+    if (!uploaded) return;
+    picture.src = uploaded.url;
+    path.textContent = uploaded.path;
+    save(uploaded.path);
+  };
+  const box = h(
+    'div',
+    { class: 'drop' },
+    picture,
+    h('div', {}, path, h('small', {}, 'Drop an image here, or')),
+    button('Choose a file', () => upload(), { class: 'soft', icon: 'upload' }),
+  );
+  acceptDrops(box, upload);
+  return box;
+}
+
+const commaList = (text) =>
+  text
+    .split(',')
+    .map((part) => part.trim())
+    .filter(Boolean);
+
+/** Splits a pattern at its top-level bars: "a|b(c|d)|e" gives ["a", "b(c|d)", "e"]. */
+function splitPattern(pattern) {
+  const parts = [''];
+  let depth = 0;
+  let inSet = false;
+  for (const [token] of pattern.matchAll(/\\.|[^]/g)) {
+    if (token === '[') inSet = true;
+    else if (token === ']') inSet = false;
+    else if (token === '(' && !inSet) depth++;
+    else if (token === ')' && !inSet) depth--;
+    if (token === '|' && !inSet && depth <= 0) parts.push('');
+    else parts[parts.length - 1] += token;
+  }
+  return parts.filter(Boolean);
+}
+
+function isBrokenPattern(pattern) {
+  try {
+    new RegExp(pattern);
+    return false;
+  } catch {
+    return true;
+  }
+}
+
+const TYPES = {
+  text: lineInput(),
+  url: lineInput({ type: 'url', placeholder: 'https://' }, /^https?:\/\/\S+\.\S+/),
+  email: lineInput({ type: 'email' }, /^\S+@\S+\.\S+$/),
+  tel: lineInput({ type: 'tel', placeholder: '+95...' }, /^\+?\d{7,15}$/),
+  month: lineInput({ type: 'month' }),
+  textarea: textareaField,
+  number: numberField,
+  select: selectField,
+  colour: colourField,
+  end: endField,
+  image: imageField,
+  lines: ({ value, save }) => pointsField(value || [], save),
+  chips: ({ value, save }) => chipsField(value || [], save, { split: commaList }),
+  /** Chips stored as one text with commas. */
+  csv: ({ value, save }) => chipsField(commaList(value || ''), (list) => save(list.join(', ')), { split: commaList }),
+  /** Chips stored as one search pattern, "wifi|wi-fi|router". */
+  keywords: ({ value, save }) =>
+    chipsField(splitPattern(value || ''), (list) => save(list.join('|')), {
+      split: splitPattern,
+      addKeys: ['Enter', '|'],
+      isBad: isBrokenPattern,
+    }),
+  rows: ({ value, save }) => rowsField(value || [], save),
+  pin: pinField,
+  cities: citiesField,
+};
+
+/** Buttons of which one is on. Arrow keys move between them. The result has select(value). */
+function radioButtons(options, value, onPick, className = 'seg') {
+  const pick = (key) => {
+    box.select(key);
+    onPick(key);
+  };
+  const radio = ([key, label]) =>
+    h('button', { type: 'button', role: 'radio', 'data-value': key, onclick: () => pick(key) }, label);
+  const onkeydown = (e) => {
+    const step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
+    if (!step) return;
+    e.preventDefault();
+    const buttons = [...box.children];
+    const next = buttons.at((buttons.indexOf(document.activeElement) + step) % buttons.length);
+    next.focus();
+    next.click();
+  };
+  const box = h('div', { class: className, role: 'radiogroup', onkeydown }, options.map(radio));
+  box.select = (key) => {
+    const buttons = [...box.children];
+    const active = buttons.find((node) => node.dataset.value === String(key ?? ''));
+    buttons.forEach((node) => {
+      node.setAttribute('aria-checked', node === active);
+      node.tabIndex = node === (active || buttons[0]) ? 0 : -1;
+    });
+  };
+  box.select(value);
+  return box;
 }

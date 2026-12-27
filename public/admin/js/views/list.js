@@ -1,93 +1,184 @@
-// Edits an array of content.json: search, add, edit, reorder, duplicate and delete.
-import { $, $$, esc } from '../../../js/core/dom.js';
-import { formHtml, wireForm } from '../fields.js';
-import { contentChanged, valueAt } from '../store.js';
-import { heading } from '../ui.js';
+// A list of items: quick add, search, filters, drag to reorder. Some lists have an extra tool, see EXTRAS.
+import { $$, press } from '../../../js/core/dom.js';
+import { addItem, deleteItem, duplicateItem, moveItem } from '../item-actions.js';
+import { openScreen, takeFilter } from '../nav.js';
+import { itemsOf, titleOf } from '../store.js';
+import { button, h, heading, iconButton, iconNode, normalise, searchText, sortable } from '../ui.js';
+import { drawBoard } from './board.js';
+import { drawTester } from './tester.js';
+import { drawTimeline } from './timeline.js';
 
-const SEARCH_FROM = 9; // items before a list gets a search box
+/** Tools above a list, by the `extra` of a section in schema.js. 'board' is a second way to see the list. */
+const EXTRAS = { timeline: drawTimeline, tester: drawTester };
+const SEARCH_FROM = 7; // shorter lists need no search box
 
-const summary = (section, item) => {
-  const subtitle = section.subtitle?.(item);
-  return `<b>${esc(section.title(item) || '(empty)')}</b>${subtitle ? `<span>${esc(subtitle)}</span>` : ''}`;
-};
+/** What each list was last searched and filtered by: { search, group, check, isBoard }. */
+const views = {};
+const EVERYTHING = { search: '', group: '', check: null };
 
-/** `state` ({ openItem, filter }) survives a redraw. `refresh` draws the menu and this screen again. */
-export function showList(main, { section, state, refresh }) {
-  const items = valueAt(section.path);
-  const matches = (item) =>
-    `${section.title(item)} ${section.subtitle?.(item) || ''}`.toLowerCase().includes(state.filter.toLowerCase());
-  const itemHtml = (item, i) => {
-    const isOpen = i === state.openItem;
-    return `<div class="item${isOpen ? ' open' : ''}" data-i="${i}">
-        <span class="n">${i + 1}</span><div class="t">${summary(section, item)}</div>
-        <div class="b">
-          <button type="button" data-a="up" aria-label="Move up" ${i ? '' : 'disabled'}>&uarr;</button>
-          <button type="button" data-a="down" aria-label="Move down" ${i < items.length - 1 ? '' : 'disabled'}>&darr;</button>
-          <button type="button" data-a="toggle">${isOpen ? 'Close' : 'Edit'}</button>
-          <button type="button" data-a="remove" class="danger" aria-label="Delete">Delete</button>
-        </div>
-      </div>${isOpen ? formFor(item) : ''}`;
+const withArticle = (name) => `${/^[aeio]/.test(name) ? 'an' : 'a'} ${name}`;
+
+function boardSwitch(view, refresh) {
+  const choice = (isBoard, icon, label) =>
+    button(
+      label,
+      () => {
+        view.isBoard = isBoard;
+        refresh();
+      },
+      { icon, 'aria-pressed': view.isBoard === isBoard },
+    );
+  return h('div', { class: 'seg small' }, choice(true, 'board', 'Board'), choice(false, 'list', 'List'));
+}
+
+function quickAdd(section) {
+  const input = h('input', {
+    placeholder: `Add ${withArticle(section.itemName)}`,
+    'aria-label': `Name of the new ${section.itemName}`,
+    enterkeyhint: 'done',
+  });
+  const onsubmit = (e) => {
+    e.preventDefault();
+    addItem(section, input.value.trim());
   };
-  const formFor = (item) => `<div class="form" id="itF">${formHtml(section.fields, item)}
-      <div class="foot"><button type="button" class="pri" id="done">Done</button><button type="button" class="ghost" id="dup">Duplicate</button></div>
-    </div>`;
+  return h(
+    'form',
+    { class: 'quick', onsubmit },
+    input,
+    h('button', { type: 'submit', class: 'pri' }, iconNode('plus'), 'Add'),
+  );
+}
 
-  const search =
-    items.length < SEARCH_FROM
-      ? ''
-      : `<input type="search" id="flt" placeholder="Search" value="${esc(state.filter)}">`;
-  const list = items.map((item, i) => (matches(item) ? itemHtml(item, i) : '')).join('');
-  main.innerHTML = `${heading(section.label, section.help, `${search}<button type="button" class="pri" id="add">Add new</button>`)}
-    <div class="list" id="list">${list || '<p class="empty">Nothing here yet.</p>'}</div>`;
+/** Buttons that filter by group, with how many items each has. */
+function groupFilter({ key, options }, items, view, draw) {
+  const choice = ([group, label]) => {
+    const count = group ? items.filter((item) => String(item[key]) === group).length : items.length;
+    if (!count) return null;
+    const onclick = (e) => {
+      view.group = group;
+      press($$('button', box), e.currentTarget);
+      draw();
+    };
+    return h('button', { type: 'button', 'aria-pressed': view.group === group, onclick }, label, h('em', {}, count));
+  };
+  const box = h('div', { class: 'facets' }, [['', 'All'], ...options].map(choice));
+  return box;
+}
 
-  const open = (index) => {
-    state.openItem = index;
+function row(section, item, index, canMove) {
+  const title = titleOf(section, item);
+  const subtitle = section.subtitle?.(item);
+  const moveByKey = (e) => {
+    const to = index + ({ ArrowUp: -1, ArrowDown: 1 }[e.key] ?? NaN);
+    if (!itemsOf(section)[to]) return;
+    e.preventDefault();
+    moveItem(section, index, to);
+    $$('.list .grip')[to]?.focus();
+  };
+  const gripProps = {
+    type: 'button',
+    class: 'grip',
+    'aria-label': `Move ${title}. Use the up and down arrow keys.`,
+    onkeydown: moveByKey,
+  };
+  const hasPicture = section.fields.some((field) => field.type === 'image') && item.icon;
+  return h(
+    'li',
+    { class: 'row' },
+    canMove && h('button', gripProps, iconNode('grip')),
+    hasPicture && h('img', { src: `/${item.icon}`, alt: '' }),
+    h(
+      'button',
+      { type: 'button', class: 'rt', 'data-drag': canMove, onclick: () => openScreen(section.key, index) },
+      h('b', {}, title),
+      subtitle && h('span', {}, subtitle),
+    ),
+    h(
+      'div',
+      { class: 'ra' },
+      iconButton('Duplicate', 'copy', () => duplicateItem(section, index)),
+      iconButton('Delete', 'trash', () => deleteItem(section, index), 'del'),
+    ),
+  );
+}
+
+export function showList(main, { section, refresh }) {
+  const view = (views[section.key] ||= { ...EVERYTHING, isBoard: section.extra === 'board' });
+  const given = takeFilter();
+  if (given) Object.assign(view, EVERYTHING, { isBoard: Boolean(given.group) && section.extra === 'board' }, given);
+  const items = itemsOf(section);
+  const box = h('div');
+
+  /** Items that fit the search and filters, as [item, index in the whole list]. */
+  const findItems = () => {
+    const words = normalise(view.search).split(' ');
+    return items
+      .map((item, i) => [item, i])
+      .filter(([item]) => !view.group || String(item[section.filterBy.key]) === view.group)
+      .filter(([item]) => !view.check || view.check.test(item))
+      .filter(([item]) => words.every((word) => searchText(item).includes(word)));
+  };
+  const emptyText = () => {
+    if (!items.length) return `No ${section.label.toLowerCase()} yet. Type a name above to add the first one.`;
+    return view.check ? 'All fixed. Nothing left here.' : 'No match. Try fewer words.';
+  };
+  const draw = () => {
+    const found = findItems();
+    if (!found.length) {
+      box.replaceChildren(h('p', { class: 'empty' }, emptyText()));
+      return;
+    }
+    if (view.isBoard) {
+      box.replaceChildren(drawBoard(section, found));
+      return;
+    }
+    const canMove = found.length === items.length; // in a filtered list, places would be misleading
+    const list = h(
+      'ul',
+      { class: 'list' },
+      found.map(([item, i]) => row(section, item, i, canMove)),
+    );
+    box.replaceChildren(list);
+    if (canMove)
+      sortable(list, {
+        list: '.list',
+        item: '.row',
+        onDrop: ({ fromIndex, toIndex }) => moveItem(section, fromIndex, toIndex),
+      });
+  };
+
+  const onsearch = (e) => {
+    view.search = e.target.value;
+    draw();
+  };
+  const search = h('input', {
+    type: 'search',
+    placeholder: 'Search',
+    'aria-label': 'Search this list',
+    value: view.search,
+    oninput: onsearch,
+  });
+  const showAll = () => {
+    view.check = null;
     refresh();
   };
-  /** Change the array, then open item `index` (-1 for none). */
-  const change = (edit, index) => {
-    edit();
-    contentChanged();
-    open(index);
-  };
-  const swap = (i, j) => () => ([items[i], items[j]] = [items[j], items[i]]);
-  const actions = {
-    toggle: (i) => open(state.openItem === i ? -1 : i),
-    up: (i) => change(swap(i, i - 1), state.openItem === i ? i - 1 : state.openItem),
-    down: (i) => change(swap(i, i + 1), state.openItem === i ? i + 1 : state.openItem),
-    remove: (i) => {
-      if (confirm(`Delete "${section.title(items[i]).slice(0, 60)}"?`)) change(() => items.splice(i, 1), -1);
-    },
-  };
-  for (const node of $$('.item', main)) {
-    const index = +node.dataset.i;
-    $('.t', node).onclick = () => actions.toggle(index);
-    $$('[data-a]', node).forEach((button) => (button.onclick = () => actions[button.dataset.a](index)));
-  }
-
-  if (search) {
-    $('#flt').oninput = ({ target }) => {
-      const cursor = target.selectionStart;
-      state.filter = target.value;
-      refresh();
-      $('#flt').focus();
-      $('#flt').setSelectionRange(cursor, cursor);
-    };
-  }
-  $('#add').onclick = () => {
-    state.filter = '';
-    change(() => items.push(structuredClone(section.blank)), items.length);
-    $('#itF').scrollIntoView({ behavior: 'smooth', block: 'center' });
-  };
-
-  const form = $('#itF');
-  if (!form) return;
-  const index = state.openItem;
-  wireForm(form, section.fields, (values) => {
-    Object.assign(items[index], values);
-    contentChanged();
-    $(`.item[data-i="${index}"] .t`, main).innerHTML = summary(section, items[index]);
-  });
-  $('#done').onclick = () => open(-1);
-  $('#dup').onclick = () => change(() => items.splice(index + 1, 0, structuredClone(items[index])), index + 1);
+  const extra = EXTRAS[section.extra]?.(section);
+  main.append(
+    heading(section.label, section.help, section.extra === 'board' && boardSwitch(view, refresh)),
+    ...(extra ? [extra] : []),
+    h('div', { class: 'bar' }, quickAdd(section), items.length >= SEARCH_FROM && search),
+    ...(section.filterBy ? [groupFilter(section.filterBy, items, view, draw)] : []),
+    ...(view.check
+      ? [
+          h(
+            'div',
+            { class: 'only' },
+            h('span', {}, `Showing ${section.label.toLowerCase()} that ${view.check.problem}`),
+            button('Show all', showAll, { class: 'soft sm' }),
+          ),
+        ]
+      : []),
+    box,
+  );
+  draw();
 }

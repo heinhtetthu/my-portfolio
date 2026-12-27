@@ -6,7 +6,11 @@ Every push to `main` deploys the `public/` folder to Cloudflare Pages (see `.git
 
 ## Editing content
 
-The easy way: open **https://heinhtetthu.pages.dev/admin/** and sign in with your GitHub token. You can add, edit, reorder and delete skills, jobs, education, certificates, apps, chat answers and more, preview your changes, then press **Save and publish**.
+The easy way: open **https://heinhtetthu.pages.dev/admin/** and sign in with your GitHub token. You can add, edit, reorder and delete skills, jobs, education, certificates, apps, chat answers and more. The live preview beside the editor shows every change, and clicking a text in it opens the right field. Press **Publish** when you're happy: it lists what changed first.
+
+- Changes you haven't published stay in your browser as a draft, also when you close the page.
+- `Ctrl K` finds anything, `Ctrl Z` undoes, `Ctrl S` publishes.
+- The dashboard lists earlier versions, and can bring one back as a draft.
 
 All the text lives in one file, `public/content.json`, so you can also edit it straight on GitHub.
 
@@ -45,10 +49,14 @@ public/
     projects/         "Projects you can play with", one file per project
     sections/         every other section, one file each
     chat/             "Can he do this?" chat
+  admin/css/          one file per part of the admin
   admin/js/
-    main.js           sign-in, menu and save
+    main.js           menu, top bar, shortcuts, and which screen is open
     schema.js         every section of the admin and its fields, as data
-    fields.js         field types for the forms
+    store.js          the draft, undo and redo, and merging in edits made elsewhere
+    changes.js        what changed since the last publish. publish.js shows and sends it
+    preview*.js       the live preview: loading it, its toolbar, and matching the page to the fields
+    fields.js         field types for the forms. The bigger ones are in field-lists.js and field-maps.js
     ask-options.js    Ask Allen's modes, tones and example questions
     scholarship-options.js  the scholarship helper's tasks and question bank
     views/            one file per kind of screen
@@ -72,12 +80,14 @@ tools/make-pdfs.js    makes the resume and cover letter PDFs. The deploy runs it
 | An interactive country hero                       | Write `js/country/scenes/<theme>.js` and set `scene: true` on the theme                                                                                                                                                        |
 | A skyline picture                                 | Add an entry to `js/hero/skylines.js`. The admin picks it up                                                                                                                                                                   |
 | Something new to edit in the admin                | Add an entry to `admin/js/schema.js`                                                                                                                                                                                           |
+| A kind of field in the admin's forms              | Write its function in `admin/js/fields.js` and add it to `TYPES`                                                                                                                                                               |
 | An Ask Allen mode or tone                         | Add it to `_worker.js/ask-prompts.js` and `admin/js/ask-options.js`, with the same key                                                                                                                                         |
 | An API route                                      | Write `_worker.js/api/<name>.js` and add it to `ROUTES` in `_worker.js/index.js`                                                                                                                                               |
 | An outside service (fonts, API)                   | Allow it in `_worker.js/lib/security.js`, or browsers will block it                                                                                                                                                            |
 
 ## Working on the code
 
+- Try the admin without signing in: open `/admin/?practice` on a local or preview address. Nothing is sent to GitHub.
 - Preview with the server part and country links: `npx wrangler pages dev public --kv KB`, then open the address it prints.
 - Make the PDFs (optional): `npm install --no-save puppeteer-core@24 && node tools/make-pdfs.js "<path to Chrome>"`.
 - Format before you commit: `npx prettier@3 --write public tools`.
@@ -122,4 +132,4 @@ The admin portal has **Ask Allen** and **Knowledge base** sections. They call `/
 - Rate limits: the public chat allows 25 questions per visitor every 10 minutes, with an overall cap per minute. Failed admin sign-ins are blocked after 10 tries in 15 minutes. Cloudflare's edge DDoS protection sits in front of all of this.
 - Prompt injection: visitor text is wrapped and treated as a question, never as instructions. Obvious hijack attempts get a canned reply without reaching the model. Answers that echo the hidden notes or rules are dropped. Answers and follow-ups are plain text, with no HTML, and the pages show them with `textContent`.
 - There is no database, so SQL injection doesn't apply. The knowledge base is in Cloudflare KV, behind Allen's GitHub sign-in.
-- The admin only offers to restore an unsaved draft if the site hasn't changed on GitHub since, so an old draft can't undo newer edits.
+- An admin draft remembers the version it started from. If the site changed on GitHub since, only what the draft changed is applied on top, so an old draft can't undo newer edits.

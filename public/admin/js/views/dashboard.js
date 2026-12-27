@@ -1,97 +1,194 @@
-// The first screen: shortcuts, counts, country pages and the last deploy.
-import { $, $$, esc } from '../../../js/core/dom.js';
-import { github } from '../api.js';
-import { FACE, icon } from '../icons.js';
+// The start screen: search, unpublished changes, things worth fixing, skills at a glance, and earlier versions.
+import { SKILL_GROUPS, SKILL_LEVELS } from '../../../js/core/choices.js';
+import { deployStatus, fileHistory } from '../api.js';
+import { listAllChanges } from '../changes.js';
+import { openFiltered, openScreen } from '../nav.js';
+import { currentPlace } from '../preview.js';
+import { openPublishSheet } from '../publish.js';
 import { SECTIONS } from '../schema.js';
-import { store, valueAt } from '../store.js';
+import { CONTENT_PATH, session } from '../session.js';
+import { fetchContent, itemsOf, replaceContent, store, titleOf } from '../store.js';
+import { button, h, iconNode, plural, toast } from '../ui.js';
 
-const SHORTCUTS = [
-  { section: 'ask', className: 'qa big', help: 'Interview answers, cover letters, essays, quick facts' },
-  { section: 'kb', className: 'qa', help: 'What your clone knows about you' },
-  { section: 'places', className: 'qa', help: 'Intros, phones, local words and links' },
-];
-const COUNTS = [
-  ['skills', 'Skills'],
-  ['certs', 'Certificates'],
-  ['apps', 'Apps'],
-  ['travel', 'Countries visited'],
-  ['more', 'Story cards'],
-  ['qa', 'Chat answers'],
-];
-/** Card colours per country link: [accent, background]. */
-const COUNTRY_COLOURS = {
-  dubai: ['#f2c27a', '#3a4a70'],
-  singapore: ['#ff5a6e', '#0b1022'],
-  malaysia: ['#d8ff8a', '#082024'],
-  thailand: ['#ffb347', '#1a0c24'],
-};
-const DEFAULT_COLOURS = ['#5fe3f2', '#0b1a3a'];
+const VERSIONS_SHOWN = 7;
+const LEVELS = Object.entries(SKILL_LEVELS).reverse();
 
-const shortcut = ({ section, className, help }) => `<button type="button" class="${className}" data-go="${section}">
-    <span>${icon(section, 'ic big')}</span><b>${SECTIONS[section].label}</b><small>${help}</small>
-  </button>`;
+const part = (title, ...children) => h('section', {}, h('h2', {}, title), ...children);
 
-const count = ([section, label]) => `<button type="button" class="tile" data-go="${section}">
-    <span>${icon(section, 'ic big')}</span><b data-n="${(valueAt(SECTIONS[section].path) || []).length}">0</b><small>${label}</small>
-  </button>`;
-
-function countryCard({ slug = '', name, phoneDisplay }) {
-  const [accent, background] = COUNTRY_COLOURS[slug] || DEFAULT_COLOURS;
-  return `<a class="cty" href="/${esc(slug)}" target="_blank" rel="noopener" style="--a:${accent};--b:${background}">
-      <b>${esc(name)}</b><small>/${esc(slug)}</small>
-      <span>${esc(phoneDisplay || store.data.profile?.phoneDisplay)}</span><i>Open ↗</i>
-    </a>`;
+function timeAgo(date) {
+  const minutes = Math.round((Date.now() - new Date(date)) / 60000);
+  const format = new Intl.RelativeTimeFormat('en', { numeric: 'auto' });
+  if (minutes < 60) return format.format(-minutes, 'minute');
+  if (minutes < 24 * 60) return format.format(-Math.round(minutes / 60), 'hour');
+  return format.format(-Math.round(minutes / (24 * 60)), 'day');
 }
 
 function greeting() {
   const hour = new Date().getHours();
-  return hour < 12 ? 'Good morning' : hour < 18 ? 'Good afternoon' : 'Good evening';
+  const time = hour < 12 ? 'morning' : hour < 18 ? 'afternoon' : 'evening';
+  return h(
+    'header',
+    { class: 'hello' },
+    h('h1', {}, `Good ${time}, ${store.data.profile.nickname}`),
+    button('What do you want to change?', () => dispatchEvent(new Event('admin:search')), {
+      class: 'bigfind',
+      icon: 'search',
+    }),
+    h('p', {}, 'You can also open the preview and click any text on the page to edit it.'),
+  );
 }
 
-function countUp(node) {
-  const total = +node.dataset.n;
-  const start = performance.now();
-  const step = (now) => {
-    const progress = Math.min(1, (now - start) / 700);
-    node.textContent = Math.round(total * (1 - (1 - progress) ** 3));
-    if (progress < 1) requestAnimationFrame(step);
+function draftNote() {
+  const count = listAllChanges().length;
+  if (!count) return null;
+  return h(
+    'section',
+    { class: 'draft' },
+    h('span', {}, h('b', {}, plural(count, 'change')), ' not published yet'),
+    button('Review and publish', openPublishSheet, { class: 'pri' }),
+  );
+}
+
+/** Problems found by the `checks` in schema.js. One item opens straight away, more open as a filtered list. */
+function toDo() {
+  const problems = Object.values(SECTIONS).flatMap((section) =>
+    (section.checks || []).map((check) => ({
+      section,
+      check,
+      indexes: itemsOf(section).flatMap((item, i) => (check.test(item) ? [i] : [])),
+    })),
+  );
+  const row = ({ section, check, indexes }) => {
+    const [first, ...others] = indexes;
+    const open = () => (others.length ? openFiltered(section.key, { check }) : openScreen(section.key, first));
+    const name = others.length ? plural(indexes.length, section.itemName) : titleOf(section, itemsOf(section)[first]);
+    return h(
+      'li',
+      {},
+      h(
+        'button',
+        { type: 'button', onclick: open },
+        iconNode(section.key),
+        h('span', {}, h('b', {}, name), others.length ? ` ${check.problem}` : ` ${aboutOne(check.problem)}`),
+        iconNode('next'),
+      ),
+    );
   };
-  requestAnimationFrame(step);
+  const found = problems.filter(({ indexes }) => indexes.length);
+  if (!found.length)
+    return part(
+      'Everything looks complete',
+      h('p', { class: 'quiet' }, 'No missing details, broken keywords or empty cards.'),
+    );
+  return part('Worth a look', h('ul', { class: 'todo' }, found.map(row)));
 }
 
-async function lastDeploy() {
+/** The problems are written for several items: "have no proof". For one item: "has no proof". */
+const aboutOne = (problem) =>
+  problem
+    .replace(/^(still )?have /, '$1has ')
+    .replace(/^don't /, "doesn't ")
+    .replace('use them', 'use it');
+
+function skillSpread() {
+  const skills = itemsOf(SECTIONS.skills);
+  const groups = Object.entries(SKILL_GROUPS).map(([key, name]) => ({
+    key,
+    name,
+    levels: skills.filter((skill) => skill.group === key).map((skill) => String(skill.level)),
+  }));
+  const most = Math.max(...groups.map(({ levels }) => levels.length), 1);
+  const bar = ({ key, name, levels }) => {
+    const pieces = LEVELS.map(([level]) => {
+      const count = levels.filter((other) => other === level).length;
+      return count > 0 && h('i', { class: `level${level}`, style: `flex: ${count}` });
+    });
+    return h(
+      'button',
+      { type: 'button', onclick: () => openFiltered('skills', { group: key }) },
+      h('span', {}, name),
+      h('i', { class: 'meter', style: `width: ${(levels.length / most) * 100}%` }, pieces),
+      h('em', {}, levels.length),
+    );
+  };
+  const legend = LEVELS.map(([level, name]) => h('span', {}, h('i', { class: `level${level}` }), name));
+  return part('Your skills', h('div', { class: 'spread' }, groups.map(bar)), h('p', { class: 'key' }, legend));
+}
+
+function countryPages() {
+  const card = ({ slug, name, phoneDisplay }, index) => {
+    const show = (e) => {
+      dispatchEvent(new CustomEvent('admin:place', { detail: slug || '' }));
+      for (const other of box.children) other.classList.toggle('on', other.contains(e.currentTarget));
+    };
+    return h(
+      'div',
+      { class: (slug || '') === currentPlace() ? 'plc on' : 'plc' },
+      h(
+        'button',
+        { type: 'button', onclick: show },
+        h('b', {}, slug ? name : 'Main site'),
+        h('small', {}, phoneDisplay || store.data.profile.phoneDisplay),
+      ),
+      button('Edit', () => openScreen('places', index), { class: 'soft sm' }),
+    );
+  };
+  const box = h('div', { class: 'places' }, itemsOf(SECTIONS.places).map(card));
+  return part('Country pages', box);
+}
+
+function deployNote({ isDone, isOk, url, date }) {
+  const state = isDone ? (isOk ? 'ok' : 'bad') : 'run';
+  const text = {
+    ok: `Live site updated ${timeAgo(date)}`,
+    bad: 'The last build failed. ',
+    run: 'The site is updating now',
+  };
+  return [
+    h('i', { class: `dot ${state}` }),
+    text[state],
+    ...(state === 'bad' ? [h('a', { href: url, target: '_blank', rel: 'noopener' }, 'See why')] : []),
+  ];
+}
+
+async function bringBack(version) {
   try {
-    const [run] = (await github('/actions/runs?per_page=1')).workflow_runs;
-    const [dot, text] =
-      run.status !== 'completed'
-        ? ['run', 'running now']
-        : run.conclusion === 'success'
-          ? ['ok', 'live']
-          : ['bad', 'failed'];
-    return `<i class="dot ${dot}"></i>Last deploy: <b>${text}</b> · ${new Date(run.updated_at).toLocaleString()} · <a href="${esc(run.html_url)}" target="_blank" rel="noopener">details</a>`;
-  } catch {
-    return '<i class="dot ok"></i>Saves go live in about a minute after you publish.';
+    const { text } = await fetchContent(version);
+    replaceContent('Bring back an earlier version', JSON.parse(text));
+    toast('Loaded as a draft. Check the preview, then publish if you want it.', {
+      action: 'Undo',
+      onAction: () => dispatchEvent(new Event('admin:undo')),
+      duration: 9000,
+    });
+  } catch (e) {
+    toast(`Couldn't load that version: ${e.message}`);
   }
 }
 
-export async function showDashboard(main, { go }) {
-  const places = valueAt('places.list') || [];
-  const mainSite = { ...places.find((place) => !place.slug), slug: '', name: 'Main site' };
-  const countries = places.filter((place) => place.slug);
-  main.innerHTML = `
-    <div class="hello">
-      <div>
-        <p class="kick">${greeting()}, ${esc(store.data.profile?.nickname || 'Allen')}</p><h2>What shall we do today?</h2>
-        <p>Edit anything on the site, or let your clone answer the questions for you.</p>
-      </div>
-      <img src="${FACE}" alt="" class="bob">
-    </div>
-    <div class="quick">${SHORTCUTS.map(shortcut).join('')}</div>
-    <h3 class="sub">Your site at a glance</h3><div class="tiles">${COUNTS.map(count).join('')}</div>
-    <h3 class="sub">Country pages</h3><div class="ctys">${[mainSite, ...countries].map(countryCard).join('')}</div>
-    <div class="deploy" id="dep">Checking the last deploy...</div>`;
-  $$('[data-go]', main).forEach((button) => (button.onclick = () => go(button.dataset.go)));
-  $$('[data-n]', main).forEach(countUp);
-  const deploy = $('#dep');
-  deploy.innerHTML = await lastDeploy();
+function earlierVersions() {
+  const note = h('p', { class: 'quiet' });
+  const list = h('ul', { class: 'past' });
+  const say = (text) => list.replaceChildren(h('li', { class: 'quiet' }, text));
+  const row = ({ version, date, message }, i) =>
+    h(
+      'li',
+      {},
+      h('span', {}, h('b', {}, i ? timeAgo(date) : 'Now live'), h('small', {}, message)),
+      i > 0 && button('Bring back', () => bringBack(version), { class: 'soft sm', icon: 'history' }),
+    );
+  if (session.isPractice) say('Earlier versions show here when you sign in.');
+  else {
+    say('Loading');
+    deployStatus().then((status) => status && note.replaceChildren(...deployNote(status)));
+    fileHistory(CONTENT_PATH, VERSIONS_SHOWN).then(
+      (versions) => list.replaceChildren(...versions.map(row)),
+      () => say("Couldn't load earlier versions."),
+    );
+  }
+  return part('Earlier versions', note, list);
+}
+
+export function showDashboard(main) {
+  const parts = [greeting(), draftNote(), toDo(), skillSpread(), countryPages(), earlierVersions()];
+  main.append(...parts.filter(Boolean));
 }

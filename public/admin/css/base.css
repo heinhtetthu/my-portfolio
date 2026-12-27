@@ -1,0 +1,209 @@
+/* Portfolio admin. Navy rail, white editor, the live site on a blue desk. Coral always means "changed, not published". */
+/* Loaded first: colours, type, buttons and inputs. */
+:root {
+  --rail-width: 212px;
+  --ink: #0b1a3a;
+  --navy: #16407a;
+  --teal: #14708a;
+  --cyan: #5fe3f2;
+  --sky: #eaf2fb;
+  --desk: #cfdff0;
+  --rule: #d7e2ee;
+  --dim: #53627d;
+  --coral: #ff8a5c;
+  --red: #a3271b;
+  --green: #1f9d57;
+  --body: Figtree, system-ui, sans-serif;
+  --head: Urbanist, Figtree, sans-serif;
+}
+* {
+  box-sizing: border-box;
+  min-width: 0;
+}
+[hidden] {
+  display: none !important;
+}
+html,
+body {
+  height: 100%;
+}
+body {
+  margin: 0;
+  font: 15px/1.5 var(--body);
+  color: var(--ink);
+  background: #fff;
+}
+h1,
+h2,
+h3,
+p,
+ul,
+ol {
+  margin: 0;
+}
+h1,
+h2,
+h3 {
+  font-family: var(--head);
+  font-weight: 600;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+ul,
+ol {
+  padding: 0;
+  list-style: none;
+}
+a {
+  color: var(--teal);
+}
+:focus-visible {
+  outline: 3px solid var(--teal);
+  outline-offset: 2px;
+}
+.rail :focus-visible {
+  outline-color: var(--cyan);
+}
+.ic {
+  width: 18px;
+  height: 18px;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+button,
+.btn {
+  font: 600 14px/1.2 var(--body);
+  color: var(--ink);
+  background: none;
+  border: 0;
+  border-radius: 9px;
+  padding: 10px 14px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  text-decoration: none;
+}
+button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.pri {
+  background: var(--ink);
+  color: #fff;
+}
+.pri:not(:disabled):hover {
+  background: var(--navy);
+}
+.soft,
+.btn:not(.pri) {
+  background: var(--sky);
+}
+.soft:not(:disabled):hover {
+  background: var(--desk);
+}
+.sm {
+  padding: 6px 10px;
+  font-size: 13px;
+}
+.soft .ic {
+  width: 16px;
+  height: 16px;
+}
+.del:hover {
+  color: var(--red);
+  background: #fde9e6 !important;
+}
+.ib {
+  padding: 9px;
+  border-radius: 9px;
+  color: var(--dim);
+}
+.ib:not(:disabled):hover {
+  background: var(--sky);
+  color: var(--ink);
+}
+.link {
+  padding: 0;
+  color: var(--ink);
+  text-align: left;
+  text-decoration: underline;
+  text-decoration-color: var(--desk);
+  text-underline-offset: 3px;
+}
+.link:hover {
+  text-decoration-color: currentColor;
+}
+input,
+textarea,
+select {
+  width: 100%;
+  font: 15px/1.45 var(--body);
+  color: var(--ink);
+  background: #fff;
+  border: 1.5px solid #b9c9dc;
+  border-radius: 9px;
+  padding: 9px 12px;
+}
+textarea {
+  resize: none;
+  overflow: hidden;
+  display: block;
+}
+input::placeholder,
+textarea::placeholder {
+  color: #64748f;
+}
+input:hover,
+textarea:hover,
+select:hover {
+  border-color: #8ea5c0;
+}
+input:focus,
+textarea:focus,
+select:focus {
+  outline: 0;
+  border-color: var(--teal);
+  box-shadow: 0 0 0 3px #14708a2e;
+}
+.bad {
+  border-color: var(--red) !important;
+}
+.quiet {
+  color: var(--dim);
+}
+.dot {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--green);
+  margin-right: 8px;
+}
+.dot.bad {
+  background: var(--red);
+}
+.dot.run {
+  background: var(--coral);
+  animation: blink 1s infinite alternate;
+}
+@keyframes blink {
+  to {
+    opacity: 0.3;
+  }
+}
+.check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.check input {
+  width: auto;
+  margin: 0;
+}

@@ -1,0 +1,279 @@
+/* Search box, publish screen, questions and messages */
+dialog {
+  border: 0;
+  padding: 0;
+  color: var(--ink);
+  background: #fff;
+}
+dialog::backdrop {
+  background: #0b1a3a73;
+}
+.box {
+  border-radius: 18px;
+  padding: 26px;
+  width: min(430px, 92vw);
+}
+.box h2 {
+  font-size: 23px;
+  margin-bottom: 8px;
+}
+.box.wide {
+  width: min(620px, 92vw);
+}
+.box.wide header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 10px;
+}
+.box .form {
+  margin-top: 14px;
+}
+.box .foot {
+  justify-content: flex-end;
+}
+.pal {
+  border-radius: 18px;
+  width: min(640px, 94vw);
+  margin-top: 11vh;
+  overflow: hidden;
+}
+.pal[open] {
+  animation: enter 0.16s ease-out;
+}
+.pin2 {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 18px;
+  border-bottom: 1px solid var(--rule);
+}
+.pin2 input {
+  border: 0;
+  box-shadow: none !important;
+  font-size: 18px;
+  padding: 13px 8px;
+}
+.plist {
+  max-height: min(54vh, 460px);
+  overflow: auto;
+  padding: 8px;
+}
+.plist button {
+  width: 100%;
+  justify-content: flex-start;
+  text-align: left;
+  font-weight: 400;
+  padding: 10px 12px;
+  gap: 12px;
+}
+.plist span {
+  flex: 1;
+}
+.plist b {
+  font-weight: 500;
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.plist small {
+  display: block;
+  color: var(--dim);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  margin-top: 3px;
+}
+.plist em {
+  font-style: normal;
+  font-size: 13px;
+  color: var(--dim);
+  flex: none;
+}
+.plist [aria-selected='true'] {
+  background: var(--sky);
+}
+.plist p {
+  padding: 12px;
+}
+.sheet {
+  margin: 0 0 0 auto;
+  height: 100dvh;
+  max-height: none;
+  width: min(540px, 100vw);
+  max-width: none;
+}
+.sheet[open] {
+  display: flex;
+  flex-direction: column;
+  animation: sheet 0.24s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+@keyframes sheet {
+  from {
+    translate: 60px 0;
+    opacity: 0;
+  }
+}
+.sheet header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 16px 14px 24px;
+}
+.sheet header h2 {
+  font-size: 25px;
+}
+.sheet-body {
+  flex: 1;
+  overflow: auto;
+  padding: 0 24px 24px;
+}
+.sheet .foot {
+  margin: 0;
+  padding: 14px 24px;
+  border-top: 1px solid var(--rule);
+}
+.big {
+  padding: 13px 26px;
+}
+.dgroup {
+  margin-top: 18px;
+}
+.dgroup h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 17px;
+  color: var(--teal);
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--rule);
+}
+.dchg {
+  padding: 12px 0;
+  border-bottom: 1px solid var(--rule);
+}
+.dtop {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.dtop > .soft {
+  margin-left: auto;
+  flex: none;
+}
+.tag {
+  font-weight: 600;
+  font-size: 13px;
+  flex: none;
+  color: var(--navy);
+}
+.tag.add {
+  color: #14713d;
+}
+.tag.delete {
+  color: var(--red);
+}
+.dfield {
+  margin-top: 8px;
+}
+.dfield small {
+  color: var(--dim);
+  font-size: 13.5px;
+}
+.dfield p {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+ins {
+  background: #cdeedb;
+  text-decoration: none;
+  border-radius: 3px;
+}
+.dfield del {
+  background: #fbdcd7;
+  border-radius: 3px;
+  text-decoration-color: #a3271b80;
+}
+.track {
+  display: grid;
+  margin: 18px 0;
+}
+.track li {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font: 500 18px var(--head);
+  color: var(--dim);
+  padding: 13px 0;
+  position: relative;
+}
+.track i {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 3px var(--desk);
+  z-index: 1;
+  background: #fff;
+}
+.track li + li::before {
+  content: '';
+  position: absolute;
+  left: 10px;
+  top: -13px;
+  height: 28px;
+  width: 3px;
+  background: var(--desk);
+}
+.track .ok,
+.track .on {
+  color: var(--ink);
+}
+.track .ok i {
+  background: var(--green);
+  box-shadow: none;
+}
+.track .ok + li::before {
+  background: var(--green);
+}
+.track .on i {
+  box-shadow: inset 0 0 0 6px var(--coral);
+  animation: blink 0.7s infinite alternate;
+}
+.track .bad i {
+  background: var(--red);
+  box-shadow: none;
+}
+.track .bad {
+  border: 0;
+  color: var(--red);
+}
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  translate: -50% 20px;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 50;
+  background: var(--ink);
+  color: #fff;
+  border-radius: 12px;
+  padding: 12px 18px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  max-width: min(560px, 92vw);
+  transition: 0.2s;
+  box-shadow: 0 14px 34px -8px #0b1a3a99;
+}
+.toast.on {
+  opacity: 1;
+  translate: -50% 0;
+  pointer-events: auto;
+}
+.toast button {
+  color: var(--cyan);
+  padding: 4px 6px;
+  flex: none;
+}

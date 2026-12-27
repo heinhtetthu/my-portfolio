@@ -1,18 +1,22 @@
-// Ask Allen: chat with the private clone. Its modes and tones are in ../ask-options.js.
-import { $, $$, esc, press } from '../../../js/core/dom.js';
+// Ask Allen: chat with the private clone. Its modes, tones and ideas are in ../ask-options.js.
+// The conversation fills the screen, and everything that shapes an answer sits in the question box below it.
+import { $, press } from '../../../js/core/dom.js';
 import { privateApi } from '../api.js';
 import { MODES, TONES } from '../ask-options.js';
-import { FACE, icon } from '../icons.js';
 import { markdown } from '../markdown.js';
-import { heading, toast } from '../ui.js';
-import { scholarshipCount, scholarshipTask } from './scholarship.js';
+import { session } from '../session.js';
+import { button, h, iconButton, iconNode, openDialog, toast } from '../ui.js';
+import { scholarshipLength, scholarshipTask } from './scholarship.js';
 
-const HELP =
-  'Ask anything about you, or have it write for you. It answers from your knowledge base and your site, in your voice. Only you can use it.';
 /** The clone ends an answer with this when it lacks a fact, see _worker.js/ask-prompts.js. */
 const MISSING = /Missing from my notes:/i;
 const SENT_BACK = 12; // messages sent along so it can follow the conversation
 const KEPT = 60; // messages kept in this browser
+const BOX_HEIGHT = 220;
+const SAMPLE_ANSWER =
+  'This is a **sample answer**, so you can see how the screen works. Sign in to get real ones.\n\n' +
+  '- Lists look like this\n- Copy takes the text without the note below\n\n' +
+  'Missing from my notes: which project you are proudest of.';
 
 const saved = (key, options, fallback) => {
   const value = localStorage.getItem(key);
@@ -20,178 +24,319 @@ const saved = (key, options, fallback) => {
 };
 let mode = saved('askMode', MODES, 'me');
 let tone = saved('askTone', TONES, 'friendly');
-/** Messages: { me: 1, t: text } from Allen, { t: text, m: mode, tn: tone, s: scholarship } from the clone. */
+/**
+ * From Allen: { me: 1, t: text }. From the clone: { t: text, m: mode, tn: tone, s: scholarship }.
+ * failed marks an answer that didn't come, so it isn't sent back as part of the conversation.
+ */
 let messages = JSON.parse(localStorage.getItem('askHist') || '[]');
 let isBusy = false;
-/** The open mode's own controls, or null. See `panel` in ask-options.js. */
-let panel = null;
+let draft = ''; // kept while other screens are open
+let redraw = () => {}; // draws the screen that is open now, as an answer can come after switching screens
 
-const modeButton = ([key, { icon: name, name: label, help }]) =>
-  `<button type="button" data-key="${key}" aria-pressed="${key === mode}"><span>${icon(name, 'ic big')}</span><b>${label}</b><small>${help}</small></button>`;
-const toneButton = ([key, label]) =>
-  `<button type="button" data-key="${key}" aria-pressed="${key === tone}">${label}</button>`;
-const cloneBubble = (content, attributes = '') =>
-  `<div class="msg ai"${attributes}><img src="${FACE}" alt="">${content}</div>`;
-
-/** The answer without the note to Allen at the end, so it never gets pasted into a form. */
-const answerOnly = (text) => text.split(MISSING)[0].trim() || text;
-
-function messageHtml(message, i) {
-  if (message.me) return `<div class="msg me"><p>${esc(message.t).replace(/\n/g, '<br>')}</p></div>`;
-  const addFact = MISSING.test(message.t) ? `<button type="button" data-fact="${i}">Add the missing fact</button>` : '';
-  const madeWith = [MODES[message.m]?.name, scholarshipTask(message.s), TONES[message.tn]].filter(Boolean).join(' · ');
-  return cloneBubble(`<div class="bub">${markdown(message.t)}
-      <div class="mact"><button type="button" data-copy="${i}">Copy</button>${addFact}${scholarshipCount(answerOnly(message.t), message.s)}<small>${madeWith}</small></div>
-    </div>`);
-}
-
-const WELCOME = `<div class="hi"><img src="${FACE}" alt="" class="bob"><p><b>Hey, it's you. Well, me.</b> Ask me what a recruiter, interviewer or friend would ask, and I'll answer the way you would.</p></div>`;
-
-function drawMessages() {
-  const log = $('#alog');
-  if (!log) return; // another screen was opened while the answer was on its way
-  log.innerHTML = messages.map(messageHtml).join('') || WELCOME;
-  $$('[data-copy]', log).forEach((button) => {
-    button.onclick = async () => {
-      await navigator.clipboard.writeText(answerOnly(messages[+button.dataset.copy].t));
-      button.textContent = 'Copied';
-      setTimeout(() => (button.textContent = 'Copy'), 1500);
-    };
-  });
-  $$('[data-fact]', log).forEach((button) => {
-    button.onclick = () => {
-      const fact = messages[+button.dataset.fact].t.split(MISSING)[1] || '';
-      $('#tq').value = `${fact.trim().replace(/\.$/, '')}: `;
-      $('#tq').focus();
-    };
-  });
-  $$('[data-say]', log).forEach((button) => (button.onclick = () => send(button.dataset.say)));
-  log.scrollTop = log.scrollHeight;
-}
-
-function drawPanel() {
-  const element = $('#askPanel');
-  element.innerHTML = '';
-  const setDraft = (text) => {
-    $('#aq').value = text;
-    $('#aq').dispatchEvent(new Event('input'));
-    $('#aq').focus();
-  };
-  panel = MODES[mode].panel?.(element, { ask: send, setDraft }) || null;
-}
-
-function drawStarters() {
-  $('#ast').innerHTML = MODES[mode].starters.map((text) => `<button type="button">${esc(text)}</button>`).join('');
-  $$('#ast button').forEach((button) => (button.onclick = () => send(button.textContent)));
-}
-
-async function send(text) {
-  const question = text.trim();
-  if (!question || isBusy) return;
-  isBusy = true;
-  $('#aq').value = '';
-  $('#aq').style.height = '';
-  $('#asend').disabled = true;
-  const history = messages.slice(-SENT_BACK);
-  const asked = { m: mode, tn: tone };
-  messages.push({ me: 1, t: question });
-  drawMessages();
-  $('#alog').insertAdjacentHTML(
-    'beforeend',
-    cloneBubble('<div class="bub dots"><i></i><i></i><i></i></div>', ' id="typing"'),
-  );
-  $('#alog').scrollTop = $('#alog').scrollHeight;
-  try {
-    const body = { q: question, mode, tone, history, ...panel?.fields() };
-    const { answer, scholarship } = await privateApi('ask', { method: 'POST', body });
-    messages.push({ t: answer, ...asked, s: scholarship });
-  } catch (e) {
-    const reason =
-      e.status === 401
-        ? 'I only talk to Allen. Sign out and sign in again with your GitHub token.'
-        : `Sorry, ${e.message}`;
-    messages.push({ t: reason, m: mode });
-  }
-  messages = messages.slice(-KEPT);
+function setMessages(newMessages) {
+  messages = newMessages.slice(-KEPT);
   localStorage.setItem('askHist', JSON.stringify(messages));
-  isBusy = false;
-  drawMessages();
-  if ($('#asend')) {
-    $('#asend').disabled = false;
-    $('#aq').focus();
-  }
 }
 
-async function teach(event) {
-  event.preventDefault();
-  const fact = $('#tq').value.trim();
-  if (!fact) return;
-  try {
-    await privateApi('kb', { method: 'POST', body: { add: fact } });
-    $('#tq').value = '';
-    toast('Got it. Your clone knows that now.');
-  } catch (e) {
-    toast(`Couldn't save that: ${esc(e.message)}`, 8000);
-  }
+/** The answer, and what the clone said it was missing. Only the answer is copied, so the note never gets pasted. */
+function splitAnswer(text) {
+  const [answer, missing = ''] = text.split(MISSING);
+  return answer.trim() ? { answer: answer.trim(), missing: missing.trim().replace(/\.$/, '') } : { answer: text };
+}
+
+/** Questions and answers to send along. A question that got no answer is left out. */
+const conversation = () =>
+  messages.filter((message, i) => !message.failed && !messages[i + 1]?.failed).slice(-SENT_BACK);
+
+function getAnswer(body) {
+  if (session.isPractice) return Promise.resolve({ answer: SAMPLE_ANSWER, scholarship: body.scholarship });
+  return privateApi('ask', { method: 'POST', body });
+}
+
+/** Add a fact to the knowledge base. `missing` is what the clone said it didn't know. */
+function openTeach(missing = '') {
+  const input = h('textarea', { rows: 3, required: true, placeholder: "I'm free to start in March 2027" });
+  const send = h('button', { type: 'submit', class: 'pri' }, 'Add it');
+  const onsubmit = async (e) => {
+    e.preventDefault();
+    const fact = input.value.trim();
+    if (!fact) return;
+    send.disabled = true;
+    try {
+      await privateApi('kb', { method: 'POST', body: { add: missing ? `${missing}: ${fact}` : fact } });
+      dialog.close();
+      toast('Added to your knowledge base');
+    } catch (error) {
+      send.disabled = false;
+      toast(`Couldn't save that: ${error.message}`, { duration: 8000 });
+    }
+  };
+  const dialog = openDialog(
+    'box',
+    h('h2', {}, missing ? 'Fill in the gap' : 'Teach it a fact'),
+    h(
+      'form',
+      { class: 'form', onsubmit },
+      h(
+        'label',
+        { class: 'fd' },
+        h(
+          'span',
+          {},
+          missing ? `I didn't know this: ${missing}` : 'It goes into your knowledge base, for every answer.',
+        ),
+        input,
+      ),
+      h(
+        'div',
+        { class: 'foot' },
+        button('Cancel', () => dialog.close(), { class: 'soft' }),
+        send,
+      ),
+    ),
+  );
+  input.focus();
 }
 
 export function showAsk(main) {
-  main.innerHTML = `${heading('Ask Allen <span class="pill">your clone</span>', HELP, '<button type="button" class="ghost" id="askClr">New chat</button>')}
-    <div class="modes">${Object.entries(MODES).map(modeButton).join('')}</div>
-    <div class="tones">${icon('tone')}<span>Tone</span>${Object.entries(TONES).map(toneButton).join('')}</div>
-    <div id="askPanel"></div>
-    <div class="chatbox">
-      <div class="log" id="alog"></div><div class="starters" id="ast"></div>
-      <form class="ask" id="aform">
-        <textarea id="aq" rows="2" placeholder="Ask me anything... (Enter to send, Shift+Enter for a new line)"></textarea>
-        <button type="submit" class="pri" id="asend"${isBusy ? ' disabled' : ''}>Ask</button>
-      </form>
-    </div>
-    <form class="teach" id="teach">
-      <span>${icon('teach')}</span><input id="tq" placeholder="Teach your clone a new fact, e.g. I'm free to start in March 2027">
-      <button type="submit">Add to knowledge</button>
-    </form>`;
-  drawMessages();
-  drawStarters();
+  let tools = null; // the open mode's own controls, see `tools` in ask-options.js
+  const log = h('div', { class: 'log', 'aria-live': 'polite' });
+  const box = h('textarea', { rows: 1, 'aria-label': 'Your question', value: draft });
+  const note = h('p', { class: 'ask-note' });
+  const toolbar = h('span', { class: 'ask-tools' });
+  const send = h('button', { type: 'submit', class: 'pri' });
+  const newChat = button('New chat', startNewChat, { class: 'soft', icon: 'plus' });
 
-  const modeButtons = $$('.modes button');
-  modeButtons.forEach((button) => {
-    button.onclick = () => {
-      mode = button.dataset.key;
-      localStorage.setItem('askMode', mode);
-      press(modeButtons, button);
-      drawStarters();
-      drawPanel();
-    };
-  });
-  const toneButtons = $$('.tones button');
-  toneButtons.forEach((button) => {
-    button.onclick = () => {
-      tone = button.dataset.key;
-      localStorage.setItem('askTone', tone);
-      press(toneButtons, button);
-    };
-  });
-  $('#askClr').onclick = () => {
-    messages = [];
-    localStorage.removeItem('askHist');
-    drawMessages();
-  };
+  // ---------- conversation ----------
+  function answerNode({ t: text, m, tn, s: scholarship, failed }) {
+    const { answer, missing } = splitAnswer(text);
+    const content = h('div', { class: 'answer' });
+    content.innerHTML = markdown(answer); // markdown() escapes it
+    if (failed) return h('article', {}, content, button('Try again', tryAgain, { class: 'soft sm' }));
 
-  const box = $('#aq');
-  box.onkeydown = (e) => {
-    if (e.key !== 'Enter' || e.shiftKey) return;
-    e.preventDefault();
-    send(box.value);
-  };
-  box.oninput = () => {
+    const length = scholarshipLength(answer, scholarship);
+    const madeWith = [scholarshipTask(scholarship) || MODES[m]?.name, TONES[tn]].filter(Boolean).join(', ');
+    const copy = async (e) => {
+      const label = $('span', e.currentTarget);
+      await navigator.clipboard.writeText(answer);
+      label.textContent = 'Copied';
+      setTimeout(() => (label.textContent = 'Copy'), 1500);
+    };
+    return h(
+      'article',
+      {},
+      content,
+      missing &&
+        h(
+          'p',
+          { class: 'missing' },
+          h('span', {}, `I didn't know: ${missing}`),
+          button('Fill it in', () => openTeach(missing), { class: 'soft sm' }),
+        ),
+      h(
+        'footer',
+        {},
+        button('Copy', copy, { class: 'soft sm', icon: 'copy' }),
+        length?.isOver && button('Make it shorter', () => ask(length.shorten), { class: 'soft sm' }),
+        length && h('b', { class: length.isOver ? 'over' : '' }, length.text),
+        h('small', {}, madeWith),
+      ),
+    );
+  }
+
+  function drawConversation() {
+    newChat.hidden = !messages.length;
+    if (!messages.length) {
+      const { welcome, help } = MODES[mode];
+      log.replaceChildren(h('div', { class: 'welcome' }, h('h2', {}, welcome), h('p', {}, help), ideas()));
+      return;
+    }
+    const nodes = messages.map((message) => (message.me ? h('p', { class: 'mine' }, message.t) : answerNode(message)));
+    if (isBusy) nodes.push(h('p', { class: 'typing', 'aria-label': 'Writing' }, h('i'), h('i'), h('i')));
+    log.replaceChildren(...nodes);
+    // Start reading at the last question, not at the end of a long answer.
+    const last = nodes.findLast((node) => node.matches('.mine'));
+    log.scrollTop = last ? last.offsetTop - 20 : log.scrollHeight;
+  }
+
+  /** Example questions of the open mode. `onPicked` runs when one is chosen. */
+  function ideas(onPicked = () => {}) {
+    const { ideas: groups, editIdeas } = MODES[mode];
+    const list = h('ul', { class: 'ideas' });
+    const pick = (group, text) => {
+      onPicked();
+      tools?.pickIdea(group);
+      if (editIdeas) setDraft(text);
+      else ask(text);
+    };
+    const show = (group) =>
+      list.replaceChildren(
+        ...group.items.map((text) =>
+          h(
+            'li',
+            {},
+            button(text, () => pick(group, text)),
+          ),
+        ),
+      );
+    show(groups[0]);
+    if (groups.length === 1) return list;
+    const tabs = groups.map((group, i) =>
+      h(
+        'button',
+        {
+          type: 'button',
+          'aria-pressed': i === 0,
+          onclick(e) {
+            press(tabs, e.currentTarget);
+            show(group);
+          },
+        },
+        group.group,
+      ),
+    );
+    return h('div', {}, h('div', { class: 'facets' }, tabs), list);
+  }
+  function openIdeas() {
+    const dialog = openDialog(
+      'box wide',
+      h(
+        'header',
+        {},
+        h('h2', {}, 'Question ideas'),
+        iconButton('Close', 'close', () => dialog.close()),
+      ),
+      ideas(() => dialog.close()),
+    );
+  }
+
+  function startNewChat() {
+    const old = messages;
+    const bringBack = () => {
+      setMessages(old);
+      redraw();
+    };
+    setMessages([]);
+    draw();
+    box.focus();
+    toast('Started a new chat', { action: 'Undo', onAction: bringBack });
+  }
+
+  // ---------- question box ----------
+  function setDraft(text) {
+    box.value = text;
+    drawBox();
+    box.focus();
+  }
+
+  function drawBox() {
+    draft = box.value;
     box.style.height = 'auto';
-    box.style.height = `${Math.min(220, box.scrollHeight)}px`;
+    box.style.height = `${Math.min(BOX_HEIGHT, box.scrollHeight)}px`;
+    box.placeholder = tools?.placeholder() || 'Type your question';
+    const emptyQuestion = !box.value.trim() && tools?.emptyQuestion();
+    send.textContent = emptyQuestion ? emptyQuestion.label : 'Ask';
+    send.disabled = isBusy || (!box.value.trim() && !emptyQuestion);
+    const text = tools?.note();
+    note.hidden = !text;
+    note.textContent = text || '';
+  }
+
+  function drawToolbar() {
+    tools = null;
+    tools = MODES[mode].tools?.(() => tools && drawBox()) || null;
+    const toneSelect = h(
+      'select',
+      {
+        class: 'pick',
+        'aria-label': 'Tone',
+        onchange(e) {
+          tone = e.target.value;
+          localStorage.setItem('askTone', tone);
+        },
+      },
+      Object.entries(TONES).map(([key, name]) => h('option', { value: key, selected: key === tone }, `${name} tone`)),
+    );
+    toolbar.replaceChildren(
+      ...(tools?.nodes || []),
+      toneSelect,
+      ...(messages.length ? [button('Ideas', openIdeas, { class: 'pick' })] : []),
+    );
+  }
+
+  function draw() {
+    drawToolbar();
+    drawBox();
+    drawConversation();
+  }
+
+  async function ask(text) {
+    const question = text.trim();
+    if (!question || isBusy) return;
+    isBusy = true;
+    const asked = { m: mode, tn: tone };
+    const body = { q: question, mode, tone, history: conversation(), ...tools?.fields() };
+    setMessages([...messages, { me: 1, t: question }]);
+    box.value = '';
+    draw();
+    let reply;
+    try {
+      const { answer, scholarship } = await getAnswer(body);
+      reply = { t: answer, ...asked, s: scholarship };
+    } catch (e) {
+      const reason = e.status === 401 ? 'Sign out, then sign in again with your GitHub token.' : e.message;
+      reply = { t: `That didn't work: ${reason}`, ...asked, failed: 1 };
+    }
+    isBusy = false;
+    setMessages([...messages, reply]);
+    redraw();
+  }
+  function tryAgain() {
+    const { t: question } = messages.at(-2);
+    setMessages(messages.slice(0, -2));
+    ask(question);
+  }
+
+  // ---------- screen ----------
+  const modeButtons = Object.entries(MODES).map(([key, { icon, name }]) =>
+    h(
+      'button',
+      {
+        type: 'button',
+        'data-key': key,
+        'aria-pressed': key === mode,
+        onclick(e) {
+          mode = key;
+          localStorage.setItem('askMode', mode);
+          press(modeButtons, e.currentTarget);
+          e.currentTarget.scrollIntoView({ block: 'nearest', inline: 'center' });
+          draw();
+        },
+      },
+      iconNode(icon),
+      name,
+    ),
+  );
+  const submit = (e) => {
+    e?.preventDefault();
+    ask(box.value || (tools?.emptyQuestion() || {}).text || '');
   };
-  drawPanel();
-  $('#aform').onsubmit = (e) => {
-    e.preventDefault();
-    send(box.value);
+  box.oninput = drawBox;
+  box.onkeydown = (e) => {
+    if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) submit(e);
   };
-  $('#teach').onsubmit = teach;
+  main.append(
+    h(
+      'header',
+      { class: 'ask-top' },
+      h('h1', {}, 'Ask Allen'),
+      button('Teach it a fact', () => openTeach(), { class: 'soft', icon: 'teach' }),
+      newChat,
+    ),
+    h('div', { class: 'modes' }, modeButtons),
+    log,
+    h('form', { class: 'composer', onsubmit: submit }, note, box, h('div', { class: 'ask-bar' }, toolbar, send)),
+  );
+  redraw = draw;
+  draw();
 }
