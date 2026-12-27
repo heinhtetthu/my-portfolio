@@ -533,7 +533,7 @@
     "icon": "gear"
    },
    {
-    "years": "2025 to 2026",
+    "years": "2025 to present",
     "title": "BSc Information Technology (Top-Up)",
     "school": "European International University, Paris",
     "note": "Topping up my IT experience with a full degree.",
@@ -1489,7 +1489,7 @@
    },
    {
     "match": "degree|study|educat|universit|college|bsc|bachelor|diploma|school",
-    "answer": "I studied a BSc in Information Technology (top-up) at European International University, Paris (2025 to 2026). Before that I earned a Level 4 Diploma in Business Computing from NCC Education, UK and studied mechanical engineering at Yangon Technological University, until COVID-19 and the political crisis stopped it.",
+    "answer": "I'm studying for a BSc in Information Technology (top-up) at European International University, Paris (2025 to present). Before that I earned a Level 4 Diploma in Business Computing from NCC Education, UK and studied mechanical engineering at Yangon Technological University, until COVID-19 and the political crisis stopped it.",
     "followups": [
      "What certificates do you have?"
     ]
