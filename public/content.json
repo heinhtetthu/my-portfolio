@@ -998,6 +998,28 @@
    ]
   },
   {
+   "name": "Meridian",
+   "tagline": "Turns any trip into a map animation",
+   "icon": "img/meridian.svg",
+   "style": "trip",
+   "bullets": [
+    "Add stops by search, by tapping the map or by pasting a list, with no account needed",
+    "43 vehicles across 12 kinds of transport, from steam trains to sailboats",
+    "Five map styles, and video export up to 4K for wide, tall or square screens"
+   ],
+   "tech": [
+    "TypeScript",
+    "MapLibre",
+    "Three.js",
+    "Vite",
+    "Vercel"
+   ],
+   "linkLabel": "Open Meridian",
+   "linkUrl": "https://meridian-trip-maps.vercel.app/",
+   "note": "Personal project, 2026. Videos are made right in the browser, and trips stay on your own device.",
+   "rows": []
+  },
+  {
    "name": "JavUp Training",
    "tagline": "Daily training for pest-control technicians",
    "icon": "img/javup.webp",
@@ -1362,8 +1384,8 @@
     ]
    },
    {
-    "match": "tools? (did )?(you|he) (built|build)|which tools|built|keepit|operight|javup|screenocr|own app",
-    "answer": "I built our ticketing tool, Keepit for IT assets and renewals, an LMS app, JavUp for technician training, Operight for inventory and ScreenOCR for Mac. Most are in the Apps section. Company tools use sample data there.",
+    "match": "tools? (did )?(you|he) (built|build)|which tools|built|keepit|operight|javup|meridian|screenocr|own app",
+    "answer": "I built our ticketing tool, Keepit for IT assets and renewals, an LMS app, JavUp for technician training, Operight for inventory, Meridian for animated trip maps and ScreenOCR for Mac. Most are in the Apps section. Company tools use sample data there.",
     "followups": [
      "Can you build an app?"
     ]
