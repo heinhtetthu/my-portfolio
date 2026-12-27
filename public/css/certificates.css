@@ -1,0 +1,508 @@
+/* Certificates. */
+
+.chead {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 20px;
+}
+.cstat {
+  display: flex;
+  gap: 10px;
+}
+.cstat p {
+  background: #fff1e212;
+  border-radius: 14px;
+  padding: 10px 16px;
+  font-size: 14px;
+  line-height: 1.2;
+}
+.cstat b {
+  display: block;
+  font:
+    600 30px Urbanist,
+    sans-serif;
+}
+.cwrap {
+  display: grid;
+  grid-template-columns: minmax(0, 340px) minmax(0, 1fr);
+  gap: 22px;
+  margin-top: 34px;
+  align-items: stretch;
+}
+.gcert {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(150deg, var(--coral), #e9bd9b);
+  color: var(--plum);
+  border-radius: 22px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.gcert::after {
+  content: '';
+  position: absolute;
+  width: 220px;
+  height: 220px;
+  right: -90px;
+  top: -90px;
+  border-radius: 50%;
+  background: #fff1e244;
+}
+.gcert > * {
+  position: relative;
+  z-index: 1;
+}
+.gcert .kick {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  opacity: 0.8;
+}
+.gcert h3 {
+  font-size: 28px;
+}
+.gby {
+  font-size: 15px;
+}
+.gsteps {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 6px;
+  margin-top: 4px;
+}
+.gsteps button {
+  min-height: 44px;
+  padding: 0;
+  border-radius: 12px;
+  background: #34102f22;
+  color: var(--plum);
+  font:
+    600 16px Urbanist,
+    sans-serif;
+  transition:
+    background 0.25s,
+    color 0.25s,
+    transform 0.25s;
+}
+.gsteps button.done {
+  background: #34102f66;
+  color: var(--cream);
+}
+.gsteps button[aria-selected='true'] {
+  background: var(--plum);
+  color: var(--cream);
+  transform: translateY(-3px);
+}
+.gnow {
+  min-height: 92px;
+  background: #fff1e266;
+  border-radius: 14px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.gnow span {
+  font-size: 13px;
+  opacity: 0.8;
+}
+.gnow b {
+  font:
+    600 19px/1.2 Urbanist,
+    sans-serif;
+}
+.gnow a {
+  font-size: 14px;
+  margin-top: auto;
+}
+.gcert .btn {
+  align-self: flex-start;
+  margin-top: auto;
+}
+.cpanel {
+  background: #fff1e20d;
+  border: 1px solid #fff1e21f;
+  border-radius: 22px;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.ctools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  justify-content: space-between;
+}
+.cchips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.cchips button {
+  min-height: 38px;
+  padding: 6px 12px;
+  font-size: 14px;
+  background: none;
+  color: var(--cream);
+  border: 1.5px solid #fff1e238;
+  transition:
+    background 0.2s,
+    color 0.2s;
+}
+.cchips button::before {
+  content: '';
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--c);
+  margin-right: 7px;
+}
+.cchips button i {
+  font-style: normal;
+  opacity: 0.7;
+  font-size: 12px;
+  margin-left: 3px;
+}
+.cchips button:hover {
+  border-color: var(--c);
+}
+.cchips button[aria-pressed='true'] {
+  background: var(--c);
+  color: var(--plum);
+  border-color: var(--c);
+}
+.cchips button[aria-pressed='true']::before {
+  background: var(--plum);
+}
+.csearch input {
+  font:
+    500 15px Figtree,
+    sans-serif;
+  min-height: 40px;
+  width: 210px;
+  border-radius: 99px;
+  border: 1.5px solid #fff1e238;
+  background: #34102f;
+  color: var(--cream);
+  padding: 8px 16px;
+}
+.csearch input:focus {
+  border-color: var(--mint);
+  outline: none;
+}
+.csearch input::placeholder {
+  color: #fff1e288;
+}
+.cyears {
+  display: flex;
+  gap: 4px;
+  align-items: flex-end;
+  height: 84px;
+}
+.cyears button {
+  flex: 1;
+  min-height: 0;
+  height: 100%;
+  padding: 0;
+  border-radius: 8px;
+  background: none;
+  color: var(--cream);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 4px;
+}
+.cyears span {
+  display: block;
+  width: 100%;
+  max-width: 38px;
+  border-radius: 6px 6px 3px 3px;
+  background: #fff1e21c;
+  position: relative;
+  overflow: hidden;
+  transition: height 0.4s;
+}
+.cyears span i {
+  position: absolute;
+  inset: auto 0 0;
+  background: var(--mint);
+  transition: height 0.4s;
+}
+.cyears em {
+  font-style: normal;
+  font-size: 12px;
+  opacity: 0.75;
+}
+.cyears button:hover:not(:disabled) span {
+  background: #fff1e240;
+}
+.cyears button[aria-pressed='true'] span i {
+  background: var(--coral);
+}
+.cyears button[aria-pressed='true'] em {
+  opacity: 1;
+  font-weight: 600;
+}
+.cyears button:disabled {
+  cursor: default;
+  opacity: 0.45;
+}
+.cdeck {
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  padding: 4px 2px 6px;
+  min-height: 214px;
+}
+.cdeck::-webkit-scrollbar {
+  display: none;
+}
+.cc {
+  flex: none;
+  width: 232px;
+  height: 204px;
+  scroll-snap-align: start;
+  cursor: pointer;
+  border-radius: 16px;
+}
+.cc[hidden] {
+  display: none;
+}
+.cin {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 16px;
+  overflow: hidden;
+  transition: transform 0.25s;
+}
+.cc:hover .cin {
+  transform: translateY(-3px);
+}
+.cfr,
+.cbk {
+  position: absolute;
+  inset: 0;
+  border-radius: 16px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.cfr {
+  background: var(--wine);
+  border-top: 5px solid var(--c);
+}
+.cfr::after {
+  content: '';
+  position: absolute;
+  width: 110px;
+  height: 110px;
+  border-radius: 50%;
+  right: -44px;
+  bottom: -50px;
+  background: var(--c);
+  opacity: 0.85;
+  transition: transform 0.4s;
+}
+.cc:hover .cfr::after {
+  transform: scale(1.25);
+}
+.ctag {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--c);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.cfr b {
+  font:
+    600 18px/1.15 Urbanist,
+    sans-serif;
+  margin-top: 6px;
+}
+.cfr > span:not(.ctag) {
+  font-size: 14px;
+  opacity: 0.85;
+  margin-top: 6px;
+}
+.cfr em {
+  font:
+    600 20px Urbanist,
+    sans-serif;
+  font-style: normal;
+  margin-top: auto;
+  position: relative;
+  z-index: 1;
+}
+.cbk {
+  z-index: 2;
+  background: var(--c);
+  color: var(--plum);
+  clip-path: circle(0 at 88% 92%);
+  visibility: hidden;
+  transition:
+    clip-path 0.5s cubic-bezier(0.2, 0.8, 0.2, 1),
+    visibility 0s 0.5s;
+  gap: 8px;
+  font-size: 14px;
+  line-height: 1.35;
+}
+.cbk p {
+  font-weight: 500;
+}
+.cbk div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.cbk small {
+  background: #34102f1c;
+  border-radius: 99px;
+  padding: 2px 8px;
+  font-size: 12px;
+}
+.cbk a {
+  margin-top: auto;
+  font-weight: 600;
+}
+.cbk .small {
+  margin-top: auto;
+}
+.cc:focus-visible {
+  outline-offset: 2px;
+}
+.cempty {
+  padding: 30px 10px;
+  opacity: 0.85;
+  max-width: 44ch;
+}
+.cfoot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+.cfoot .arw {
+  color: var(--cream);
+}
+.cfoot .arw:hover {
+  background: var(--cream);
+  color: var(--plum);
+  border-color: var(--cream);
+}
+.cfoot .arw:disabled {
+  opacity: 0.3;
+  cursor: default;
+  background: none;
+  color: var(--cream);
+  border-color: currentColor;
+}
+.cc.open .cbk {
+  clip-path: circle(150% at 88% 92%);
+  visibility: visible;
+  transition: clip-path 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@media (max-width: 900px) {
+  .cwrap {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .gcert {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: 18px;
+  }
+  .gcert .kick,
+  .gcert h3,
+  .gby {
+    grid-column: 1;
+  }
+  .gsteps,
+  .gnow {
+    grid-column: 2;
+  }
+  .gsteps {
+    grid-row: 1 / span 2;
+    align-self: start;
+  }
+  .gnow {
+    grid-row: 3 / span 2;
+  }
+  .gcert .btn {
+    grid-column: 1;
+    grid-row: 4;
+    justify-self: start;
+  }
+}
+
+@media (max-width: 640px) {
+  .gcert {
+    display: flex;
+  }
+  .gcert h3 {
+    font-size: 24px;
+  }
+  .cstat {
+    width: 100%;
+  }
+  .cstat p {
+    flex: 1;
+    padding: 8px 12px;
+  }
+  .cstat b {
+    font-size: 24px;
+  }
+  .cpanel {
+    padding: 14px;
+    margin-inline: -4px;
+  }
+  .ctools {
+    flex-direction: column;
+    flex-wrap: nowrap;
+    align-items: stretch;
+  }
+  .cchips {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    margin-inline: -14px;
+    padding: 2px 14px;
+  }
+  .cchips button {
+    flex: none;
+    white-space: nowrap;
+  }
+  .csearch {
+    display: block;
+  }
+  .csearch input {
+    width: 100%;
+  }
+  .gsteps,
+  .gnow {
+    align-self: stretch;
+  }
+  .cyears {
+    height: 70px;
+    gap: 2px;
+  }
+  .cc {
+    width: 78%;
+    max-width: 260px;
+  }
+  .cfoot .cnav {
+    display: none;
+  }
+}

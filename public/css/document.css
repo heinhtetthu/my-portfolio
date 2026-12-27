@@ -1,0 +1,156 @@
+/* resume.html and cover-letter.html, on screen and as PDF. Keep the PDFs to one page. */
+@page {
+  size: A4;
+  margin: 0;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  font:
+    10pt/1.42 Figtree,
+    system-ui,
+    sans-serif;
+  color: #2c1a29;
+  background: #fff;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+header {
+  background: linear-gradient(100deg, #0b1a3a, #16407a 70%, #1aa7bd);
+  color: #fff1e2;
+  padding: 26px 46px 20px;
+}
+h1 {
+  font:
+    500 25pt/1.05 Urbanist,
+    sans-serif;
+  margin: 0;
+}
+header p {
+  margin: 5px 0 0;
+}
+header .r {
+  font-size: 12.5pt;
+}
+a {
+  color: inherit;
+}
+main {
+  padding: 9px 46px;
+}
+h2 {
+  font:
+    600 11.5pt Urbanist,
+    sans-serif;
+  color: #7a2f54;
+  margin: 9px 0 4px;
+  padding-bottom: 2px;
+  border-bottom: 1px solid #cf7f78;
+}
+p {
+  margin: 0 0 3px;
+}
+ul {
+  margin: 2px 0 6px;
+  padding-left: 17px;
+}
+li {
+  margin: 0;
+}
+b {
+  font-weight: 600;
+}
+.letter {
+  font-size: 11.5pt;
+  line-height: 1.6;
+  padding-top: 34px;
+  padding-bottom: 12px;
+}
+.letter p,
+.letter ul {
+  margin-bottom: 15px;
+}
+.letter li {
+  margin-bottom: 5px;
+}
+@media screen and (max-width: 640px) {
+  header,
+  main {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+  body {
+    font-size: 16px;
+  }
+  .letter {
+    font-size: 16px;
+  }
+  h2 {
+    font-size: 19px;
+  }
+}
+
+/* one look per theme */
+html[data-theme='nova'] header {
+  background: linear-gradient(100deg, #0b1a3a, #16407a 70%, #1aa7bd);
+}
+html[data-theme='nova'] h2 {
+  color: #16407a;
+  border-color: #1aa7bd;
+}
+html[data-theme='dubai'] header {
+  background: #f6efe3;
+  color: #1c2a35;
+  border-bottom: 1px solid #c49a5a;
+}
+html[data-theme='dubai'] h1 {
+  font-family: 'DM Serif Display', serif;
+  font-weight: 400;
+}
+html[data-theme='dubai'] h2 {
+  color: #1c2a35;
+  border-color: #c49a5a;
+}
+html[data-theme='singapore'] header {
+  background: #1a1f2e;
+  color: #eef1f6;
+  border-bottom: 3px solid #5d54a8;
+}
+html[data-theme='singapore'] h1 {
+  font-family: 'Space Grotesk', sans-serif;
+  letter-spacing: -0.01em;
+}
+html[data-theme='singapore'] h2 {
+  color: #1a1f2e;
+  border-color: #5d54a8;
+}
+html[data-theme='malaysia'] header {
+  background: #1d4a3a;
+  color: #f6f1e1;
+  border-bottom: 3px solid #d9a520;
+}
+html[data-theme='malaysia'] h1 {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+html[data-theme='malaysia'] h2 {
+  color: #1d4a3a;
+  border-color: #d9a520;
+}
+html[data-theme='thailand'] header {
+  background: #4a1c24;
+  color: #f6e7c8;
+  border-bottom: 3px solid #d39a2e;
+}
+html[data-theme='thailand'] h1 {
+  font-family: Prompt, sans-serif;
+  font-weight: 500;
+}
+html[data-theme='thailand'] h2 {
+  color: #4a1c24;
+  border-color: #d39a2e;
+  font-size: 10.5pt;
+}

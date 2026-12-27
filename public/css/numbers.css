@@ -1,0 +1,97 @@
+/* The numbers band under the hero. */
+
+.facts {
+  color: var(--plum);
+  padding: 34px max(5vw, 18px);
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  --g1: var(--coral);
+  --g2: color-mix(in srgb, var(--coral), var(--peach) 45%);
+  --g3: color-mix(in srgb, var(--coral), var(--mint) 35%);
+  background: linear-gradient(110deg, var(--g1), var(--g2), var(--g1), var(--g3), var(--g1));
+  background-size: 300% 100%;
+  animation: fflow 18s linear infinite;
+}
+.facts .in {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
+}
+.facts b {
+  font:
+    600 clamp(44px, 6vw, 76px)/1 Urbanist,
+    sans-serif;
+  transition: transform 0.35s cubic-bezier(0.3, 1.6, 0.4, 1);
+  display: block;
+  width: max-content;
+  margin-bottom: 6px;
+}
+.facts span {
+  font-weight: 500;
+  display: block;
+  line-height: 1.35;
+  max-width: 26ch;
+}
+.facts::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(420px circle at var(--fx, 50%) var(--fy, 50%), #ffffff40, transparent 60%);
+  opacity: var(--fo, 0);
+  transition: opacity 0.4s;
+}
+.facts::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image: radial-gradient(currentColor 1px, transparent 1.2px);
+  background-size: 22px 22px;
+  opacity: 0.08;
+  animation: fdots 40s linear infinite;
+}
+.facts .in > div {
+  position: relative;
+  border-radius: 16px;
+  padding: 10px 12px;
+  margin: -10px -12px;
+  transition:
+    transform 0.35s cubic-bezier(0.3, 1.5, 0.5, 1),
+    background 0.3s;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.facts .in > div:hover {
+  transform: translateY(-4px);
+  background: #ffffff1f;
+}
+.facts .in > div:hover b {
+  transform: scale(1.08);
+}
+
+@keyframes fflow {
+  to {
+    background-position: 300% 0;
+  }
+}
+@keyframes fdots {
+  to {
+    background-position: 220px 110px;
+  }
+}
+
+@media (max-width: 700px) {
+  .facts .in {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .facts,
+  .facts::after {
+    animation: none;
+  }
+}
