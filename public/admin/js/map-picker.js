@@ -6,7 +6,6 @@ const LAND = landPoints().map(([x, y, z]) => ({
   lat: (Math.asin(y) * 180) / Math.PI,
   lon: (Math.atan2(x, z) * 180) / Math.PI,
 }));
-const COLOURS = { land: '#8fb4d6', pin: '#16407a', active: '#ff8a5c' };
 const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
 
 /** getPins returns [{ lat, lon, isActive }]. onPick(lat, lon) runs on a click. Returns { node, draw }. */
@@ -22,23 +21,26 @@ export function createMap({ getPins, onPick }) {
   function draw() {
     if (!view.width) return;
     const context = canvas.getContext('2d');
+    const style = getComputedStyle(canvas);
+    const colour = (name) => style.getPropertyValue(`--${name}`);
     const density = Math.min(2, devicePixelRatio || 1);
     canvas.width = view.width * density;
     canvas.height = view.height * density;
     context.scale(density, density);
-    const dot = (place, radius, colour) => {
+    const dot = (place, radius, fill) => {
       const [x, y] = toScreen(place);
       context.beginPath();
       context.arc(x, y, radius, 0, Math.PI * 2);
-      context.fillStyle = colour;
+      context.fillStyle = fill;
       context.fill();
     };
     const radius = clamp(scale() * 0.65, 0.8, 2.5);
-    LAND.forEach((place) => dot(place, radius, COLOURS.land));
-    context.strokeStyle = '#fff';
+    const land = colour('map-land');
+    LAND.forEach((place) => dot(place, radius, land));
+    context.strokeStyle = colour('page');
     context.lineWidth = 2;
     for (const pin of getPins()) {
-      dot(pin, pin.isActive ? 7 : 5, pin.isActive ? COLOURS.active : COLOURS.pin);
+      dot(pin, pin.isActive ? 7 : 5, colour(pin.isActive ? 'coral' : 'navy'));
       context.stroke();
     }
   }
@@ -89,6 +91,10 @@ export function createMap({ getPins, onPick }) {
     Object.assign(view, { width: contentRect.width, height: contentRect.height });
     draw();
   }).observe(canvas);
+  addEventListener('admin:theme', function redraw() {
+    if (canvas.isConnected) draw();
+    else removeEventListener('admin:theme', redraw);
+  });
   showPins();
 
   const zoomButtons = h(

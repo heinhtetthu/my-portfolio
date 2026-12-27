@@ -52,26 +52,46 @@
   border-color: var(--ink);
 }
 
-/* the conversation. It is as wide as the screen, so the scrollbar sits at the edge */
-.main[data-view='ask'] > .log {
+/* the conversation. On wide screens, question ideas stay beside it */
+.talk {
+  flex: 1;
+  display: flex;
+  gap: 32px;
+  overflow: hidden;
+}
+.log {
   position: relative;
   flex: 1;
-  max-width: none;
   padding: 24px 0;
   overflow: auto;
-}
-.log > * {
-  max-width: 760px;
-  margin-inline: auto;
 }
 .log > * + * {
   margin-top: 26px;
 }
+.side {
+  display: none;
+}
+@container (min-width: 1000px) {
+  .side {
+    display: block;
+    flex: none;
+    width: 340px;
+    padding: 24px 2px 24px 24px;
+    border-left: 1px solid var(--rule);
+    overflow: auto;
+  }
+  .side h2 {
+    font-size: 19px;
+    margin-bottom: 12px;
+  }
+  .more-ideas {
+    display: none !important;
+  }
+}
 .mine {
   width: fit-content;
-  max-width: min(560px, 85%);
-  /* lines up with the right edge of the 760px column */
-  margin-right: max(0px, calc((100% - 760px) / 2));
+  max-width: min(680px, 85%);
+  margin-left: auto;
   padding: 10px 16px;
   background: var(--sky);
   border-radius: 16px 16px 4px 16px;
@@ -79,7 +99,7 @@
   overflow-wrap: anywhere;
 }
 .answer {
-  max-width: 68ch;
+  max-width: 100ch;
   font-size: 16px;
   line-height: 1.6;
   overflow-wrap: anywhere;
@@ -163,6 +183,11 @@
 .ideas li {
   border-bottom: 1px solid var(--rule);
 }
+.welcome .ideas {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr));
+  column-gap: 28px;
+}
 .ideas button {
   width: 100%;
   justify-content: flex-start;
@@ -174,20 +199,20 @@
   text-align: left;
 }
 .ideas button:hover {
-  background: #f6fafe;
+  background: var(--hover);
 }
 
 /* the question box */
 .composer {
   flex: none;
   padding: 6px;
-  border: 1.5px solid #b9c9dc;
+  border: 1.5px solid var(--line);
   border-radius: 16px;
-  background: #fff;
+  background: var(--field);
 }
 .composer:focus-within {
   border-color: var(--teal);
-  box-shadow: 0 0 0 3px #14708a2e;
+  box-shadow: 0 0 0 3px var(--ring);
 }
 .composer textarea {
   padding: 10px 12px;
@@ -251,6 +276,36 @@ select.pick {
   overflow: auto;
   line-height: 1.65;
   padding: 16px 18px;
+}
+/* headings above the text, or beside it on wide screens */
+.kb-cols {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+.kb-cols .facets:empty {
+  display: none;
+}
+@container (min-width: 820px) {
+  .kb-cols {
+    flex-direction: row;
+    gap: 24px;
+    overflow: hidden;
+  }
+  .kb-cols .facets {
+    flex: none;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    width: 230px;
+    margin: 0;
+    overflow: auto;
+  }
+  .kb-cols .facets button {
+    justify-content: flex-start;
+    border-radius: 9px;
+    padding: 9px 11px;
+    text-align: left;
+  }
 }
 /* Messages go to the top here, so they don't cover the question box. */
 body:has(.composer) .toast {

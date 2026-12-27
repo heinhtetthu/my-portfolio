@@ -1,20 +1,103 @@
 /* Portfolio admin. Navy rail, white editor, the live site on a blue desk. Coral always means "changed, not published". */
 /* Loaded first: colours, type, buttons and inputs. */
 :root {
+  color-scheme: light;
   --rail-width: 212px;
+  /* text and lines */
   --ink: #0b1a3a;
+  --dim: #53627d;
   --navy: #16407a;
   --teal: #14708a;
-  --cyan: #5fe3f2;
-  --sky: #eaf2fb;
-  --desk: #cfdff0;
-  --rule: #d7e2ee;
-  --dim: #53627d;
-  --coral: #ff8a5c;
   --red: #a3271b;
+  --rule: #d7e2ee;
+  --line: #b9c9dc;
+  --line-strong: #8ea5c0;
+  --ring: var(--ring);
+  /* surfaces: the page, panels on it, and buttons on those panels */
+  --page: #fff;
+  --card: #fff;
+  --field: #fff;
+  --hover: #f6fafe;
+  --sky: #eaf2fb;
+  --raised: #fff;
+  --desk: #cfdff0;
+  /* main buttons and pressed choices */
+  --strong: #0b1a3a;
+  --strong-hover: #16407a;
+  --on-strong: #fff;
+  /* the menu */
+  --rail: #0b1a3a;
+  --rail-text: #d6e4f5;
+  --rail-dim: #8fa9cc;
+  --rail-on: #fff;
+  --on-rail-on: #0b1a3a;
+  --cyan: #5fe3f2;
+  /* states */
+  --coral: #ff8a5c;
+  --on-bright: #0b1a3a;
+  --warm: #fff1ea;
+  --bad-soft: var(--bad-soft);
   --green: #1f9d57;
+  --green-text: #14713d;
+  --added: #cdeedb;
+  --removed: #fbdcd7;
+  --toast: #0b1a3a;
+  --veil: #0b1a3a73;
+  --shadow: #0b1a3a66;
+  /* charts and the map */
+  --level3: #0b1a3a;
+  --level2: #1a8fb0;
+  --level1: #a9d3e4;
+  --group-sys: #16407a;
+  --group-net: #14708a;
+  --group-dev: #35b6cc;
+  --group-lead: #0b1a3a;
+  --map-land: #8fb4d6;
   --body: Figtree, system-ui, sans-serif;
   --head: Urbanist, Figtree, sans-serif;
+}
+/* Set on <html> by index.html and appearance.js */
+[data-theme='dark'] {
+  color-scheme: dark;
+  --ink: #e6eefa;
+  --dim: #9db0cd;
+  --navy: #9cc6f7;
+  --teal: #5cc9df;
+  --red: #ff9b8c;
+  --rule: #233252;
+  --line: #3a4d72;
+  --line-strong: #6480a8;
+  --ring: #5cc9df40;
+  --page: #0e172b;
+  --card: #15213b;
+  --field: #131e37;
+  --hover: #15213b;
+  --sky: #1a2947;
+  --raised: #2a3c61;
+  --desk: #2a3c61;
+  --strong: #d9e8fb;
+  --strong-hover: #fff;
+  --on-strong: #0b1a3a;
+  --rail: #091123;
+  --rail-on: #24365a;
+  --on-rail-on: #fff;
+  --warm: #3a2a2b;
+  --bad-soft: #46252a;
+  --green: #35b571;
+  --green-text: #6fdca0;
+  --added: #1d5a40;
+  --removed: #6b2f33;
+  --toast: #2a3c61;
+  --veil: #050a16b3;
+  --shadow: #0009;
+  --level3: #d9e8fb;
+  --level2: #3fa9c9;
+  --level1: #2d5a78;
+  --group-sys: #5b95dd;
+  --group-net: #2c9dbb;
+  --group-dev: #9beef7;
+  --group-lead: #d9e8fb;
+  --map-land: #4b6a94;
 }
 * {
   box-sizing: border-box;
@@ -31,7 +114,8 @@ body {
   margin: 0;
   font: 15px/1.5 var(--body);
   color: var(--ink);
-  background: #fff;
+  background: var(--page);
+  -webkit-tap-highlight-color: transparent;
 }
 h1,
 h2,
@@ -95,11 +179,11 @@ button:disabled {
   cursor: default;
 }
 .pri {
-  background: var(--ink);
-  color: #fff;
+  background: var(--strong);
+  color: var(--on-strong);
 }
 .pri:not(:disabled):hover {
-  background: var(--navy);
+  background: var(--strong-hover);
 }
 .soft,
 .btn:not(.pri) {
@@ -146,8 +230,8 @@ select {
   width: 100%;
   font: 15px/1.45 var(--body);
   color: var(--ink);
-  background: #fff;
-  border: 1.5px solid #b9c9dc;
+  background: var(--field);
+  border: 1.5px solid var(--line);
   border-radius: 9px;
   padding: 9px 12px;
 }
@@ -158,12 +242,12 @@ textarea {
 }
 input::placeholder,
 textarea::placeholder {
-  color: #64748f;
+  color: var(--dim);
 }
 input:hover,
 textarea:hover,
 select:hover {
-  border-color: #8ea5c0;
+  border-color: var(--line-strong);
 }
 input:focus,
 textarea:focus,

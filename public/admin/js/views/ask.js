@@ -101,6 +101,7 @@ function openTeach(missing = '') {
 export function showAsk(main) {
   let tools = null; // the open mode's own controls, see `tools` in ask-options.js
   const log = h('div', { class: 'log', 'aria-live': 'polite' });
+  const side = h('aside', { class: 'side', 'aria-label': 'Question ideas' });
   const box = h('textarea', { rows: 1, 'aria-label': 'Your question', value: draft });
   const note = h('p', { class: 'ask-note' });
   const toolbar = h('span', { class: 'ask-tools' });
@@ -260,11 +261,21 @@ export function showAsk(main) {
     toolbar.replaceChildren(
       ...(tools?.nodes || []),
       toneSelect,
-      ...(messages.length ? [button('Ideas', openIdeas, { class: 'pick' })] : []),
+      ...(messages.length ? [button('Ideas', openIdeas, { class: 'pick more-ideas' })] : []),
     );
   }
 
+  /** On wide screens the ideas stay beside the conversation. */
+  let sideMode = '';
+  function drawSide() {
+    side.hidden = !messages.length;
+    if (sideMode === mode) return; // keep the open tab
+    sideMode = mode;
+    side.replaceChildren(h('h2', {}, 'Question ideas'), ideas());
+  }
+
   function draw() {
+    drawSide();
     drawToolbar();
     drawBox();
     drawConversation();
@@ -334,7 +345,7 @@ export function showAsk(main) {
       newChat,
     ),
     h('div', { class: 'modes' }, modeButtons),
-    log,
+    h('div', { class: 'talk' }, log, side),
     h('form', { class: 'composer', onsubmit: submit }, note, box, h('div', { class: 'ask-bar' }, toolbar, send)),
   );
   redraw = draw;

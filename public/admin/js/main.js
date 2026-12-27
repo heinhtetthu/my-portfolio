@@ -1,12 +1,15 @@
 // Portfolio admin: edits content.json and publishes it to GitHub, which redeploys the site.
-// This file draws the frame: the top bar, the menu and the open screen, and handles the keyboard shortcuts.
+// This file draws the top bar and the open screen, and handles the keyboard shortcuts.
 import { $, replay } from '../../js/core/dom.js';
+import { isDark, setTheme, setUpAppearance, switchTheme } from './appearance.js';
 import { listAllChanges } from './changes.js';
 import { addItem } from './item-actions.js';
+import { closeMenuPanel, drawMenu, isMenuSmall, setUpMenu, toggleSidebar } from './menu.js';
 import { currentRoute, openScreen } from './nav.js';
 import { openPalette } from './palette.js';
 import {
   allowPreview,
+  closeCoveringPreview,
   drawPlaces,
   followEditor,
   isPreviewAllowed,
@@ -22,7 +25,7 @@ import { openPublishSheet } from './publish.js';
 import { SECTIONS } from './schema.js';
 import { signOut, startSignIn } from './sign-in.js';
 import { canRedo, canUndo, itemsOf, redo, store, titleOf, undo, watchStore } from './store.js';
-import { debounce, h, iconNode, isDialogOpen, plural, toast } from './ui.js';
+import { debounce, isDialogOpen, plural, toast } from './ui.js';
 import { showAsk } from './views/ask.js';
 import { showDashboard } from './views/dashboard.js';
 import { showFiles } from './views/files.js';
@@ -45,6 +48,9 @@ const VIEWS = {
 /** These screens don't edit the site: they have their own text to undo and save, and no preview. */
 const KEEPS_OWN_TEXT = ['ask', 'knowledge'];
 const CAN_ADD = ['skills', 'certs', 'jobs', 'apps', 'more', 'qa'];
+
+/** The tab bar replaces the sidebar, see small-screens.css. */
+const isPhone = matchMedia('(max-width: 860px)');
 
 const openSection = () => SECTIONS[currentRoute().key] || SECTIONS.home;
 
@@ -78,29 +84,7 @@ function drawScreen() {
   }
   previewShows = '';
   document.title = `${item ? titleOf(section, item) : section.label} | Portfolio admin`;
-  drawMenu();
-}
-
-function drawMenu() {
-  const changes = listAllChanges();
-  const active = openSection();
-  let group = '';
-  const nodes = [];
-  for (const section of Object.values(SECTIONS)) {
-    if (section.group !== group) nodes.push(h('h2', {}, section.group));
-    group = section.group;
-    const changed = changes.filter((change) => change.section === section).length;
-    const badge = changed
-      ? h('i', { class: 'chg', title: `${plural(changed, 'change')} not published` }, changed)
-      : section.view === 'list' && h('em', {}, itemsOf(section).length);
-    const props = { href: `#/${section.key}`, 'aria-current': section === active ? 'page' : null };
-    nodes.push(h('a', props, iconNode(section.key), h('span', {}, section.label), badge));
-  }
-  const menu = $('#nav');
-  const { scrollTop } = menu;
-  menu.replaceChildren(...nodes);
-  menu.scrollTop = scrollTop;
-  $('[aria-current]', menu)?.scrollIntoView({ block: 'nearest' });
+  drawMenu(openSection());
 }
 
 function drawTopBar() {
@@ -114,7 +98,7 @@ function drawTopBar() {
 
 const drawFrameSoon = debounce(() => {
   drawTopBar();
-  drawMenu();
+  drawMenu(openSection());
 }, 250);
 
 watchStore((reason) => {
@@ -143,22 +127,36 @@ const redoLast = () => canRedo() && stepBack(redo, 'Redone');
 const openSite = () => open('/', '_blank');
 
 /** What the search box can do, besides finding things. */
-const commands = () => [
-  { icon: 'upload', label: 'Publish changes', words: 'save deploy live', shortcut: 'Ctrl S', run: openPublishSheet },
-  ...CAN_ADD.map((key) => ({
-    icon: 'plus',
-    label: `Add a new ${SECTIONS[key].itemName}`,
-    words: 'create',
-    run: () => addItem(SECTIONS[key]),
-  })),
-  { icon: 'undo', label: 'Undo', shortcut: 'Ctrl Z', run: undoLast },
-  { icon: 'redo', label: 'Redo', shortcut: 'Ctrl Shift Z', run: redoLast },
-  ...(isPreviewAllowed()
-    ? [{ icon: 'eye', label: isPreviewOpen() ? 'Hide the live preview' : 'Show the live preview', run: togglePreview }]
-    : []),
-  { icon: 'site', label: 'Open the live site', run: openSite },
-  { icon: 'out', label: 'Sign out', run: signOut },
-];
+const commands = () => {
+  const all = [
+    { icon: 'upload', label: 'Publish changes', words: 'save deploy live', shortcut: 'Ctrl S', run: openPublishSheet },
+    ...CAN_ADD.map((key) => ({
+      icon: 'plus',
+      label: `Add a new ${SECTIONS[key].itemName}`,
+      words: 'create',
+      run: () => addItem(SECTIONS[key]),
+    })),
+    { icon: 'undo', label: 'Undo', shortcut: 'Ctrl Z', run: undoLast },
+    { icon: 'redo', label: 'Redo', shortcut: 'Ctrl Shift Z', run: redoLast },
+    ...(isPreviewAllowed()
+      ? [
+          {
+            icon: 'eye',
+            label: isPreviewOpen() ? 'Hide the live preview' : 'Show the live preview',
+            run: togglePreview,
+          },
+        ]
+      : []),
+    { icon: isDark() ? 'sun' : 'moon', label: isDark() ? 'Light mode' : 'Dark mode', words: 'theme', run: switchTheme },
+    { icon: 'moon', label: 'Same colours as this device', words: 'theme dark light', run: () => setTheme('') },
+    { icon: 'list', label: `${isMenuSmall() ? 'Unfold' : 'Fold'} the sidebar`, shortcut: 'Ctrl B', run: toggleSidebar },
+    { icon: 'site', label: 'Open the live site', run: openSite },
+    { icon: 'out', label: 'Sign out', run: signOut },
+  ];
+  // Phones have no keyboard for shortcuts, and no sidebar.
+  if (!isPhone.matches) return all;
+  return all.filter(({ run }) => run !== toggleSidebar).map((command) => ({ ...command, shortcut: null }));
+};
 const openSearch = () => {
   if (!isDialogOpen()) openPalette(commands());
 };
@@ -170,6 +168,9 @@ addEventListener('keydown', (e) => {
   if (key === 'k') {
     e.preventDefault();
     openSearch();
+  } else if (key === 'b') {
+    e.preventDefault();
+    toggleSidebar();
   } else if (key === 's') {
     e.preventDefault();
     if (view === 'knowledge') saveKnowledge();
@@ -188,8 +189,15 @@ $('#undo').onclick = undoLast;
 $('#redo').onclick = redoLast;
 $('#publish').onclick = openPublishSheet;
 $('#out').onclick = signOut;
-$('#menu').onclick = () => $('#app').classList.toggle('menu-on');
-$('#shade').onclick = () => $('#app').classList.remove('menu-on');
+$('#findTab').onclick = openSearch;
+// A tab on phones also closes what covers its page, even when that page is already open.
+$('#tabs').addEventListener('click', (e) => {
+  if (e.target.closest('#menuTab')) return;
+  closeMenuPanel();
+  if (!e.target.closest('#previewTab')) closeCoveringPreview();
+});
+setUpMenu();
+setUpAppearance();
 if (!/Mac|iPhone|iPad/.test(navigator.platform)) $('#find kbd').textContent = 'Ctrl K';
 
 // Screens ask for these by event, so they don't need to import this file.
@@ -199,7 +207,8 @@ addEventListener('admin:place', (e) => openPlace(e.detail));
 addEventListener('admin:building', (e) => ($('#live').hidden = !e.detail));
 
 addEventListener('hashchange', () => {
-  $('#app').classList.remove('menu-on');
+  closeMenuPanel();
+  closeCoveringPreview();
   if (store.data) drawScreen();
 });
 // Edits to the site are kept as a draft. The knowledge base is not.

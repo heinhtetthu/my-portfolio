@@ -189,6 +189,14 @@ function earlierVersions() {
 }
 
 export function showDashboard(main) {
-  const parts = [greeting(), draftNote(), toDo(), skillSpread(), countryPages(), earlierVersions()];
-  main.append(...parts.filter(Boolean));
+  main.append(
+    h(
+      'div',
+      { class: 'dash' },
+      greeting(),
+      draftNote(),
+      h('div', {}, toDo(), countryPages()),
+      h('div', {}, skillSpread(), earlierVersions()),
+    ),
+  );
 }
