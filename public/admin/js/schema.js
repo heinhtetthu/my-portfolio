@@ -324,6 +324,7 @@ export const SECTIONS = {
           ['', 'Phone screen with rows'],
           ['wave', 'Sound wave'],
           ['photo', 'Okulus photo gallery'],
+          ['trip', 'Meridian trip map'],
         ],
       },
       { key: 'rows', label: 'Mock screen rows', type: 'rows' },
