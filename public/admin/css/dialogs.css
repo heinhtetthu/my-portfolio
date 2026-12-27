@@ -17,6 +17,18 @@ dialog::backdrop {
   font-size: 23px;
   margin-bottom: 8px;
 }
+.box.wide {
+  width: min(620px, 92vw);
+}
+.box.wide header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 10px;
+}
+.box .form {
+  margin-top: 14px;
+}
 .box .foot {
   justify-content: flex-end;
 }

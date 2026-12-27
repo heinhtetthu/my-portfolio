@@ -6,8 +6,10 @@ import { addItem } from './item-actions.js';
 import { currentRoute, openScreen } from './nav.js';
 import { openPalette } from './palette.js';
 import {
+  allowPreview,
   drawPlaces,
   followEditor,
+  isPreviewAllowed,
   isPreviewOpen,
   openPlace,
   setUpPreview,
@@ -40,7 +42,7 @@ const VIEWS = {
   list: (main, options) => (options.index < 0 ? showList : showForm)(main, options),
   object: showForm,
 };
-/** These screens have their own text to undo and save. */
+/** These screens don't edit the site: they have their own text to undo and save, and no preview. */
 const KEEPS_OWN_TEXT = ['ask', 'knowledge'];
 const CAN_ADD = ['skills', 'certs', 'jobs', 'apps', 'more', 'qa'];
 
@@ -71,6 +73,7 @@ function drawScreen() {
   main.scrollTop = isNew ? 0 : scrollTop;
   if (isNew) {
     replay(main, 'enter');
+    allowPreview(!KEEPS_OWN_TEXT.includes(section.view));
     if (previewShows !== screen) followEditor(section, index);
   }
   previewShows = '';
@@ -150,7 +153,9 @@ const commands = () => [
   })),
   { icon: 'undo', label: 'Undo', shortcut: 'Ctrl Z', run: undoLast },
   { icon: 'redo', label: 'Redo', shortcut: 'Ctrl Shift Z', run: redoLast },
-  { icon: 'eye', label: isPreviewOpen() ? 'Hide the live preview' : 'Show the live preview', run: togglePreview },
+  ...(isPreviewAllowed()
+    ? [{ icon: 'eye', label: isPreviewOpen() ? 'Hide the live preview' : 'Show the live preview', run: togglePreview }]
+    : []),
   { icon: 'site', label: 'Open the live site', run: openSite },
   { icon: 'out', label: 'Sign out', run: signOut },
 ];

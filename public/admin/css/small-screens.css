@@ -109,6 +109,30 @@
   .main {
     padding-top: 18px;
   }
+  .main[data-view='ask'] > .modes {
+    width: calc(100% + 36px);
+    margin-inline: -18px;
+    padding-inline: 18px;
+  }
+  /* the tools and the Ask button share the same rows */
+  .ask-bar {
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    gap: 4px 2px;
+  }
+  .ask-bar .pick {
+    max-width: 184px;
+    padding-inline: 6px;
+  }
+  .ask-tools {
+    display: contents;
+  }
+  .ask-bar .pri {
+    margin-left: auto;
+  }
+  .ask-top button .ic {
+    display: none;
+  }
   input,
   textarea,
   select {

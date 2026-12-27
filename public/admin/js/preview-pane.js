@@ -23,15 +23,29 @@ const FLASH_TIME = 1400;
 /** Below this the preview covers the editor, see admin.css. */
 const isWide = matchMedia('(min-width: 1100px)');
 let isOpen = false;
+let isAllowed = true;
 
 export const isPreviewOpen = () => isOpen;
+export const isPreviewAllowed = () => isAllowed;
+
+function drawPane() {
+  const isShown = isOpen && isAllowed;
+  $('#app').classList.toggle('split-on', isShown);
+  $('#previewButton').hidden = !isAllowed;
+  $('#previewButton').setAttribute('aria-pressed', isOpen);
+  setAwake(isShown);
+}
+
+/** Screens that don't edit the site, such as Ask Allen, get the full width. The preview is back on the next one. */
+export function allowPreview(allowed) {
+  isAllowed = allowed;
+  drawPane();
+}
 
 export function togglePreview(open = !isOpen) {
   isOpen = open;
   if (isWide.matches) localStorage.setItem(OPEN_KEY, open ? 'on' : 'off');
-  $('#app').classList.toggle('split-on', open);
-  $('#previewButton').setAttribute('aria-pressed', open);
-  setAwake(open);
+  drawPane();
 }
 
 /** List the pages, and show which one is open. */

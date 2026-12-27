@@ -49,6 +49,3 @@ const PATHS = {
 
 export const icon = (name, className = 'ic') =>
   `<svg class="${className}" viewBox="0 0 24 24" aria-hidden="true"><path d="${PATHS[name] || PATHS.home}"/></svg>`;
-
-/** The site icon, used as the clone's picture. */
-export const FACE = '/favicon.svg?v=4';
