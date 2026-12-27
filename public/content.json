@@ -197,9 +197,17 @@
     "name": "AI-assisted coding",
     "group": "dev",
     "level": 3,
-    "match": "\\bai\\b|copilot|chatgpt|claude|automation|vibe",
+    "match": "\\bai\\b|copilot|chatgpt|claude|vibe",
     "how": "I build real tools with AI, from idea to working app.",
     "proof": "Keepit, Operight, JavUp, ScreenOCR"
+   },
+   {
+    "name": "Workflow automation",
+    "group": "dev",
+    "level": 2,
+    "match": "automat|n8n|workflow|chatbot",
+    "how": "I use n8n and Claude to handle social media replies, content scheduling and network downtime alerts.",
+    "proof": "Automations project"
    },
    {
     "name": "React, Next.js and TypeScript",
@@ -560,6 +568,10 @@
     "text": "Leading our move from an on-premise ERP to the cloud, plus workshops, infrastructure upgrades, security awareness and automated workflows."
    },
    {
+    "title": "Automating the repeat work",
+    "text": "With n8n, and now Claude too, I automate replies to social media messages and comments, content creation and scheduling, and office network checks that send an alert if anything goes down."
+   },
+   {
     "title": "Rebuilding homes in Mandalay",
     "text": "I manage our CSR project to rebuild homes for families hit by the Mandalay earthquake."
    },
@@ -916,8 +928,8 @@
     "PostgreSQL",
     "Docker"
    ],
-   "linkLabel": "See the code on GitHub",
-   "linkUrl": "https://github.com/heinhtetthu/keepit",
+   "linkLabel": "Open Keepit",
+   "linkUrl": "https://keepit.venconsult.com/",
    "note": "Merges two earlier tools I built, AssetWise and Renewly.",
    "rows": [
     {
@@ -960,8 +972,8 @@
     "Firebase"
    ],
    "linkLabel": "Open Operight",
-   "linkUrl": "https://operight.heinhtetthu.workers.dev/",
-   "note": "Runs fully on Cloudflare.",
+   "linkUrl": "https://operight-landing-page.vercel.app/",
+   "note": "The app itself runs fully on Cloudflare.",
    "rows": [
     {
      "label": "Rice 5 kg, batch B12",
@@ -1298,10 +1310,19 @@
     ]
    },
    {
-    "match": "transform|automat|workflow|streamlin|process|digiti[sz]|new tools|change management|erp|odoo|migrat",
+    "match": "transform|streamlin|process|digiti[sz]|new tools|change management|erp|odoo|migrat",
     "answer": "Yes. I'm leading our move from an on-premise ERP to the cloud, I finished a 36-hour Odoo 17 development course, and I've run workshops, upgrades and automated workflows across the group.",
     "followups": [
-     "Do you know Azure or AWS?"
+     "Do you know Azure or AWS?",
+     "What have you automated?"
+    ]
+   },
+   {
+    "match": "automat|workflow|n8n|chatbot|auto.?repl|downtime|monitoring",
+    "answer": "Yes. I use n8n, and now Claude too, which I find more convenient. I'm automating our company social media (replies to messages and comments, for leads and customer service), content creation and scheduling, and office network monitoring that sends an alert if there's any downtime.",
+    "followups": [
+     "Which tools have you built?",
+     "Can he set up an office network?"
     ]
    },
    {
