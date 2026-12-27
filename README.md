@@ -61,18 +61,18 @@ tools/make-pdfs.js    makes the resume and cover letter PDFs. The deploy runs it
 
 ## Adding things
 
-| To add                                            | Do this                                                                                                                           |
-| ------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
-| Text, skills, jobs, certificates, apps, countries | Use the admin                                                                                                                     |
-| A section on the page                             | Write `js/sections/<name>.js` and `css/<name>.css`, link the CSS in `index.html`, and add the section to the list in `js/main.js` |
-| A playable project                                | Add its slide to `index.html`, write `js/projects/<name>.js`, and add both in `js/projects/index.js`                              |
-| A colour theme                                    | Add an entry to `js/core/themes.js`. The admin picks it up                                                                        |
-| An interactive country hero                       | Write `js/country/scenes/<theme>.js` and set `scene: true` on the theme                                                           |
-| A skyline picture                                 | Add an entry to `js/hero/skylines.js`. The admin picks it up                                                                      |
-| Something new to edit in the admin                | Add an entry to `admin/js/schema.js`                                                                                              |
-| An Ask Allen mode or tone                         | Add it to `_worker.js/ask-prompts.js` and `admin/js/ask-options.js`, with the same key                                            |
-| An API route                                      | Write `_worker.js/api/<name>.js` and add it to `ROUTES` in `_worker.js/index.js`                                                  |
-| An outside service (fonts, API)                   | Allow it in `_worker.js/lib/security.js`, or browsers will block it                                                               |
+| To add                                            | Do this                                                                                                                                                                                                                        |
+| ------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Text, skills, jobs, certificates, apps, countries | Use the admin                                                                                                                                                                                                                  |
+| A section on the page                             | Write `js/sections/<name>.js` and `css/<name>.css`, link the CSS in `index.html`, and add the section to the list in `js/main.js`. Also add the JS to the `modulepreload` list in `index.html`, so the page keeps opening fast |
+| A playable project                                | Add its slide to `index.html`, write `js/projects/<name>.js`, and add both in `js/projects/index.js`                                                                                                                           |
+| A colour theme                                    | Add an entry to `js/core/themes.js`. The admin picks it up                                                                                                                                                                     |
+| An interactive country hero                       | Write `js/country/scenes/<theme>.js` and set `scene: true` on the theme                                                                                                                                                        |
+| A skyline picture                                 | Add an entry to `js/hero/skylines.js`. The admin picks it up                                                                                                                                                                   |
+| Something new to edit in the admin                | Add an entry to `admin/js/schema.js`                                                                                                                                                                                           |
+| An Ask Allen mode or tone                         | Add it to `_worker.js/ask-prompts.js` and `admin/js/ask-options.js`, with the same key                                                                                                                                         |
+| An API route                                      | Write `_worker.js/api/<name>.js` and add it to `ROUTES` in `_worker.js/index.js`                                                                                                                                               |
+| An outside service (fonts, API)                   | Allow it in `_worker.js/lib/security.js`, or browsers will block it                                                                                                                                                            |
 
 ## Working on the code
 

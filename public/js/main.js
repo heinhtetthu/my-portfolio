@@ -21,6 +21,8 @@ import { initProfile } from './sections/profile.js';
 import { initSkills } from './sections/skills.js';
 import { initStories } from './sections/stories.js';
 
+const FONT_WAIT = 400; // milliseconds
+
 /** Run one part of the page. If it breaks, the rest still works. */
 async function start(part, ...args) {
   try {
@@ -51,17 +53,28 @@ function tidyAddress({ place }) {
     history.replaceState(null, '', location.pathname.replace(/\/+$/, '') + location.search + location.hash);
 }
 
-const context = await loadSite();
-const { place } = context;
-tidyAddress(context);
-await start(applyTheme, place.theme);
-if (place.skyline === 'globe') await start(initGlobe, context);
-if (place.slug && THEMES[place.theme]?.scene) await start(initCountry, context);
+/** Set the look and draw the hero. The page stays hidden until this is done (see index.html). */
+async function openPage() {
+  try {
+    const context = await loadSite();
+    const { place } = context;
+    tidyAddress(context);
+    const look = await start(applyTheme, place.theme);
+    if (place.skyline === 'globe') await start(initGlobe, context);
+    if (place.slug && THEMES[place.theme]?.scene) await start(initCountry, context);
+    await start(initProfile, context);
+    await start(initSkyline, context);
+    // Wait a moment for the fonts, so the name doesn't change shape. A slow font must not hold up the page.
+    await Promise.race([look?.fonts, new Promise((done) => setTimeout(done, FONT_WAIT))]);
+    return context;
+  } finally {
+    document.documentElement.classList.remove('thm-wait');
+  }
+}
 
+const context = await openPage();
 const parts = [
-  initProfile,
   initPreviewBadge,
-  initSkyline,
   initScroll,
   initProjects,
   initCertificates,

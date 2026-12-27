@@ -3,6 +3,73 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <!-- Keep the page hidden until its colours and hero are ready, so nothing else ever flashes. main.js shows it. -->
+    <style>
+      html.thm-wait {
+        background: var(--boot) !important;
+      }
+      html.thm-wait body {
+        visibility: hidden;
+        background: none;
+      }
+    </style>
+    <script>
+      (() => {
+        const root = document.documentElement;
+        const slug = (
+          location.pathname.split('/')[1] ||
+          new URLSearchParams(location.search).get('for') ||
+          ''
+        ).toLowerCase();
+        const backgrounds = { dubai: '#1c2438', singapore: '#0b1022', malaysia: '#082024', thailand: '#1a0c24' };
+        root.style.setProperty('--boot', backgrounds[slug] || '#0b142b');
+        root.classList.add('thm-wait');
+        setTimeout(() => root.classList.remove('thm-wait'), 10000); // in case something hangs
+
+        // Fetch this page's hero right away, instead of after everything else.
+        const hero = backgrounds[slug]
+          ? ['country/index', 'country/hello', 'country/stage', 'country/draw', `country/scenes/${slug}`]
+          : ['globe/index', 'globe/land', 'globe/sphere'];
+        for (const name of hero) {
+          const link = document.createElement('link');
+          link.rel = 'modulepreload';
+          link.href = `/js/${name}.js`;
+          document.head.append(link);
+        }
+      })();
+    </script>
+    <!-- Everything main.js imports, fetched together so the page opens faster. A file missing here still works. -->
+    <link rel="preload" href="/content.json" as="fetch" crossorigin />
+    <link rel="modulepreload" href="/js/chat/gemini.js" />
+    <link rel="modulepreload" href="/js/chat/index.js" />
+    <link rel="modulepreload" href="/js/chat/written-answers.js" />
+    <link rel="modulepreload" href="/js/core/choices.js" />
+    <link rel="modulepreload" href="/js/core/content.js" />
+    <link rel="modulepreload" href="/js/core/dom.js" />
+    <link rel="modulepreload" href="/js/core/random.js" />
+    <link rel="modulepreload" href="/js/core/theme.js" />
+    <link rel="modulepreload" href="/js/core/themes.js" />
+    <link rel="modulepreload" href="/js/hero/scroll.js" />
+    <link rel="modulepreload" href="/js/hero/skyline.js" />
+    <link rel="modulepreload" href="/js/hero/skylines.js" />
+    <link rel="modulepreload" href="/js/projects/automations.js" />
+    <link rel="modulepreload" href="/js/projects/cloud-move.js" />
+    <link rel="modulepreload" href="/js/projects/index.js" />
+    <link rel="modulepreload" href="/js/projects/office-layers.js" />
+    <link rel="modulepreload" href="/js/projects/restyle.js" />
+    <link rel="modulepreload" href="/js/projects/tickets.js" />
+    <link rel="modulepreload" href="/js/sections/apps.js" />
+    <link rel="modulepreload" href="/js/sections/career.js" />
+    <link rel="modulepreload" href="/js/sections/carousel.js" />
+    <link rel="modulepreload" href="/js/sections/certificates.js" />
+    <link rel="modulepreload" href="/js/sections/contact.js" />
+    <link rel="modulepreload" href="/js/sections/documents.js" />
+    <link rel="modulepreload" href="/js/sections/dot-nav.js" />
+    <link rel="modulepreload" href="/js/sections/entrances.js" />
+    <link rel="modulepreload" href="/js/sections/profile.js" />
+    <link rel="modulepreload" href="/js/sections/skills.js" />
+    <link rel="modulepreload" href="/js/sections/stories.js" />
     <title>Hein Htet Thu portfolio</title>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=4" />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=4" />
@@ -34,31 +101,7 @@
     <link rel="stylesheet" href="/css/documents.css" data-recolour />
     <link rel="stylesheet" href="/css/themes.css" />
     <link rel="stylesheet" href="/css/country.css" />
-    <!-- Hide the page until its colours are ready, so the wrong ones never flash. theme.js shows it again. -->
-    <style>
-      html.thm-wait {
-        background: var(--boot);
-      }
-      html.thm-wait body {
-        visibility: hidden;
-        background: none;
-      }
-    </style>
-    <script>
-      (() => {
-        const root = document.documentElement;
-        const slug = (
-          location.pathname.split('/')[1] ||
-          new URLSearchParams(location.search).get('for') ||
-          ''
-        ).toLowerCase();
-        const backgrounds = { dubai: '#3a4a70', singapore: '#0b1022', malaysia: '#082024', thailand: '#1a0c24' };
-        root.style.setProperty('--boot', backgrounds[slug] || '#0d1a37');
-        root.classList.add('thm-wait');
-        setTimeout(() => root.classList.remove('thm-wait'), 3000);
-      })();
-    </script>
-    <script type="module" src="/js/main.js"></script>
+    <script type="module" src="/js/main.js" onerror="document.documentElement.classList.remove('thm-wait')"></script>
   </head>
   <body>
     <nav id="nav">
