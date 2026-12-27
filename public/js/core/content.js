@@ -12,7 +12,7 @@ export function findPlace(site, slug) {
 }
 
 export async function fetchContent() {
-  const response = await fetch('/content.json', { cache: 'no-cache' });
+  const response = await fetch('/content.json');
   return response.json();
 }
 

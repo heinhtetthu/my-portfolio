@@ -1,6 +1,6 @@
 // Recolours the page for a theme. Each colour keeps its lightness, so contrast stays the same,
 // and moves its hue and saturation into the theme's palette (see themes.js).
-import { $, $$, el } from './dom.js';
+import { $, $$, el, loadStylesheet } from './dom.js';
 import { THEMES, fontUrl } from './themes.js';
 
 const HEX = /#([0-9a-f]{8}|[0-9a-f]{6}|[0-9a-f]{3,4})(?![0-9a-f])/gi;
@@ -87,7 +87,7 @@ function recolourElements(recolour) {
       if (value?.includes('#')) node.setAttribute(name, recolour(value));
     }
   };
-  $$('*').forEach(paint);
+  $$('body, body *').forEach(paint);
   new MutationObserver((changes) => {
     for (const { addedNodes } of changes)
       for (const node of addedNodes) if (node.nodeType === Node.ELEMENT_NODE) [node, ...$$('*', node)].forEach(paint);
@@ -96,17 +96,21 @@ function recolourElements(recolour) {
   if (themeColour) themeColour.content = recolour(themeColour.content);
 }
 
+/** Loads the theme's heading font and waits until the fonts on the page can be shown. */
+async function loadFonts({ font }) {
+  if (font) await loadStylesheet(fontUrl(font));
+  document.body.getBoundingClientRect(); // makes the browser notice which fonts the page needs
+  await document.fonts.ready;
+}
+
+/** Recolours the page now. The promise in `fonts` settles when its fonts are ready. */
 export function applyTheme(name) {
-  const theme = THEMES[name];
-  try {
-    if (!theme?.palette) return;
+  const theme = THEMES[name] || {};
+  if (theme.palette) {
     const recolour = makeRecolour(theme.palette);
     recolourStylesheets(recolour);
     recolourElements(recolour);
-    if (theme.font) document.head.append(el('link', { rel: 'stylesheet', href: fontUrl(theme.font) }));
     document.documentElement.dataset.theme = name;
-  } finally {
-    // index.html hides the page until its colours are ready
-    document.documentElement.classList.remove('thm-wait');
   }
+  return { fonts: loadFonts(theme) };
 }
