@@ -1,0 +1,241 @@
+/* Rules for one theme only. Not recoloured by theme.js, so colours here are final. */
+
+html[data-theme='dubai'] {
+  --hero-bg: #3a4a70;
+}
+html[data-theme='singapore'] {
+  --hero-bg: #0b1022;
+}
+html[data-theme='malaysia'] {
+  --hero-bg: #082024;
+}
+html[data-theme='thailand'] {
+  --hero-bg: #1a0c24;
+}
+html[data-theme='dubai'] h1,
+html[data-theme='dubai'] h2,
+html[data-theme='dubai'] h3 {
+  font-family: 'DM Serif Display', serif;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+html[data-theme='singapore'] h1,
+html[data-theme='singapore'] h2,
+html[data-theme='singapore'] h3 {
+  font-family: 'Space Grotesk', sans-serif;
+  letter-spacing: -0.03em;
+}
+html[data-theme='malaysia'] h1,
+html[data-theme='malaysia'] h2,
+html[data-theme='malaysia'] h3 {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+html[data-theme='thailand'] h1,
+html[data-theme='thailand'] h2,
+html[data-theme='thailand'] h3 {
+  font-family: Prompt, sans-serif;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+:is(html[data-theme='dubai'], html[data-theme='singapore'], html[data-theme='malaysia'], html[data-theme='thailand'])
+  .hero {
+  height: 100svh;
+  min-height: 600px;
+  max-height: none;
+  background: var(--hero-bg);
+  display: flex;
+  padding: 0 max(5vw, 18px);
+  overflow: hidden;
+  color: #fff;
+}
+:is(html[data-theme='dubai'], html[data-theme='singapore'], html[data-theme='malaysia'], html[data-theme='thailand'])
+  .hero
+  > svg,
+:is(html[data-theme='dubai'], html[data-theme='singapore'], html[data-theme='malaysia'], html[data-theme='thailand'])
+  .hero
+  .night,
+:is(html[data-theme='dubai'], html[data-theme='singapore'], html[data-theme='malaysia'], html[data-theme='thailand'])
+  .hero
+  .hint {
+  display: none;
+}
+html[data-theme='dubai'] .hero canvas.scene {
+  cursor: grab;
+}
+:is(html[data-theme='dubai'], html[data-theme='singapore'], html[data-theme='malaysia'], html[data-theme='thailand'])
+  .hero
+  .copy {
+  position: relative;
+  z-index: 2;
+  margin: 0;
+  padding: 0;
+  max-width: 640px;
+  text-shadow: 0 2px 18px #0007;
+}
+:is(html[data-theme='dubai'], html[data-theme='singapore'], html[data-theme='malaysia'], html[data-theme='thailand'])
+  .hero
+  h1 {
+  margin: 0;
+  line-height: 0.98;
+  color: #fff;
+}
+:is(html[data-theme='dubai'], html[data-theme='singapore'], html[data-theme='malaysia'], html[data-theme='thailand'])
+  .hero
+  .copy
+  p {
+  color: #fff;
+  opacity: 0.94;
+  max-width: 40ch;
+  margin: 18px 0 26px;
+}
+html[data-theme='dubai'] .hero {
+  align-items: flex-end;
+  padding-bottom: clamp(90px, 13vh, 130px);
+}
+html[data-theme='dubai'] .hero h1 {
+  font-size: clamp(60px, 8.6vw, 132px);
+}
+html[data-theme='dubai'] .hero .scrim {
+  background: linear-gradient(to top, #1d120cd0, #1d120c55 40%, transparent 70%);
+}
+html[data-theme='singapore'] .hero {
+  align-items: center;
+}
+html[data-theme='singapore'] .hero h1 {
+  font-size: clamp(54px, 7vw, 108px);
+}
+html[data-theme='singapore'] .hero .scrim {
+  background: linear-gradient(90deg, #070b1dd8, #070b1d80 38%, transparent 62%);
+}
+html[data-theme='singapore'] .hero .greet b {
+  background: var(--mint);
+  color: #fff;
+}
+html[data-theme='malaysia'] .hero {
+  justify-content: center;
+  align-items: flex-start;
+  padding-top: clamp(96px, 15vh, 150px);
+  text-align: center;
+}
+html[data-theme='malaysia'] .hero .copy {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+html[data-theme='malaysia'] .hero h1 {
+  font-size: clamp(52px, 7.4vw, 112px);
+}
+html[data-theme='malaysia'] .hero .greet {
+  justify-content: center;
+}
+html[data-theme='malaysia'] .hero .scrim {
+  background: radial-gradient(70% 55% at 50% 18%, #04181bd0, transparent 75%);
+}
+html[data-theme='thailand'] .hero {
+  align-items: flex-end;
+  padding-bottom: clamp(90px, 13vh, 130px);
+}
+html[data-theme='thailand'] .hero h1 {
+  font-size: clamp(54px, 7.2vw, 110px);
+}
+html[data-theme='thailand'] .hero .scrim {
+  background:
+    linear-gradient(to top, #12061ad8, #12061a66 42%, transparent 70%),
+    linear-gradient(90deg, #12061a88, transparent 55%);
+}
+html[data-theme='thailand'] .hero .greet span {
+  color: #ffcf7a;
+}
+html[data-theme='dubai'] .hero .greet span {
+  color: #f6d29a;
+  font-size: clamp(30px, 3.4vw, 44px);
+}
+html[data-theme='nova'] .facts {
+  color: #dcecff;
+  border-top: 1px solid #5fe3f222;
+  border-bottom: 1px solid #5fe3f222;
+  --g1: #0a1a3d;
+  --g2: #0f2f5c;
+  --g3: #0c3a52;
+  background: linear-gradient(110deg, var(--g1), var(--g2), var(--g1), var(--g3), var(--g1));
+  background-size: 300% 100%;
+}
+html[data-theme='nova'] .facts b {
+  color: #5fe3f2;
+}
+html[data-theme='nova'] .gcert {
+  background: linear-gradient(150deg, #0f2f5c, #0a1a3d 70%);
+  color: #e6f1ff;
+  border: 1px solid #5fe3f233;
+  box-shadow: 0 18px 40px -24px #000a;
+}
+html[data-theme='nova'] .gcert::after {
+  background: radial-gradient(circle, #5fe3f240, transparent 70%);
+}
+html[data-theme='nova'] .gcert .kick {
+  color: #5fe3f2;
+  opacity: 1;
+}
+html[data-theme='nova'] .gsteps button {
+  background: #ffffff14;
+  color: #cfe3ff;
+}
+html[data-theme='nova'] .gsteps button.done {
+  background: #5fe3f240;
+  color: #fff;
+}
+html[data-theme='nova'] .gsteps button[aria-selected='true'] {
+  background: #5fe3f2;
+  color: #0a1a3d;
+}
+html[data-theme='nova'] .gcert .gnow {
+  background: #ffffff10;
+  color: #e6f1ff;
+  border: 1px solid #ffffff1a;
+}
+html[data-theme='nova'] .gcert .gnow a {
+  color: #5fe3f2;
+}
+html[data-theme='nova'] .gcert .btn {
+  background: #5fe3f2;
+  color: #0a1a3d;
+}
+html[data-theme='singapore'] .pr .chips button[aria-pressed='true'],
+html[data-theme='singapore'] .pr.slide .kick,
+html[data-theme='singapore'] .aurun button,
+html[data-theme='singapore'] .flow li.ok::before {
+  color: #fff;
+}
+
+@media (max-width: 760px) {
+  :is(html[data-theme='dubai'], html[data-theme='singapore'], html[data-theme='malaysia'], html[data-theme='thailand'])
+    .hero {
+    align-items: flex-end;
+    justify-content: flex-start;
+    text-align: left;
+    padding: 0 18px 92px;
+  }
+  :is(html[data-theme='dubai'], html[data-theme='singapore'], html[data-theme='malaysia'], html[data-theme='thailand'])
+    .hero
+    .copy {
+    align-items: flex-start;
+    padding-bottom: 0;
+  }
+  :is(html[data-theme='dubai'], html[data-theme='singapore'], html[data-theme='malaysia'], html[data-theme='thailand'])
+    .hero
+    .greet {
+    justify-content: flex-start;
+  }
+  :is(html[data-theme='dubai'], html[data-theme='singapore'], html[data-theme='malaysia'], html[data-theme='thailand'])
+    .hero
+    .scrim {
+    background: linear-gradient(to top, #0a0a14e6, #0a0a14a0 45%, transparent 72%);
+  }
+  :is(html[data-theme='dubai'], html[data-theme='singapore'], html[data-theme='malaysia'], html[data-theme='thailand'])
+    .hero
+    h1 {
+    font-size: clamp(46px, 13vw, 64px);
+  }
+}

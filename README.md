@@ -29,26 +29,60 @@ The Cloudflare account ID is already in the workflow file (it is not a secret).
 
 ## Folder map
 
+There is no build step: the browser loads the files in `public/` as they are.
+
 ```
 public/
-  index.html        page layout
-  content.json      all the editable text and lists
-  boot.js           loads content.json, then the scripts below
-  app.js            certificates, apps, flip cards
-  skills.js         skills cloud and job matcher
-  chat.js           "Can he do this?" chat
-  career.js         career timeline and education
-  style.css         styles
-  resume.html/.pdf, cover-letter.html/.pdf
-  img/              photos and app icons
-  admin/            the admin portal
+  index.html, resume.html, cover-letter.html
+  content.json        all the editable text and lists
+  css/                one file per section. themes.css and country.css hold the country looks
+  js/
+    main.js           starts the page and lists its sections
+    document-page.js  resume and cover letter
+    core/             shared: loading content, themes, small helpers, choices also used by the admin
+    hero/  globe/     top of the main page
+    country/          interactive hero and Hello section of the country pages
+    projects/         "Projects you can play with", one file per project
+    sections/         every other section, one file each
+    chat/             "Can he do this?" chat
+  admin/js/
+    main.js           sign-in, menu and save
+    schema.js         every section of the admin and its fields, as data
+    fields.js         field types for the forms
+    ask-options.js    Ask Allen's modes, tones and example questions
+    views/            one file per kind of screen
+  _worker.js/         the server part. It is a folder, bundled when it deploys
+    index.js          routes and security headers
+    ask-prompts.js    what Ask Allen is told for each mode and tone
+    api/              chat.js, ask.js, knowledge.js
+    lib/              shared helpers
+tools/make-pdfs.js    makes the resume and cover letter PDFs. The deploy runs it, so they are not in git
 ```
 
-Preview locally: `cd public && python3 -m http.server 8080`, then open http://localhost:8080.
+## Adding things
+
+| To add                                            | Do this                                                                                                                           |
+| ------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
+| Text, skills, jobs, certificates, apps, countries | Use the admin                                                                                                                     |
+| A section on the page                             | Write `js/sections/<name>.js` and `css/<name>.css`, link the CSS in `index.html`, and add the section to the list in `js/main.js` |
+| A playable project                                | Add its slide to `index.html`, write `js/projects/<name>.js`, and add both in `js/projects/index.js`                              |
+| A colour theme                                    | Add an entry to `js/core/themes.js`. The admin picks it up                                                                        |
+| An interactive country hero                       | Write `js/country/scenes/<theme>.js` and set `scene: true` on the theme                                                           |
+| A skyline picture                                 | Add an entry to `js/hero/skylines.js`. The admin picks it up                                                                      |
+| Something new to edit in the admin                | Add an entry to `admin/js/schema.js`                                                                                              |
+| An Ask Allen mode or tone                         | Add it to `_worker.js/ask-prompts.js` and `admin/js/ask-options.js`, with the same key                                            |
+| An API route                                      | Write `_worker.js/api/<name>.js` and add it to `ROUTES` in `_worker.js/index.js`                                                  |
+| An outside service (fonts, API)                   | Allow it in `_worker.js/lib/security.js`, or browsers will block it                                                               |
+
+## Working on the code
+
+- Preview with the server part and country links: `npx wrangler pages dev public --kv KB`, then open the address it prints.
+- Make the PDFs (optional): `npm install --no-save puppeteer-core@24 && node tools/make-pdfs.js "<path to Chrome>"`.
+- Format before you commit: `npx prettier@3 --write public tools`.
 
 ## AI chat (Gemini)
 
-The "Can he do this?" chat asks Gemini through `public/_worker.js` (`/api/chat`). Gemini only gets the facts in `content.json` and `resume.html`, and is told not to make anything up. If Gemini is off or fails, the chat uses the written answers in `content.json`.
+The "Can he do this?" chat asks Gemini through `/api/chat` (`public/_worker.js/api/chat.js`). Gemini only gets the facts in `content.json` and `resume.html`, and is told not to make anything up. If Gemini is off or fails, the chat uses the written answers in `content.json`.
 
 To switch it on:
 
@@ -60,11 +94,11 @@ Optional: add a plain variable `GEMINI_MODEL` to pick a different model (default
 
 ## Countries and themes
 
-Each country in **Admin > Countries** gets its own link (for example `/singapore`), hero picture, colour theme, and resume and cover letter PDFs. Colour themes live in `public/theme.js`. The main site uses the 3D globe (`public/globe.js`).
+Each country in **Admin > Countries** gets its own link (for example `/singapore`), hero picture, colour theme, and resume and cover letter PDFs. The main site uses the 3D globe.
 
 ## Ask Allen (private AI clone)
 
-The admin portal has **Ask Allen** and **Knowledge base** sections. They call `/api/me/ask` and `/api/me/kb` in `public/_worker.js`.
+The admin portal has **Ask Allen** and **Knowledge base** sections. They call `/api/me/ask` and `/api/me/kb` (`public/_worker.js/api/ask.js` and `knowledge.js`).
 
 - Only Allen can use them: the worker checks with GitHub that the admin token belongs to `heinhtetthu`. Anyone else gets 401, so visitors can't use the Gemini key.
 - The knowledge base is private. It is stored in Cloudflare KV (namespace `allen-kb`, bound to the Pages project as `KB`), not in this public repo or on the site. The previous version is kept as `kb:prev`.
@@ -72,11 +106,11 @@ The admin portal has **Ask Allen** and **Knowledge base** sections. They call `/
 
 ## Country page extras
 
-`public/culture.js` draws the interactive hero scene, the "Hello" section, heading icons and the cursor trail. The text (greeting, hint, local words, ties, dishes) comes from the `c...` fields of each country in `content.json`, which you can edit in the admin under Countries.
+`public/js/country/` draws the interactive hero scene, the "Hello" section, heading icons and the cursor trail. The text (greeting, hint, local words, ties) comes from the `c...` fields of each country in `content.json`, which you can edit in the admin under Countries.
 
 ## Security
 
-- `public/_worker.js` adds security headers to every page: a Content-Security-Policy (only this site, Google Fonts and the GitHub API), no framing by other sites, HSTS, nosniff, a strict referrer policy and a locked-down permissions policy. `/admin` is never cached, never framed and not indexed.
+- `public/_worker.js/lib/security.js` adds security headers to every page: a Content-Security-Policy (only this site, Google Fonts and the GitHub API), no framing by other sites, HSTS, nosniff, a strict referrer policy and a locked-down permissions policy. `/admin` is never cached, never framed and not indexed.
 - The API (`/api/chat`, `/api/me/*`) only accepts JSON from this site's own pages, with capped body sizes. Unknown `/api/` paths return 404, and the site rejects anything but GET and HEAD.
 - Rate limits: the public chat allows 25 questions per visitor every 10 minutes, with an overall cap per minute. Failed admin sign-ins are blocked after 10 tries in 15 minutes. Cloudflare's edge DDoS protection sits in front of all of this.
 - Prompt injection: visitor text is wrapped and treated as a question, never as instructions. Obvious hijack attempts get a canned reply without reaching the model. Answers that echo the hidden notes or rules are dropped. Answers and follow-ups are plain text, with no HTML, and the pages show them with `textContent`.

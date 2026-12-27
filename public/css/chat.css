@@ -1,0 +1,166 @@
+/* The "Can he do this?" chat. */
+
+.ask {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  gap: clamp(24px, 4vw, 60px);
+  align-items: center;
+}
+.sugg {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 24px;
+}
+.sugg button {
+  background: #ffffff1a;
+  color: var(--cream);
+  font-size: 15px;
+  min-height: 40px;
+  padding: 8px 14px;
+  transition: background 0.25s;
+}
+.sugg button:hover {
+  background: var(--coral);
+  color: var(--plum);
+}
+.chat {
+  background: var(--wine);
+  border-radius: 24px;
+  box-shadow: 0 24px 60px #0006;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.ch {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  padding: 14px 18px;
+  background: #ffffff10;
+}
+.ch img {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+.ch b {
+  display: block;
+}
+.ch span {
+  font-size: 13px;
+  opacity: 0.75;
+}
+.log {
+  height: 400px;
+  overflow-y: auto;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  scroll-behavior: smooth;
+}
+.log p {
+  max-width: 88%;
+  width: fit-content;
+  height: auto;
+  white-space: pre-line;
+  padding: 10px 15px;
+  border-radius: 16px;
+  font-size: 16px;
+  line-height: 1.45;
+  animation: pop 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.log .a {
+  background: var(--cream);
+  color: var(--plum);
+  border-bottom-left-radius: 4px;
+  align-self: flex-start;
+}
+.log .u {
+  background: var(--coral);
+  color: var(--plum);
+  border-bottom-right-radius: 4px;
+  align-self: flex-end;
+}
+.typing {
+  display: flex;
+  gap: 5px;
+}
+.typing i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--plum);
+  opacity: 0.4;
+  animation: dot 1s infinite;
+}
+.typing i:nth-child(2) {
+  animation-delay: 0.15s;
+}
+.typing i:nth-child(3) {
+  animation-delay: 0.3s;
+}
+.askf {
+  display: flex;
+  gap: 8px;
+  padding: 12px;
+  background: #00000026;
+}
+.askf input {
+  flex: 1;
+  min-height: 46px;
+  border: 0;
+  border-radius: 99px;
+  padding: 0 18px;
+  font:
+    16px Figtree,
+    sans-serif;
+  background: var(--cream);
+  color: var(--plum);
+}
+.askf button {
+  background: var(--coral);
+  color: var(--plum);
+  font-weight: 600;
+}
+.log .fu {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-self: flex-start;
+  max-width: 92%;
+  animation: pop 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.log .fu button {
+  min-height: 36px;
+  padding: 6px 12px;
+  font-size: 14px;
+  background: transparent;
+  color: var(--cream);
+  border: 1.5px solid #fff1e266;
+  transition:
+    background 0.2s,
+    color 0.2s;
+}
+.log .fu button:hover {
+  background: var(--cream);
+  color: var(--plum);
+}
+
+@keyframes dot {
+  50% {
+    opacity: 1;
+    transform: translateY(-3px);
+  }
+}
+
+@media (max-width: 900px) {
+  .ask {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .log {
+    height: 360px;
+  }
+}

@@ -1,0 +1,46 @@
+/* Resume and cover letter pop-up. */
+
+dialog {
+  border: 0;
+  padding: 0;
+  width: min(900px, 96vw);
+  height: min(94vh, 1100px);
+  border-radius: 20px;
+  background: var(--cream);
+  color: var(--plum);
+  overflow: hidden;
+}
+dialog[open] {
+  display: flex;
+  flex-direction: column;
+}
+dialog::backdrop {
+  background: #150820cc;
+}
+.dh {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px 10px 20px;
+  background: var(--peach);
+}
+.dh b {
+  margin-right: auto;
+  font:
+    600 20px Urbanist,
+    sans-serif;
+}
+.dh .btn {
+  min-height: 44px;
+  padding: 8px 18px;
+}
+.dh button {
+  background: none;
+  color: var(--plum);
+}
+dialog iframe {
+  flex: 1;
+  width: 100%;
+  border: 0;
+  background: #fff;
+}
