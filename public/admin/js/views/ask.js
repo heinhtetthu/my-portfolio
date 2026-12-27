@@ -5,6 +5,7 @@ import { MODES, TONES } from '../ask-options.js';
 import { FACE, icon } from '../icons.js';
 import { markdown } from '../markdown.js';
 import { heading, toast } from '../ui.js';
+import { scholarshipCount, scholarshipTask } from './scholarship.js';
 
 const HELP =
   'Ask anything about you, or have it write for you. It answers from your knowledge base and your site, in your voice. Only you can use it.';
@@ -19,9 +20,11 @@ const saved = (key, options, fallback) => {
 };
 let mode = saved('askMode', MODES, 'me');
 let tone = saved('askTone', TONES, 'friendly');
-/** Messages: { me: 1, t: text } from Allen, { t: text, m: mode, tn: tone } from the clone. */
+/** Messages: { me: 1, t: text } from Allen, { t: text, m: mode, tn: tone, s: scholarship } from the clone. */
 let messages = JSON.parse(localStorage.getItem('askHist') || '[]');
 let isBusy = false;
+/** The open mode's own controls, or null. See `panel` in ask-options.js. */
+let panel = null;
 
 const modeButton = ([key, { icon: name, name: label, help }]) =>
   `<button type="button" data-key="${key}" aria-pressed="${key === mode}"><span>${icon(name, 'ic big')}</span><b>${label}</b><small>${help}</small></button>`;
@@ -30,12 +33,15 @@ const toneButton = ([key, label]) =>
 const cloneBubble = (content, attributes = '') =>
   `<div class="msg ai"${attributes}><img src="${FACE}" alt="">${content}</div>`;
 
+/** The answer without the note to Allen at the end, so it never gets pasted into a form. */
+const answerOnly = (text) => text.split(MISSING)[0].trim() || text;
+
 function messageHtml(message, i) {
   if (message.me) return `<div class="msg me"><p>${esc(message.t).replace(/\n/g, '<br>')}</p></div>`;
   const addFact = MISSING.test(message.t) ? `<button type="button" data-fact="${i}">Add the missing fact</button>` : '';
-  const madeWith = [MODES[message.m]?.name, TONES[message.tn]].filter(Boolean).join(' · ');
+  const madeWith = [MODES[message.m]?.name, scholarshipTask(message.s), TONES[message.tn]].filter(Boolean).join(' · ');
   return cloneBubble(`<div class="bub">${markdown(message.t)}
-      <div class="mact"><button type="button" data-copy="${i}">Copy</button>${addFact}<small>${madeWith}</small></div>
+      <div class="mact"><button type="button" data-copy="${i}">Copy</button>${addFact}${scholarshipCount(answerOnly(message.t), message.s)}<small>${madeWith}</small></div>
     </div>`);
 }
 
@@ -47,7 +53,7 @@ function drawMessages() {
   log.innerHTML = messages.map(messageHtml).join('') || WELCOME;
   $$('[data-copy]', log).forEach((button) => {
     button.onclick = async () => {
-      await navigator.clipboard.writeText(messages[+button.dataset.copy].t);
+      await navigator.clipboard.writeText(answerOnly(messages[+button.dataset.copy].t));
       button.textContent = 'Copied';
       setTimeout(() => (button.textContent = 'Copy'), 1500);
     };
@@ -59,7 +65,19 @@ function drawMessages() {
       $('#tq').focus();
     };
   });
+  $$('[data-say]', log).forEach((button) => (button.onclick = () => send(button.dataset.say)));
   log.scrollTop = log.scrollHeight;
+}
+
+function drawPanel() {
+  const element = $('#askPanel');
+  element.innerHTML = '';
+  const setDraft = (text) => {
+    $('#aq').value = text;
+    $('#aq').dispatchEvent(new Event('input'));
+    $('#aq').focus();
+  };
+  panel = MODES[mode].panel?.(element, { ask: send, setDraft }) || null;
 }
 
 function drawStarters() {
@@ -84,8 +102,9 @@ async function send(text) {
   );
   $('#alog').scrollTop = $('#alog').scrollHeight;
   try {
-    const { answer } = await privateApi('ask', { method: 'POST', body: { q: question, mode, tone, history } });
-    messages.push({ t: answer, ...asked });
+    const body = { q: question, mode, tone, history, ...panel?.fields() };
+    const { answer, scholarship } = await privateApi('ask', { method: 'POST', body });
+    messages.push({ t: answer, ...asked, s: scholarship });
   } catch (e) {
     const reason =
       e.status === 401
@@ -120,6 +139,7 @@ export function showAsk(main) {
   main.innerHTML = `${heading('Ask Allen <span class="pill">your clone</span>', HELP, '<button type="button" class="ghost" id="askClr">New chat</button>')}
     <div class="modes">${Object.entries(MODES).map(modeButton).join('')}</div>
     <div class="tones">${icon('tone')}<span>Tone</span>${Object.entries(TONES).map(toneButton).join('')}</div>
+    <div id="askPanel"></div>
     <div class="chatbox">
       <div class="log" id="alog"></div><div class="starters" id="ast"></div>
       <form class="ask" id="aform">
@@ -141,6 +161,7 @@ export function showAsk(main) {
       localStorage.setItem('askMode', mode);
       press(modeButtons, button);
       drawStarters();
+      drawPanel();
     };
   });
   const toneButtons = $$('.tones button');
@@ -167,6 +188,7 @@ export function showAsk(main) {
     box.style.height = 'auto';
     box.style.height = `${Math.min(220, box.scrollHeight)}px`;
   };
+  drawPanel();
   $('#aform').onsubmit = (e) => {
     e.preventDefault();
     send(box.value);
