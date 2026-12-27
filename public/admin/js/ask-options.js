@@ -1,8 +1,11 @@
 // The buttons on the Ask Allen screen.
 // To add a mode: add it here and add its instructions to MODES in public/_worker.js/ask-prompts.js.
 // Tones work the same way. The keys must match.
+import { scholarshipPanel } from './views/scholarship.js';
 
-/** icon is a name from icons.js. starters are the example questions. */
+/** icon is a name from icons.js. starters are the example questions.
+ * panel (optional) draws extra controls above the chat: panel(element, { ask, setDraft }) returns { fields },
+ * and fields() is sent along with each question. */
 export const MODES = {
   me: {
     icon: 'me',
@@ -47,6 +50,13 @@ export const MODES = {
       'Explain conditional access in plain English',
       'How do I reset a stuck Microsoft 365 MFA?',
     ],
+  },
+  scholarship: {
+    icon: 'education',
+    name: 'Scholarships',
+    help: 'Answers, essays and interview practice',
+    starters: [],
+    panel: scholarshipPanel,
   },
 };
 

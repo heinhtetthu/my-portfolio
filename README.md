@@ -50,10 +50,12 @@ public/
     schema.js         every section of the admin and its fields, as data
     fields.js         field types for the forms
     ask-options.js    Ask Allen's modes, tones and example questions
+    scholarship-options.js  the scholarship helper's tasks and question bank
     views/            one file per kind of screen
   _worker.js/         the server part. It is a folder, bundled when it deploys
     index.js          routes and security headers
     ask-prompts.js    what Ask Allen is told for each mode and tone
+    scholarship.js    what the scholarship helper is told for each task
     api/              chat.js, ask.js, knowledge.js
     lib/              shared helpers
 tools/make-pdfs.js    makes the resume and cover letter PDFs. The deploy runs it, so they are not in git
@@ -103,6 +105,11 @@ The admin portal has **Ask Allen** and **Knowledge base** sections. They call `/
 - Only Allen can use them: the worker checks with GitHub that the admin token belongs to `heinhtetthu`. Anyone else gets 401, so visitors can't use the Gemini key.
 - The knowledge base is private. It is stored in Cloudflare KV (namespace `allen-kb`, bound to the Pages project as `KB`), not in this public repo or on the site. The previous version is kept as `kb:prev`.
 - Answers use the knowledge base plus the site facts from `content.json` and `resume.html`. "Teach your clone" adds a dated line under "Added from Ask Allen".
+
+**Scholarship helper** is an Ask Allen mode with six tasks: answer a question, write an essay, write a personal statement, plan an answer, check a draft and practise an interview.
+
+- A task is one entry in `_worker.js/scholarship.js` (its instructions) and one in `admin/js/scholarship-options.js` (its button), with the same key. The question bank is in the second file too.
+- Some funders ban AI-written answers. For those, listed in `NO_AI` in both files, it only plans, checks and practises. A checkbox does the same for any other scholarship.
 
 ## Country page extras
 
