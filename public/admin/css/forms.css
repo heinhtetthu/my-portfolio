@@ -51,6 +51,19 @@
   cursor: pointer;
   padding: 4px 0;
 }
+/* two columns where they fit. Lists, maps and pictures take the full width */
+@container (min-width: 820px) {
+  .form,
+  .form details > div {
+    grid-template-columns: 1fr 1fr;
+    gap: 22px 28px;
+    align-items: start;
+  }
+  .form > details,
+  .fd:has(.points, .rows, .map, .drop, .chips) {
+    grid-column: 1 / -1;
+  }
+}
 .foot {
   display: flex;
   gap: 8px;
@@ -85,13 +98,13 @@
   border-radius: 7px;
 }
 .seg button:hover {
-  background: #ffffff90;
+  background: color-mix(in srgb, var(--raised), transparent 45%);
 }
 .seg [aria-checked='true'],
 .seg [aria-pressed='true'] {
-  background: #fff;
+  background: var(--raised);
   font-weight: 600;
-  box-shadow: 0 1px 4px #0b1a3a30;
+  box-shadow: 0 1px 4px color-mix(in srgb, var(--shadow), transparent 50%);
 }
 .seg.small button {
   padding: 5px 11px;
@@ -110,7 +123,7 @@
 }
 .sw [aria-checked='true'] {
   box-shadow:
-    0 0 0 3px #fff,
+    0 0 0 3px var(--page),
     0 0 0 6px var(--teal);
 }
 .step {
@@ -135,14 +148,14 @@
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
-  border: 1.5px solid #b9c9dc;
+  border: 1.5px solid var(--line);
   border-radius: 9px;
   padding: 7px;
   cursor: text;
 }
 .chips:focus-within {
   border-color: var(--teal);
-  box-shadow: 0 0 0 3px #14708a2e;
+  box-shadow: 0 0 0 3px var(--ring);
 }
 .chips > input {
   flex: 1;
@@ -186,7 +199,7 @@
   display: flex;
   align-items: flex-start;
   gap: 2px;
-  background: #fff;
+  background: var(--page);
 }
 .point .grip {
   padding: 12px 4px;
@@ -221,7 +234,7 @@
   padding-left: 10px;
 }
 .mrow.city.on {
-  background: #fff1ea;
+  background: var(--warm);
 }
 .pin {
   width: 11px;
@@ -260,7 +273,7 @@
   gap: 4px;
 }
 .zoom button {
-  background: #fff;
+  background: var(--raised);
   width: 34px;
   height: 34px;
   padding: 0;
@@ -270,7 +283,7 @@
   display: flex;
   align-items: center;
   gap: 12px;
-  border: 1.5px dashed #8ea5c0;
+  border: 1.5px dashed var(--line-strong);
   border-radius: 14px;
   padding: 12px;
 }

@@ -2,7 +2,7 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
     <meta name="robots" content="noindex,nofollow" />
     <title>Portfolio admin</title>
     <link rel="icon" href="/favicon-32.png?v=4" />
@@ -22,6 +22,10 @@
       // Runs before anything is drawn: someone who is signed in gets the empty frame, not a flash of the sign-in page.
       if (localStorage.getItem('admTok') || sessionStorage.getItem('admTok'))
         document.documentElement.dataset.opening = '';
+      // The colours and the sidebar width are kept too, see appearance.js and menu.js.
+      document.documentElement.dataset.theme =
+        localStorage.getItem('adminTheme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      document.documentElement.dataset.menu = localStorage.getItem('adminMenu') || 'full';
     </script>
     <script type="module" src="js/main.js"></script>
   </head>
@@ -65,14 +69,22 @@
     </div>
     <div id="app" class="app" hidden>
       <aside class="rail" aria-label="Sections">
-        <a class="brand" href="#/home"><img src="/favicon.svg?v=4" alt="" width="30" height="30" />Portfolio admin</a>
+        <a class="brand" href="#/home"
+          ><img src="/favicon.svg?v=4" alt="" width="30" height="30" /><span>Portfolio admin</span></a
+        >
         <nav id="nav"></nav>
-        <button type="button" id="out">Sign out</button>
+        <div class="rail-foot">
+          <button type="button" id="theme">Dark mode</button>
+          <button type="button" id="out" title="Sign out">
+            <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10" /></svg
+            ><span>Sign out</span>
+          </button>
+        </div>
       </aside>
       <button type="button" class="shade" id="shade" aria-label="Close the menu" tabindex="-1"></button>
       <header class="top">
-        <button type="button" class="ib" id="menu" aria-label="Menu">
-          <svg class="ic" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16" /></svg>
+        <button type="button" class="ib" id="menu" aria-label="Sidebar" title="Fold or unfold the sidebar (Ctrl B)">
+          <svg class="ic" viewBox="0 0 24 24"><path d="M4 4h16v16H4zM10 4v16" /></svg>
         </button>
         <button type="button" class="find" id="find" aria-label="Search">
           <svg class="ic" viewBox="0 0 24 24"><path d="M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM20 20l-4-4" /></svg
@@ -131,6 +143,31 @@
           <div class="stage" id="stage"></div>
         </section>
       </div>
+      <nav class="tabs" id="tabs" aria-label="Quick menu">
+        <a href="#/home"
+          ><svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M3 11l9-8 9 8M5 10v10h14V10M10 20v-6h4v6" /></svg
+          >Home</a
+        >
+        <a href="#/ask"
+          ><svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12zM8.5 12h.01M12 12h.01M15.5 12h.01" /></svg
+          >Ask Allen</a
+        >
+        <button type="button" id="menuTab" aria-expanded="false">
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" /></svg>Menu
+        </button>
+        <button type="button" id="findTab">
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM20 20l-4-4" /></svg
+          >Search
+        </button>
+        <button type="button" id="previewTab" aria-pressed="false">
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z" /></svg
+          >Preview
+        </button>
+      </nav>
     </div>
     <div class="toast" id="toast" role="status"></div>
   </body>

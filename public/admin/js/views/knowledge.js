@@ -40,7 +40,7 @@ function headingButtons(box) {
 export async function showKnowledge(main, { section }) {
   const state = h('span', { class: 'quiet' }, 'Loading');
   const save = button('Save', saveKnowledge, { class: 'pri', disabled: true });
-  const headings = h('div', { class: 'facets' });
+  const headings = h('nav', { class: 'facets', 'aria-label': 'Headings' });
   const box = h('textarea', { class: 'kb', spellcheck: 'true', 'aria-label': 'Knowledge base', disabled: true });
   const drawHeadings = () => headings.replaceChildren(...headingButtons(box));
   const drawHeadingsSoon = debounce(drawHeadings, 400);
@@ -53,7 +53,10 @@ export async function showKnowledge(main, { section }) {
     save.disabled = !isKnowledgeDirty();
     state.textContent = isKnowledgeDirty() ? 'Not saved yet' : `${text.length.toLocaleString()} characters, saved`;
   };
-  main.append(heading(section.label, HELP, h('div', { class: 'acts' }, state, save)), headings, box);
+  main.append(
+    heading(section.label, HELP, h('div', { class: 'acts' }, state, save)),
+    h('div', { class: 'kb-cols' }, headings, box),
+  );
 
   if (!isKnowledgeDirty()) {
     try {

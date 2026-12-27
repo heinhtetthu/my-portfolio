@@ -3,10 +3,10 @@ dialog {
   border: 0;
   padding: 0;
   color: var(--ink);
-  background: #fff;
+  background: var(--card);
 }
 dialog::backdrop {
-  background: #0b1a3a73;
+  background: var(--veil);
 }
 .box {
   border-radius: 18px;
@@ -169,7 +169,7 @@ dialog::backdrop {
   color: var(--navy);
 }
 .tag.add {
-  color: #14713d;
+  color: var(--green-text);
 }
 .tag.delete {
   color: var(--red);
@@ -186,14 +186,15 @@ dialog::backdrop {
   overflow-wrap: anywhere;
 }
 ins {
-  background: #cdeedb;
+  color: inherit;
+  background: var(--added);
   text-decoration: none;
   border-radius: 3px;
 }
 .dfield del {
-  background: #fbdcd7;
+  background: var(--removed);
   border-radius: 3px;
-  text-decoration-color: #a3271b80;
+  text-decoration-color: var(--red);
 }
 .track {
   display: grid;
@@ -214,7 +215,7 @@ ins {
   border-radius: 50%;
   box-shadow: inset 0 0 0 3px var(--desk);
   z-index: 1;
-  background: #fff;
+  background: var(--card);
 }
 .track li + li::before {
   content: '';
@@ -256,7 +257,7 @@ ins {
   opacity: 0;
   pointer-events: none;
   z-index: 50;
-  background: var(--ink);
+  background: var(--toast);
   color: #fff;
   border-radius: 12px;
   padding: 12px 18px;
@@ -265,7 +266,7 @@ ins {
   gap: 14px;
   max-width: min(560px, 92vw);
   transition: 0.2s;
-  box-shadow: 0 14px 34px -8px #0b1a3a99;
+  box-shadow: 0 14px 34px -8px var(--shadow);
 }
 .toast.on {
   opacity: 1;

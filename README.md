@@ -51,7 +51,9 @@ public/
     chat/             "Can he do this?" chat
   admin/css/          one file per part of the admin
   admin/js/
-    main.js           menu, top bar, shortcuts, and which screen is open
+    main.js           top bar, shortcuts, and which screen is open
+    menu.js           the sidebar, its groups, and the menu on phones
+    appearance.js     light and dark mode. The colours are in admin/css/base.css
     schema.js         every section of the admin and its fields, as data
     store.js          the draft, undo and redo, and merging in edits made elsewhere
     changes.js        what changed since the last publish. publish.js shows and sends it

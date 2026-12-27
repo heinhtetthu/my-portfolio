@@ -32,7 +32,8 @@ function drawPane() {
   const isShown = isOpen && isAllowed;
   $('#app').classList.toggle('split-on', isShown);
   $('#previewButton').hidden = !isAllowed;
-  $('#previewButton').setAttribute('aria-pressed', isOpen);
+  $('#previewTab').disabled = !isAllowed;
+  for (const id of ['#previewButton', '#previewTab']) $(id).setAttribute('aria-pressed', isShown);
   setAwake(isShown);
 }
 
@@ -46,6 +47,11 @@ export function togglePreview(open = !isOpen) {
   isOpen = open;
   if (isWide.matches) localStorage.setItem(OPEN_KEY, open ? 'on' : 'off');
   drawPane();
+}
+
+/** On small screens the preview lies over the editor, so opening another screen closes it. */
+export function closeCoveringPreview() {
+  if (isOpen && !isWide.matches) togglePreview(false);
 }
 
 /** List the pages, and show which one is open. */
@@ -138,7 +144,7 @@ export function setUpPreview(onEdit) {
     setClickToEdit(isOn);
   };
   $('#fullSize').onclick = () => open(`/${currentPlace()}?preview=1`, '_blank');
-  $('#previewButton').onclick = () => togglePreview();
+  $('#previewButton').onclick = $('#previewTab').onclick = () => togglePreview();
   $('#previewClose').onclick = () => togglePreview(false);
 }
 

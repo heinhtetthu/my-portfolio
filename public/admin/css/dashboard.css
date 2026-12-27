@@ -1,6 +1,9 @@
 /* Dashboard */
-.main[data-view='dashboard'] > section {
-  margin-top: 34px;
+.dash,
+.dash > div {
+  display: grid;
+  gap: 34px 44px;
+  align-items: start;
 }
 .main section > h2 {
   font-size: 21px;
@@ -20,7 +23,7 @@
   padding: 17px 18px;
   font: 500 17px var(--body);
   color: var(--dim);
-  border: 2px solid var(--ink);
+  border: 2px solid var(--strong);
   border-radius: 14px;
 }
 .bigfind:hover {
@@ -32,12 +35,9 @@
   align-items: center;
   justify-content: space-between;
   gap: 10px;
-  background: #fff1ea;
+  background: var(--warm);
   border-radius: 14px;
   padding: 12px 12px 12px 18px;
-}
-.draft + section {
-  margin-top: 28px;
 }
 .todo {
   border-top: 1px solid var(--rule);
@@ -63,7 +63,7 @@
   color: var(--teal);
 }
 .todo button:hover {
-  background: #f6fafe;
+  background: var(--hover);
 }
 .spread {
   display: grid;
@@ -89,13 +89,13 @@
   overflow: hidden;
 }
 .level3 {
-  --v: #0b1a3a;
+  --v: var(--level3);
 }
 .level2 {
-  --v: #1a8fb0;
+  --v: var(--level2);
 }
 .level1 {
-  --v: #a9d3e4;
+  --v: var(--level1);
 }
 .meter i,
 .key i {
@@ -145,7 +145,7 @@
   margin-top: 3px;
 }
 .plc .soft {
-  background: #fff;
+  background: var(--raised);
 }
 .plc.on {
   box-shadow: inset 0 0 0 2px var(--teal);
@@ -171,4 +171,14 @@
 }
 .past small {
   color: var(--dim);
+}
+
+@container (min-width: 820px) {
+  .dash {
+    grid-template-columns: 1fr 1fr;
+  }
+  .hello,
+  .draft {
+    grid-column: 1 / -1;
+  }
 }

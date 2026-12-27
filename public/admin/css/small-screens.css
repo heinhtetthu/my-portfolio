@@ -1,4 +1,4 @@
-/* Loaded last. On smaller screens the preview slides over the editor, and on phones the menu does too */
+/* Loaded last. On smaller screens the preview slides over the editor, and phones get a tab bar with the menu above it */
 @media (max-width: 1099px) {
   .app.split-on .pane {
     position: fixed;
@@ -23,21 +23,91 @@
 }
 @media (max-width: 860px) {
   :root {
-    --rail-width: 0px;
+    --rail-width: 0px !important;
+    --tabs: calc(58px + env(safe-area-inset-bottom));
   }
   .app {
-    grid-template-columns: minmax(0, 1fr);
+    grid-template: 52px minmax(0, 1fr) var(--tabs) / minmax(0, 1fr);
   }
+
+  /* the tab bar */
+  .tabs {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: 1fr;
+    grid-row: 3;
+    z-index: 32;
+    padding-bottom: env(safe-area-inset-bottom);
+    background: var(--card);
+    border-top: 1px solid var(--rule);
+  }
+  .tabs > * {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 4px;
+    padding: 0;
+    border-radius: 0;
+    color: var(--dim);
+    font: 600 11.5px/1.2 var(--body);
+    text-decoration: none;
+  }
+  .tabs .ic {
+    width: 22px;
+    height: 22px;
+  }
+  .tabs [aria-current],
+  .tabs [aria-pressed='true'],
+  .tabs [aria-expanded='true'] {
+    color: var(--teal);
+    box-shadow: inset 0 3px var(--teal);
+  }
+  .tabs [aria-expanded='false']:not([aria-current]),
+  .app.menu-on .tabs a,
+  .app.split-on .tabs :not([aria-pressed]) {
+    color: var(--dim);
+    box-shadow: none;
+  }
+
+  /* the menu, as a panel above the tab bar */
   .rail {
     position: fixed;
-    inset: 0 auto 0 0;
-    width: 264px;
+    inset: auto 0 var(--tabs);
+    max-height: 76dvh;
     z-index: 31;
-    translate: -100% 0;
+    border-radius: 20px 20px 0 0;
+    translate: 0 100%;
     visibility: hidden;
     transition:
-      translate 0.22s,
-      visibility 0.22s;
+      translate 0.24s ease-out,
+      visibility 0.24s;
+  }
+  .brand {
+    display: none;
+  }
+  .rail nav {
+    padding: 14px 12px;
+    overscroll-behavior: contain;
+  }
+  .links {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px 6px;
+  }
+  .rail nav a,
+  .rail button {
+    min-height: 44px;
+  }
+  .rail nav a span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .rail-foot {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    padding: 8px 12px;
   }
   .app.menu-on .rail {
     translate: 0 0;
@@ -46,34 +116,67 @@
   .app.menu-on .shade {
     display: block;
     position: fixed;
-    inset: 0;
+    inset: 0 0 var(--tabs);
     z-index: 30;
-    background: #0b1a3a73;
+    background: var(--veil);
     border-radius: 0;
   }
-  .rail nav a {
-    padding: 10px;
-  }
-  #menu {
-    display: inline-flex;
-  }
-  .find {
-    min-width: 0;
-    padding: 9px;
-  }
-  .find span,
-  .find kbd,
-  .practice,
-  #redo,
+
+  /* the top bar keeps only the page state */
+  #menu,
+  #find,
+  #previewButton,
   .live {
     display: none;
   }
   .top {
-    padding: 0 8px;
-    gap: 4px;
+    padding: 0 10px 0 18px;
   }
-  #previewButton span {
-    display: none;
+  .practice {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .top::before {
+    content: '';
+    width: 28px;
+    height: 28px;
+    flex: none;
+    background: url('/favicon.svg?v=4') center / contain;
+  }
+  .app.split-on .pane {
+    inset: 0 0 var(--tabs);
+  }
+
+  /* questions slide up from the bottom, within reach of a thumb */
+  .box,
+  .box.wide {
+    width: 100vw;
+    max-width: none;
+    max-height: 88dvh;
+    margin: auto 0 0;
+    padding: 24px 20px calc(20px + env(safe-area-inset-bottom));
+    border-radius: 20px 20px 0 0;
+  }
+  .box[open] {
+    animation: rise 0.22s ease-out;
+  }
+  .box .foot > * {
+    flex: 1;
+    min-height: 46px;
+  }
+  .toast {
+    bottom: calc(var(--tabs) + 14px);
+  }
+  .foot > * {
+    min-height: 44px;
+  }
+  .head > .acts {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .tiles {
+    grid-template-columns: 1fr 1fr;
   }
   .head {
     flex-wrap: wrap;
@@ -140,6 +243,12 @@
   }
   .spread button {
     grid-template-columns: 130px 1fr 22px;
+  }
+}
+@keyframes rise {
+  from {
+    translate: 0 60px;
+    opacity: 0;
   }
 }
 @media (prefers-reduced-motion: reduce) {
