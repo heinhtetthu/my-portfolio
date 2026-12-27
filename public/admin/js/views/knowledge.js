@@ -1,77 +1,72 @@
 // Edits the knowledge base behind Ask Allen. It lives in Cloudflare storage, not in content.json.
-import { $, $$, esc } from '../../../js/core/dom.js';
 import { privateApi } from '../api.js';
-import { heading, toast } from '../ui.js';
+import { button, debounce, h, heading, toast } from '../ui.js';
 
 const HELP =
-  "Everything your clone knows about you, beyond what's on the site. Write it like notes to yourself. Use <b>## Headings</b> to group things. It's private: it lives in your Cloudflare storage, not on the site or in GitHub.";
+  "What Ask Allen knows about you beyond the site. Write it like notes to yourself, with ## for headings. It's private.";
+
+// Kept while other screens are open, so that text not saved yet is still there when Allen comes back.
+let text = '';
 let savedText = '';
+let drawState = () => {};
 
-export const isKnowledgeDirty = () => Boolean($('#kbt')) && $('#kbt').value !== savedText;
-
-/** One button per ## heading that jumps to it. */
-function drawHeadings() {
-  const box = $('#kbt');
-  if (!box) return;
-  $('#kbn').innerHTML = [...box.value.matchAll(/^##\s+(.+)$/gm)]
-    .map((match) => `<button type="button" data-at="${match.index}">${esc(match[1])}</button>`)
-    .join('');
-  $$('#kbn button').forEach((button) => {
-    button.onclick = () => {
-      const at = +button.dataset.at;
-      const lineHeight = parseFloat(getComputedStyle(box).lineHeight) || 22;
-      box.focus();
-      box.setSelectionRange(at, at);
-      box.scrollTop = (box.value.slice(0, at).split('\n').length - 2) * lineHeight;
-    };
-  });
-}
-
-function drawState() {
-  const isDirty = isKnowledgeDirty();
-  $('#kbs').disabled = !isDirty;
-  $('#kbm').textContent = isDirty ? 'Unsaved changes' : `${savedText.length.toLocaleString()} characters · saved`;
-}
+export const isKnowledgeDirty = () => text !== savedText;
 
 export async function saveKnowledge() {
-  const box = $('#kbt');
-  if (!box) return;
-  $('#kbs').disabled = true;
+  if (!isKnowledgeDirty()) return;
+  const sent = text;
   try {
-    const text = box.value;
-    const { size } = await privateApi('kb', { method: 'PUT', body: { text } });
-    savedText = text;
-    $('#kbm').textContent = `${size.toLocaleString()} characters · saved just now`;
-    toast('Knowledge saved. Your clone is up to date.');
+    await privateApi('kb', { method: 'PUT', body: { text: sent } });
+    savedText = sent;
+    toast('Knowledge base saved');
   } catch (e) {
-    $('#kbs').disabled = false;
-    toast(`Save failed: ${esc(e.message)}`, 8000);
+    toast(`Couldn't save: ${e.message}`, { duration: 8000 });
   }
+  drawState();
+}
+
+/** One button per ## heading that jumps to it. */
+function headingButtons(box) {
+  return [...text.matchAll(/^##\s+(.+)$/gm)].map(({ 1: title, index }) =>
+    button(title, () => {
+      const linesAbove = text.slice(0, index).split('\n').length - 2;
+      box.focus();
+      box.setSelectionRange(index, index);
+      box.scrollTop = linesAbove * parseFloat(getComputedStyle(box).lineHeight);
+    }),
+  );
 }
 
 export async function showKnowledge(main, { section }) {
-  savedText = '';
-  main.innerHTML = `${heading(section.label, HELP, '<span class="kbm" id="kbm">Loading...</span><button type="button" class="pri" id="kbs" disabled>Save knowledge</button>')}
-    <div class="kbnav" id="kbn"></div>
-    <textarea id="kbt" class="kbt" spellcheck="true" placeholder="Loading..."></textarea>`;
-  const box = $('#kbt');
-  const state = $('#kbm');
-  let timer;
+  const state = h('span', { class: 'quiet' }, 'Loading');
+  const save = button('Save', saveKnowledge, { class: 'pri', disabled: true });
+  const headings = h('div', { class: 'facets' });
+  const box = h('textarea', { class: 'kb', spellcheck: 'true', 'aria-label': 'Knowledge base', disabled: true });
+  const drawHeadings = () => headings.replaceChildren(...headingButtons(box));
+  const drawHeadingsSoon = debounce(drawHeadings, 400);
   box.oninput = () => {
+    text = box.value;
     drawState();
-    clearTimeout(timer);
-    timer = setTimeout(drawHeadings, 400);
+    drawHeadingsSoon();
   };
-  $('#kbs').onclick = saveKnowledge;
-  try {
-    const { text, updated } = await privateApi('kb');
-    if (!box.isConnected) return;
-    savedText = text;
-    box.value = text;
-    box.placeholder = '## About me\n- ...';
-    state.textContent = `${text.length.toLocaleString()} characters${updated ? ` · updated ${new Date(updated).toLocaleString()}` : ''}`;
-    drawHeadings();
-  } catch (e) {
-    state.textContent = e.status === 401 ? 'Sign in again to load it' : `Couldn't load: ${e.message}`;
+  drawState = () => {
+    save.disabled = !isKnowledgeDirty();
+    state.textContent = isKnowledgeDirty() ? 'Not saved yet' : `${text.length.toLocaleString()} characters, saved`;
+  };
+  main.append(heading(section.label, HELP, h('div', { class: 'acts' }, state, save)), headings, box);
+
+  if (!isKnowledgeDirty()) {
+    try {
+      const { text: loaded } = await privateApi('kb');
+      if (!box.isConnected) return; // another screen was opened meanwhile
+      text = savedText = loaded;
+    } catch (e) {
+      state.textContent = e.status === 401 ? 'Sign in again to load it' : `Couldn't load it: ${e.message}`;
+      return;
+    }
   }
+  box.disabled = false;
+  box.value = text;
+  drawState();
+  drawHeadings();
 }

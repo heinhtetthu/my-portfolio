@@ -10,24 +10,37 @@
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Urbanist:wght@600&display=swap"
     />
-    <link rel="stylesheet" href="admin.css" />
-    <link rel="stylesheet" href="scholarship.css" />
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/frame.css" />
+    <link rel="stylesheet" href="css/lists.css" />
+    <link rel="stylesheet" href="css/forms.css" />
+    <link rel="stylesheet" href="css/dashboard.css" />
+    <link rel="stylesheet" href="css/ask.css" />
+    <link rel="stylesheet" href="css/scholarship.css" />
+    <link rel="stylesheet" href="css/dialogs.css" />
+    <link rel="stylesheet" href="css/small-screens.css" />
+    <script>
+      // Runs before anything is drawn: someone who is signed in gets the empty frame, not a flash of the sign-in page.
+      if (localStorage.getItem('admTok') || sessionStorage.getItem('admTok'))
+        document.documentElement.dataset.opening = '';
+    </script>
     <script type="module" src="js/main.js"></script>
   </head>
   <body>
-    <div id="login" class="login" hidden>
+    <div id="login" class="login">
       <form id="loginF" class="card">
         <img src="/favicon-192.png?v=4" alt="" width="72" height="72" />
         <h1>Portfolio admin</h1>
         <p>
           Sign in with a GitHub access token that can edit <b id="repoName">heinhtetthu/my-portfolio</b>. Changes you
-          save go to GitHub, and the site updates by itself in about a minute.
+          publish go to GitHub, and the site updates by itself in about a minute.
         </p>
         <label
           >GitHub token<input id="tok" type="password" autocomplete="off" required placeholder="github_pat_..."
         /></label>
         <label class="check"><input id="remember" type="checkbox" checked /> Remember on this device</label>
-        <button type="submit" class="pri">Sign in</button>
+        <button type="submit" class="pri" id="loginBtn">Sign in</button
+        ><button type="button" class="soft" id="practise" hidden>Try it without signing in</button>
         <p class="err" id="loginErr" role="alert"></p>
         <details>
           <summary>How do I get a token?</summary>
@@ -52,19 +65,74 @@
       </form>
     </div>
     <div id="app" class="app" hidden>
+      <aside class="rail" aria-label="Sections">
+        <a class="brand" href="#/home"><img src="/favicon.svg?v=4" alt="" width="30" height="30" />Portfolio admin</a>
+        <nav id="nav"></nav>
+        <button type="button" id="out">Sign out</button>
+      </aside>
+      <button type="button" class="shade" id="shade" aria-label="Close the menu" tabindex="-1"></button>
       <header class="top">
-        <button type="button" class="menu" id="menu" aria-label="Sections">&#9776;</button>
-        <b class="brand">Portfolio admin</b>
-        <span class="state" id="state">All saved</span>
+        <button type="button" class="ib" id="menu" aria-label="Menu">
+          <svg class="ic" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16" /></svg>
+        </button>
+        <button type="button" class="find" id="find" aria-label="Search">
+          <svg class="ic" viewBox="0 0 24 24"><path d="M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM20 20l-4-4" /></svg
+          ><span>Search or jump to</span><kbd>&#8984; K</kbd>
+        </button>
+        <span class="practice" id="practiceNote" hidden>Practice mode. Nothing is saved to your site.</span>
         <div class="acts">
-          <button type="button" id="undo" class="ghost" disabled>Discard changes</button>
-          <button type="button" id="preview" class="ghost">Preview</button>
-          <button type="button" id="save" class="pri" disabled>Save and publish</button>
+          <span class="live" id="live" hidden><i class="dot run"></i>Updating the site</span>
+          <button type="button" class="ib" id="undo" aria-label="Undo" title="Undo" disabled>
+            <svg class="ic" viewBox="0 0 24 24"><path d="M8 5L4 9l4 4M4 9h10a6 6 0 0 1 0 12h-3" /></svg>
+          </button>
+          <button type="button" class="ib" id="redo" aria-label="Redo" title="Redo" disabled>
+            <svg class="ic" viewBox="0 0 24 24"><path d="M16 5l4 4-4 4M20 9H10a6 6 0 0 0 0 12h3" /></svg>
+          </button>
+          <button type="button" class="soft" id="previewButton" aria-pressed="true">
+            <svg class="ic" viewBox="0 0 24 24">
+              <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z" /></svg
+            ><span>Preview</span>
+          </button>
+          <button type="button" class="pri" id="publish" disabled>All published</button>
         </div>
       </header>
-      <nav class="side" id="side"></nav>
-      <main class="main" id="main"></main>
-      <div class="toast" id="toast" role="status"></div>
+      <div class="work" id="work">
+        <main class="main" id="main" data-scroll></main>
+        <div
+          class="split"
+          id="split"
+          role="separator"
+          aria-label="Resize the preview"
+          aria-orientation="vertical"
+          aria-valuemin="28"
+          aria-valuemax="70"
+          tabindex="0"
+        ></div>
+        <section class="pane" aria-label="Live preview">
+          <div class="pbar">
+            <select id="place" aria-label="Page to preview"></select>
+            <div class="seg small" id="device" role="group" aria-label="Screen size">
+              <button type="button" data-device="desktop">Desktop</button
+              ><button type="button" data-device="phone">Phone</button>
+            </div>
+            <button
+              type="button"
+              class="soft sm"
+              id="clickToEdit"
+              aria-pressed="true"
+              title="When this is on, clicking text on the page opens it in the editor"
+            >
+              Click to edit
+            </button>
+            <button type="button" class="soft sm" id="fullSize">Open full size</button>
+            <button type="button" class="ib" id="previewClose" aria-label="Close the preview">
+              <svg class="ic" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" /></svg>
+            </button>
+          </div>
+          <div class="stage" id="stage"></div>
+        </section>
+      </div>
     </div>
+    <div class="toast" id="toast" role="status"></div>
   </body>
 </html>

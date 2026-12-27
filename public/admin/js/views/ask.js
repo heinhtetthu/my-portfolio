@@ -4,11 +4,10 @@ import { privateApi } from '../api.js';
 import { MODES, TONES } from '../ask-options.js';
 import { FACE, icon } from '../icons.js';
 import { markdown } from '../markdown.js';
-import { heading, toast } from '../ui.js';
+import { button, heading, toast } from '../ui.js';
 import { scholarshipCount, scholarshipTask } from './scholarship.js';
 
-const HELP =
-  'Ask anything about you, or have it write for you. It answers from your knowledge base and your site, in your voice. Only you can use it.';
+const HELP = 'It answers from your knowledge base and your site, in your voice. Only you can use it.';
 /** The clone ends an answer with this when it lacks a fact, see _worker.js/ask-prompts.js. */
 const MISSING = /Missing from my notes:/i;
 const SENT_BACK = 12; // messages sent along so it can follow the conversation
@@ -27,7 +26,7 @@ let isBusy = false;
 let panel = null;
 
 const modeButton = ([key, { icon: name, name: label, help }]) =>
-  `<button type="button" data-key="${key}" aria-pressed="${key === mode}"><span>${icon(name, 'ic big')}</span><b>${label}</b><small>${help}</small></button>`;
+  `<button type="button" data-key="${key}" aria-pressed="${key === mode}" title="${help}">${icon(name)}${label}</button>`;
 const toneButton = ([key, label]) =>
   `<button type="button" data-key="${key}" aria-pressed="${key === tone}">${label}</button>`;
 const cloneBubble = (content, attributes = '') =>
@@ -129,14 +128,20 @@ async function teach(event) {
   try {
     await privateApi('kb', { method: 'POST', body: { add: fact } });
     $('#tq').value = '';
-    toast('Got it. Your clone knows that now.');
+    toast('Added to your knowledge base');
   } catch (e) {
-    toast(`Couldn't save that: ${esc(e.message)}`, 8000);
+    toast(`Couldn't save that: ${e.message}`, { duration: 8000 });
   }
 }
 
+function startNewChat() {
+  messages = [];
+  localStorage.removeItem('askHist');
+  drawMessages();
+}
+
 export function showAsk(main) {
-  main.innerHTML = `${heading('Ask Allen <span class="pill">your clone</span>', HELP, '<button type="button" class="ghost" id="askClr">New chat</button>')}
+  main.innerHTML = `
     <div class="modes">${Object.entries(MODES).map(modeButton).join('')}</div>
     <div class="tones">${icon('tone')}<span>Tone</span>${Object.entries(TONES).map(toneButton).join('')}</div>
     <div id="askPanel"></div>
@@ -151,6 +156,7 @@ export function showAsk(main) {
       <span>${icon('teach')}</span><input id="tq" placeholder="Teach your clone a new fact, e.g. I'm free to start in March 2027">
       <button type="submit">Add to knowledge</button>
     </form>`;
+  main.prepend(heading('Ask Allen', HELP, button('New chat', startNewChat, { class: 'soft', icon: 'plus' })));
   drawMessages();
   drawStarters();
 
@@ -172,12 +178,6 @@ export function showAsk(main) {
       press(toneButtons, button);
     };
   });
-  $('#askClr').onclick = () => {
-    messages = [];
-    localStorage.removeItem('askHist');
-    drawMessages();
-  };
-
   const box = $('#aq');
   box.onkeydown = (e) => {
     if (e.key !== 'Enter' || e.shiftKey) return;

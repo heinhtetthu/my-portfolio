@@ -30,6 +30,21 @@ const PATHS = {
   tech: 'M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.5-.5-.5-2.5z',
   teach: 'M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.5.4 1 1.2 1 2.1h5c0-.9.5-1.7 1-2.1A6 6 0 0 0 12 3z',
   tone: 'M3 12h3l3-7 4 14 3-7h5',
+  search: 'M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM20 20l-4-4',
+  undo: 'M8 5L4 9l4 4M4 9h10a6 6 0 0 1 0 12h-3',
+  redo: 'M16 5l4 4-4 4M20 9H10a6 6 0 0 0 0 12h3',
+  grip: 'M9 6h.01M15 6h.01M9 12h.01M15 12h.01M9 18h.01M15 18h.01',
+  trash: 'M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13',
+  back: 'M15 5l-7 7 7 7',
+  next: 'M9 5l7 7-7 7',
+  plus: 'M12 5v14M5 12h14',
+  close: 'M6 6l12 12M18 6L6 18',
+  history: 'M3 12a9 9 0 1 0 3-6.700L3 8M3 3v5h5M12 7v5l3 2',
+  upload: 'M12 16V4M7 9l5-5 5 5M4 20h16',
+  list: 'M4 6h16M4 12h16M4 18h16',
+  board: 'M4 4h4v16H4zM10 4h4v10h-4zM16 4h4v13h-4z',
+  eye: 'M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z',
+  copy: 'M9 9h11v11H9zM5 15H4V4h11v1',
 };
 
 export const icon = (name, className = 'ic') =>
