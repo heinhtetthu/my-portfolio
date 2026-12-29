@@ -29,7 +29,14 @@
 
         // Fetch this page's hero right away, instead of after everything else.
         const hero = backgrounds[slug]
-          ? ['country/index', 'country/hello', 'country/stage', 'country/draw', `country/scenes/${slug}`]
+          ? [
+              'country/index',
+              'country/hello',
+              'country/stage',
+              'country/draw',
+              `country/landmarks/${slug}`,
+              `country/scenes/${slug}`,
+            ]
           : ['globe/index', 'globe/land', 'globe/sphere'];
         for (const name of hero) {
           const link = document.createElement('link');

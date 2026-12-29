@@ -6,16 +6,30 @@ import {
   drawCentred,
   drawReflection,
   drawSky,
+  drawSprite,
   drawStars,
   fillCircle,
-  fillEllipse,
   fillShape,
   glow,
+  makeSprite,
   makeStars,
   randomWindows,
   rgb,
   strokeLine,
 } from '../draw.js';
+import {
+  ART_SCIENCE_BOX,
+  DOMES_BOX,
+  HOTEL_BOX,
+  ROOF,
+  TRUNK_BOX,
+  drawCanopy,
+  drawSkyway,
+  paintArtScience,
+  paintDomes,
+  paintHotel,
+  paintTrunk,
+} from '../landmarks/singapore.js';
 
 const SKY = [
   [0, '#070b1d'],
@@ -33,17 +47,17 @@ const FIREWORK_COLOURS = [
   [255, 200, 120],
   [120, 200, 255],
 ];
-// Supertrees: place across the canvas and height.
+// Supertrees, from the back to the front: place across a wide canvas, across a phone, and height.
 const TREES = [
-  [0.5, 120],
-  [0.535, 165],
-  [0.565, 135],
-  [0.6, 105],
-  [0.52, 90],
+  [0.826, 0.3, 118],
+  [0.945, 0.52, 112],
+  [0.853, 0.35, 168],
+  [0.917, 0.47, 150],
+  [0.885, 0.41, 196],
 ];
+const SKYWAY = [2, 3]; // the two trees that the walkway joins
 const WINDOWS = 60;
 const SHOW_SECONDS = 6; // how long lasers and fireworks go on after a tap
-const HOTEL_COLOUR = '#1b2142';
 
 /** A window's colour, from its random number. Below 0.45 it is dark, and a few are red. */
 function windowColour(value) {
@@ -52,10 +66,10 @@ function windowColour(value) {
 }
 
 export const scene = {
-  init({ W, H, isNarrow }) {
+  init({ W, H, dpr, isNarrow }) {
     this.horizon = H * (isNarrow ? 0.46 : 0.7);
     this.scale = Math.min(W / 1400, H / 820) * 1.05 + 0.2;
-    this.treeGlow ??= glow([255, 140, 220], 128);
+    this.treeGlow ??= glow([170, 140, 255], 128);
     this.offices = [];
     let x = -10;
     while (x < W * 0.5) {
@@ -67,11 +81,21 @@ export const scene = {
     this.stars = makeStars(90, W, this.horizon * 0.7);
     this.sparks ??= [];
     this.showUntil ??= 2.5;
-    this.trees = TREES.map(([place, height], i) => ({
-      x: W * (isNarrow ? place - 0.08 : place),
-      height: height * this.scale,
-      hue: i * 70,
-    }));
+    const isTablet = !isNarrow && W < 1000; // the text is wide there, so the hotel is a bit smaller
+    this.hotelX = W * (isNarrow ? 0.72 : isTablet ? 0.665 : 0.655);
+    this.hotelScale = this.scale * (isTablet ? 0.84 : 1);
+    this.hotel = makeSprite(HOTEL_BOX, this.hotelScale, dpr, paintHotel);
+    this.artScience = makeSprite(ART_SCIENCE_BOX, this.scale * 0.9, dpr, paintArtScience);
+    this.domes = makeSprite(DOMES_BOX, this.scale, dpr, paintDomes);
+    this.trees = TREES.map(([wide, narrow, height], i) => {
+      const size = (height / 100) * this.scale * (isNarrow ? 0.8 : 1);
+      return {
+        x: W * (isNarrow ? narrow : wide),
+        size,
+        hue: i * 24,
+        trunk: makeSprite(TRUNK_BOX, size, dpr, paintTrunk),
+      };
+    });
   },
 
   tap(stage) {
@@ -91,14 +115,16 @@ export const scene = {
   draw(ctx, stage, dt) {
     const { W, isNarrow, t } = stage;
     const isShowOn = t < this.showUntil;
-    const hotelX = W * (isNarrow ? 0.7 : 0.66);
+    const { horizon, scale: s, hotelX } = this;
     drawSky(ctx, stage, this.horizon, SKY);
     drawStars(ctx, this.stars, [255, 255, 255], (phase) => 0.25 + 0.35 * Math.sin(t + phase));
     if (isShowOn) this.drawLasers(ctx, stage, hotelX);
     for (const office of this.offices) this.drawOffice(ctx, office);
-    this.drawMarinaBaySands(ctx, hotelX);
-    this.drawFlyer(ctx, stage, W * (isNarrow ? 0.12 : 0.86));
-    for (const tree of this.trees) this.drawSupertree(ctx, stage, tree);
+    this.drawFlyer(ctx, stage, W * (isNarrow ? 0.12 : 0.88));
+    drawSprite(ctx, this.hotel, hotelX, horizon);
+    drawSprite(ctx, this.artScience, hotelX - 150 * s, horizon);
+    if (!isNarrow) drawSprite(ctx, this.domes, W * 0.9, horizon);
+    this.drawGardens(ctx, stage);
     if (isShowOn && Math.random() < dt * 0.9)
       this.addFirework(between(W * 0.1, W * 0.9), between(this.horizon * 0.15, this.horizon * 0.5));
     this.drawSparks(ctx, dt);
@@ -109,13 +135,13 @@ export const scene = {
   /** Lasers from the roof of Marina Bay Sands. */
   drawLasers(ctx, { W, t }, hotelX) {
     const s = this.scale;
-    const roof = this.horizon - 250 * s;
+    const roof = this.horizon - ROOF * this.hotelScale;
     ctx.save();
     ctx.globalCompositeOperation = 'lighter';
     ctx.lineWidth = 2;
     for (let i = 0; i < 6; i++) {
       const angle = -Math.PI / 2 + Math.sin(t * 1.3 + i) * 1.1;
-      const x = hotelX - 60 * s + i * 24 * s;
+      const x = hotelX - 75 * s + i * 30 * s;
       ctx.strokeStyle = rgb(LASER_COLOURS[i % LASER_COLOURS.length], 0.35);
       strokeLine(ctx, [
         [x, roof - 14 * s],
@@ -145,89 +171,64 @@ export const scene = {
       }
   },
 
-  /** Three towers with the SkyPark on top. */
-  drawMarinaBaySands(ctx, x) {
-    const { horizon, scale: s } = this;
-    const roof = horizon - 250 * s;
-    for (let i = 0; i < 3; i++) {
-      const left = x - 90 * s + i * 70 * s;
-      ctx.fillStyle = HOTEL_COLOUR;
-      fillShape(ctx, [
-        [left, horizon],
-        [left + 8 * s, roof],
-        [left + 34 * s, roof],
-        [left + 40 * s, horizon],
-      ]);
-      ctx.fillStyle = 'rgba(255,226,170,.55)';
-      for (let y = roof + 10 * s; y < horizon - 6; y += 8 * s) ctx.fillRect(left + 12 * s, y, 18 * s, 1.2 * s);
-    }
-    ctx.fillStyle = HOTEL_COLOUR;
-    ctx.beginPath();
-    ctx.moveTo(x - 104 * s, roof - 8 * s);
-    ctx.lineTo(x + 96 * s, roof - 8 * s);
-    ctx.quadraticCurveTo(x + 124 * s, roof - 6 * s, x + 130 * s, roof - 14 * s);
-    ctx.lineTo(x + 120 * s, roof + 2 * s);
-    ctx.lineTo(x - 104 * s, roof + 2 * s);
-    ctx.fill();
-  },
-
   /** The Singapore Flyer, turning, with a coloured light on each spoke. */
   drawFlyer(ctx, { t }, x) {
     const { horizon, scale: s } = this;
-    const spokes = 28;
-    const y = horizon - 140 * s;
-    const radius = 112 * s;
-    ctx.strokeStyle = '#5a6aa0';
-    ctx.lineWidth = 2 * s;
-    ctx.beginPath();
-    ctx.arc(x, y, radius, 0, TAU);
-    ctx.stroke();
-    ctx.lineWidth = 1;
-    for (let i = 0; i < spokes; i++) {
-      const angle = (i / spokes) * TAU + t * 0.06;
-      const end = [x + Math.cos(angle) * radius, y + Math.sin(angle) * radius];
-      strokeLine(ctx, [[x, y], end]);
-      ctx.fillStyle = `hsl(${(i * 13 + t * 40) % 360},80%,72%)`;
-      fillCircle(ctx, ...end, 3.2 * s);
-    }
-    ctx.lineWidth = 4 * s;
-    strokeLine(ctx, [
-      [x - 40 * s, horizon],
-      [x, y],
-      [x + 40 * s, horizon],
-    ]);
-  },
-
-  /** Supertrees glow, brighter near the pointer. */
-  drawSupertree(ctx, stage, { x, height, hue: baseHue }) {
-    const { horizon, scale: s } = this;
-    const near = stage.on ? clamp(1 - Math.abs(stage.px - x) / 160, 0, 1) : 0;
-    const hue = (baseHue + stage.t * 30) % 360;
-    const top = horizon - height;
-    ctx.fillStyle = '#232a50';
-    fillShape(ctx, [
-      [x - 5 * s, horizon],
-      [x - 3 * s, horizon - height * 0.6],
-      [x - 26 * s, top],
-      [x + 26 * s, top],
-      [x + 3 * s, horizon - height * 0.6],
-      [x + 5 * s, horizon],
-    ]);
-    ctx.save();
-    ctx.globalCompositeOperation = 'lighter';
-    ctx.strokeStyle = `hsla(${hue},90%,65%,${0.55 + near * 0.45})`;
-    ctx.lineWidth = 2;
-    for (let branch = -3; branch <= 3; branch++) {
-      const spread = branch * 8 * s;
+    const capsules = 28;
+    const y = horizon - 142 * s;
+    const radius = 96 * s;
+    ctx.strokeStyle = 'rgba(126,142,206,.35)';
+    ctx.lineWidth = 0.7;
+    for (let i = 0; i < capsules * 2; i++) {
+      const angle = (i / capsules) * Math.PI + t * 0.06;
       strokeLine(ctx, [
-        [x + spread * 0.2, horizon - height * 0.62],
-        [x + spread, top],
+        [x + Math.cos(angle + 0.5) * 5 * s, y + Math.sin(angle + 0.5) * 5 * s],
+        [x + Math.cos(angle) * radius, y + Math.sin(angle) * radius],
       ]);
     }
-    ctx.fillStyle = `hsla(${hue},90%,70%,${0.5 + near * 0.5})`;
-    fillEllipse(ctx, x, top, 27 * s, 5 * s);
-    if (near > 0) drawCentred(ctx, this.treeGlow, x, top, 120 * s);
-    ctx.restore();
+    for (const [ring, width, colour] of [
+      [radius, 2.2 * s, '#7583bd'],
+      [radius * 0.945, 1 * s, '#5a68a2'],
+    ]) {
+      ctx.strokeStyle = colour;
+      ctx.lineWidth = width;
+      ctx.beginPath();
+      ctx.arc(x, y, ring, 0, TAU);
+      ctx.stroke();
+    }
+    for (let i = 0; i < capsules; i++) {
+      const angle = (i / capsules) * TAU + t * 0.06;
+      ctx.fillStyle = `hsl(${220 + 60 * Math.sin(i * 0.45 + t)},85%,78%)`;
+      fillCircle(ctx, x + Math.cos(angle) * (radius + 3 * s), y + Math.sin(angle) * (radius + 3 * s), 2.4 * s);
+    }
+    ctx.strokeStyle = '#6673ac';
+    ctx.lineWidth = 3 * s;
+    strokeLine(ctx, [
+      [x - 34 * s, horizon],
+      [x, y],
+      [x + 34 * s, horizon],
+    ]);
+    ctx.fillStyle = '#aab6e6';
+    fillCircle(ctx, x, y, 5 * s);
+  },
+
+  /** Gardens by the Bay. The Supertrees change colour together, and glow more near the pointer. */
+  drawGardens(ctx, { t, on, px }) {
+    this.trees.forEach(({ x, size, hue, trunk }, i) => {
+      const near = on ? clamp(1 - Math.abs(px - x) / 160, 0, 1) : 0;
+      const colour = 248 + Math.sin(t * 0.35 + hue * 0.02) * 30 + hue * 0.15; // from blue to violet
+      ctx.save();
+      ctx.globalCompositeOperation = 'lighter';
+      ctx.globalAlpha = 0.3 + near * 0.6;
+      drawCentred(ctx, this.treeGlow, x, this.horizon - 88 * size, 120 * size);
+      ctx.restore();
+      drawSprite(ctx, trunk, x, this.horizon);
+      drawCanopy(ctx, x, this.horizon, size, colour, near);
+      if (i === SKYWAY[1]) {
+        const [from, to] = SKYWAY.map((tree) => this.trees[tree]);
+        drawSkyway(ctx, from.x, to.x, this.horizon - 62 * from.size, this.scale);
+      }
+    });
   },
 
   drawSparks(ctx, dt) {
@@ -249,20 +250,26 @@ export const scene = {
     ctx.restore();
   },
 
-  /** The hotel's lights on the water. */
+  /** The hotel's lights on the water: short streaks that fade towards you. */
   drawRipples(ctx, { H, t }, hotelX) {
     const { horizon, scale: s } = this;
-    const count = 14;
-    ctx.strokeStyle = 'rgba(255,220,180,.25)';
-    ctx.lineWidth = 4 * s;
+    const count = 34;
+    ctx.save();
+    ctx.globalCompositeOperation = 'lighter';
+    ctx.lineCap = 'round';
     for (let i = 0; i < count; i++) {
-      const y = horizon + 10 + (i * (H - horizon)) / count;
-      const halfWidth = between(20, 90);
-      const x = hotelX + Math.sin(t + i) * 20;
+      const part = i / count;
+      const tower = (i % 3) - 1;
+      const y = horizon + 6 + part ** 1.3 * (H - horizon) * 0.8;
+      const x = hotelX + tower * 95 * s + Math.sin(i * 7.3) * 26 * s + Math.sin(t * 0.9 + i) * 5 * s;
+      const halfWidth = (6 + part * 20) * s * (0.7 + 0.3 * Math.sin(t * 1.6 + i * 2));
+      ctx.strokeStyle = `rgba(255,214,160,${0.3 * (1 - part) ** 1.4})`;
+      ctx.lineWidth = (1 + part * 1.4) * s;
       strokeLine(ctx, [
         [x - halfWidth, y],
         [x + halfWidth, y],
       ]);
     }
+    ctx.restore();
   },
 };

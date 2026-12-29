@@ -6,31 +6,47 @@ import {
   drawCentred,
   drawReflection,
   drawSky,
+  drawSprite,
   drawStars,
   fillCircle,
   fillEllipse,
-  fillShape,
   glow,
+  makeSprite,
   makeStars,
 } from '../draw.js';
+import {
+  BANK_HEIGHT,
+  CHEDI_BOX,
+  HALL_BOX,
+  WAT_ARUN_BOX,
+  paintBank,
+  paintChedi,
+  paintHall,
+  paintWatArun,
+} from '../landmarks/thailand.js';
 
 const SKY = [
   [0, '#0e0a26'],
   [0.6, '#3d1638'],
   [1, '#b0563a'],
 ];
-const SILHOUETTE = '#1e0d1e';
-const RIM_LIGHT = 'rgba(240,180,90,.55)';
-const PRANG_STEPS = 9;
 const MAX_LANTERNS = 90;
 
 /** size: 1 is close, 0.35 is far away. Far lanterns are smaller and rise slower. */
 const makeLantern = (x, y, size) => ({ x, y, size, phase: between(0, TAU), speed: between(14, 30) });
 
 export const scene = {
-  init({ W, H, isNarrow }) {
+  init({ W, H, dpr, isNarrow }) {
     this.horizon = H * (isNarrow ? 0.48 : 0.7);
     this.scale = Math.min(W / 1400, H / 820) * 1.05 + 0.2;
+    const s = this.scale;
+    // from the back to the front
+    this.landmarks = [
+      { x: W * (isNarrow ? 0.88 : 0.94), sprite: makeSprite(CHEDI_BOX, s * (isNarrow ? 0.72 : 0.8), dpr, paintChedi) },
+      { x: W * (isNarrow ? 0.17 : 0.862), sprite: makeSprite(HALL_BOX, s * (isNarrow ? 0.8 : 0.78), dpr, paintHall) },
+      { x: W * (isNarrow ? 0.56 : 0.665), sprite: makeSprite(WAT_ARUN_BOX, s, dpr, paintWatArun) },
+    ];
+    this.bank = makeSprite([0, W / s, BANK_HEIGHT], s, dpr, (ctx) => paintBank(ctx, W / s));
     this.moonGlow ??= glow([255, 230, 190], 200);
     this.flameGlow ??= glow([255, 190, 90], 128);
     this.lanterns ??= Array.from({ length: isNarrow ? 10 : 18 }, () =>
@@ -56,10 +72,8 @@ export const scene = {
     drawSky(ctx, stage, horizon, SKY, 4);
     drawStars(ctx, this.stars, [255, 240, 220], (phase) => 0.3 + 0.3 * Math.sin(t * 1.2 + phase));
     this.drawMoon(ctx, W * 0.2, H * 0.18);
-    this.drawTemple(ctx, W * (isNarrow ? 0.62 : 0.68));
-    this.drawHall(ctx, W * (isNarrow ? 0.16 : 0.3));
-    ctx.fillStyle = '#160a17'; // river bank
-    ctx.fillRect(0, horizon - 6, W, 10);
+    for (const { x, sprite } of this.landmarks) drawSprite(ctx, sprite, x, horizon - 2);
+    drawSprite(ctx, this.bank, 0, horizon + 2);
     drawReflection(ctx, stage, horizon, 0.4, 'rgba(30,10,30,.4)');
     for (const krathong of this.krathongs) {
       krathong.x += krathong.speed * dt;
@@ -75,73 +89,6 @@ export const scene = {
     drawCentred(ctx, this.moonGlow, x, y, 180 * this.scale);
     ctx.fillStyle = '#fff1d8';
     fillCircle(ctx, x, y, 26 * this.scale);
-  },
-
-  /** Three towers in the style of Wat Arun. */
-  drawTemple(ctx, x) {
-    const s = this.scale;
-    this.drawPrang(ctx, x - 150 * s, 190 * s, 34 * s);
-    this.drawPrang(ctx, x + 150 * s, 190 * s, 34 * s);
-    this.drawPrang(ctx, x, 330 * s, 62 * s);
-  },
-
-  drawPrang(ctx, x, height, halfWidth) {
-    const ground = this.horizon;
-    // each step of the outline: how far from the middle, and how high
-    const steps = Array.from({ length: PRANG_STEPS + 1 }, (_, i) => {
-      const part = i / PRANG_STEPS;
-      return {
-        out: halfWidth * (1 - part * 0.82) * (1 + 0.06 * Math.sin(i * 1.7)),
-        y: ground - height * part * 0.86,
-      };
-    });
-    const stepHeight = height * 0.04;
-    ctx.beginPath();
-    ctx.moveTo(x - halfWidth, ground);
-    for (const { out, y } of steps) {
-      ctx.lineTo(x - out, y);
-      ctx.lineTo(x - out * 0.9, y - stepHeight);
-    }
-    ctx.quadraticCurveTo(x - halfWidth * 0.14, ground - height * 0.98, x, ground - height);
-    ctx.quadraticCurveTo(x + halfWidth * 0.14, ground - height * 0.98, x + halfWidth * 0.18, ground - height * 0.9);
-    for (const { out, y } of steps.toReversed()) {
-      ctx.lineTo(x + out * 0.9, y - stepHeight);
-      ctx.lineTo(x + out, y);
-    }
-    ctx.closePath();
-    ctx.fillStyle = SILHOUETTE;
-    ctx.fill();
-    ctx.strokeStyle = RIM_LIGHT;
-    ctx.lineWidth = 1.2;
-    ctx.stroke();
-    ctx.fillRect(x - this.scale, ground - height * 1.12, 2 * this.scale, height * 0.14);
-  },
-
-  /** A temple hall with a three-tiered roof and curled roof ends. */
-  drawHall(ctx, x) {
-    const { horizon, scale: s } = this;
-    const roofWidth = 120 * s;
-    ctx.fillStyle = SILHOUETTE;
-    ctx.strokeStyle = RIM_LIGHT;
-    ctx.lineWidth = 1.5;
-    for (let tier = 0; tier < 3; tier++) {
-      const y = horizon - 40 * s - tier * 34 * s;
-      const halfWidth = roofWidth - tier * 30 * s;
-      fillShape(ctx, [
-        [x - halfWidth, y + 30 * s],
-        [x, y - 24 * s],
-        [x + halfWidth, y + 30 * s],
-      ]);
-      ctx.beginPath();
-      for (const side of [1, -1]) {
-        const end = x + side * halfWidth;
-        ctx.moveTo(end, y + 30 * s);
-        ctx.quadraticCurveTo(end + side * 10 * s, y + 28 * s, end + side * 12 * s, y + 14 * s);
-      }
-      ctx.stroke();
-    }
-    ctx.fillRect(x - roofWidth * 0.8, horizon - 40 * s, roofWidth * 1.6, 44 * s);
-    ctx.fillRect(x - 1, horizon - 150 * s, 2, 50 * s);
   },
 
   /** A floating basket with flowers and a candle. */

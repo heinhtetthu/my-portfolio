@@ -5,48 +5,45 @@ import {
   clamp,
   drawCentred,
   drawSky,
+  drawSprite,
   drawStars,
   fillCircle,
   fillEllipse,
   fillShape,
   glow,
+  makeSprite,
   makeStars,
   mix,
-  randomWindows,
   rgb,
   strokeLine,
 } from '../draw.js';
+import {
+  BURJ_AL_ARAB_BOX,
+  BURJ_KHALIFA_BOX,
+  CAYAN_BOX,
+  EMIRATES_TOWERS_BOX,
+  MUSEUM_BOX,
+  TIMES,
+  paintBurjAlArab,
+  paintBurjKhalifa,
+  paintCayanTower,
+  paintCity,
+  paintEmiratesTowers,
+  paintMuseumOfTheFuture,
+} from '../landmarks/dubai.js';
 
 // The sky goes from day to sunset to night while the sun moves from 0 to 1.
 const SUNSET = 0.6;
 const SKY_TOP = { day: [96, 150, 200], sunset: [58, 70, 118], night: [8, 12, 32] };
 const SKY_LOW = { day: [236, 214, 180], sunset: [248, 168, 96], night: [44, 36, 66] };
 
-// Burj Khalifa's outline from the left foot over the top to the right foot: [x from the middle, part of its height].
-const BURJ_KHALIFA = [
-  [-46, 0],
-  [-40, 0.22],
-  [-32, 0.22],
-  [-30, 0.42],
-  [-22, 0.42],
-  [-20, 0.6],
-  [-13, 0.6],
-  [-11, 0.75],
-  [-6, 0.75],
-  [-4, 0.88],
-  [-1.5, 0.88],
-  [0, 1],
-  [1.5, 0.88],
-  [4, 0.88],
-  [6, 0.78],
-  [11, 0.78],
-  [13, 0.64],
-  [20, 0.64],
-  [22, 0.48],
-  [30, 0.48],
-  [32, 0.3],
-  [40, 0.3],
-  [46, 0],
+// Where each landmark stands across the canvas, and its size. From the back to the front.
+const LANDMARKS = [
+  { box: EMIRATES_TOWERS_BOX, paint: paintEmiratesTowers, size: 0.6, wide: 0.628, narrow: 0.36 },
+  { box: CAYAN_BOX, paint: paintCayanTower, size: 0.62, wide: 0.8, narrow: 0.74 },
+  { box: BURJ_KHALIFA_BOX, paint: paintBurjKhalifa, size: 0, wide: 0.708, narrow: 0.55 }, // as tall as the sky allows
+  { box: MUSEUM_BOX, paint: paintMuseumOfTheFuture, size: 0.86, wide: 0.55, narrow: 0.17 },
+  { box: BURJ_AL_ARAB_BOX, paint: paintBurjAlArab, size: 0.66, wide: 0.888, narrow: 0.86 },
 ];
 
 // From far to near. `base` is where a dune starts, from the horizon (0) to the bottom (1).
@@ -56,14 +53,13 @@ const DUNES = [
   { colour: [178, 112, 70], base: 0.7, lift: 0, height: 34, wave: 0.0026, ripple: 0.006, parallax: 46 },
 ];
 const CAMEL_DUNE = 1;
-const WINDOWS = 40;
 
 function skyColour({ day, sunset, night }, sun) {
   return sun < SUNSET ? mix(day, sunset, sun / SUNSET) : mix(sunset, night, (sun - SUNSET) / 0.4);
 }
 
 export const scene = {
-  init({ W, H, isNarrow }) {
+  init({ W, H, dpr, isNarrow }) {
     this.horizon = H * (isNarrow ? 0.5 : 0.62);
     this.scale = Math.min(W / 1400, H / 820) * 1.05 + 0.25;
     this.sun ??= 0.42; // 0 is morning, 1 is night
@@ -76,16 +72,27 @@ export const scene = {
       size: between(0.6, 1.8),
     }));
     this.stars = makeStars(120, W, this.horizon * 0.9, 1.4);
-    this.towers = [];
-    let x = W * (isNarrow ? 0.25 : 0.5);
-    while (x < W * 1.02) {
-      const width = between(22, 46) * this.scale;
-      const height = between(60, 190) * this.scale;
-      this.towers.push({ x, width, height, windows: randomWindows(WINDOWS) });
-      x += width + between(4, 14) * this.scale;
-    }
+    this.buildSkyline({ W, dpr, isNarrow });
     const firstCamel = W * (isNarrow ? 0.5 : 0.62);
     this.camels = [0, 1, 2].map((i) => ({ x: firstCamel - i * 60 * this.scale, phase: i * 1.3 }));
+  },
+
+  /** Paint every building for day, sunset and night. */
+  buildSkyline({ W, dpr, isNarrow }) {
+    const { scale: s, horizon } = this;
+    const burjScale = Math.min(horizon * 0.86, 560 * s) / 1000;
+    const paintAll = (box, scale, paint) =>
+      Object.values(TIMES).map((time) => makeSprite(box, scale, dpr, (ctx) => paint(ctx, time)));
+    const cityLeft = W * (isNarrow ? 0 : 0.51);
+    const cityWidth = (W - cityLeft) / s;
+    this.buildings = [
+      { x: cityLeft, pictures: paintAll([0, cityWidth, 230], s, (ctx, time) => paintCity(ctx, time, cityWidth)) },
+      ...LANDMARKS.map(({ box, paint, size, wide, narrow }) => ({
+        x: W * (isNarrow ? narrow : wide),
+        pictures: paintAll(box, size * s || burjScale, paint),
+      })),
+    ];
+    this.beacon = { x: W * (isNarrow ? 0.55 : 0.708), y: horizon - 1000 * burjScale };
   },
 
   drag(stage) {
@@ -130,67 +137,27 @@ export const scene = {
     ctx.setLineDash([]);
   },
 
-  drawSkyline(ctx, stage, night) {
-    const { W, isNarrow } = stage;
-    const dayColour = mix([150, 130, 130], [96, 70, 80], clamp(this.sun / SUNSET, 0, 1));
-    const silhouette = rgb(mix(dayColour, [18, 18, 38], night));
-    for (const tower of this.towers) this.drawTower(ctx, tower, silhouette, night);
-    ctx.fillStyle = silhouette;
-    this.drawBurjKhalifa(ctx, stage, W * (isNarrow ? 0.55 : 0.7), night);
-    ctx.fillStyle = silhouette;
-    this.drawBurjAlArab(ctx, W * 0.88);
-    this.drawMuseumOfTheFuture(ctx, W * (isNarrow ? 0.32 : 0.56));
-  },
-
-  drawTower(ctx, { x, width, height, windows }, silhouette, night) {
-    const { horizon, scale: s } = this;
-    ctx.fillStyle = silhouette;
-    ctx.fillRect(x, horizon - height, width, height + 20);
-    if (night <= 0.05) return;
-    ctx.fillStyle = `rgba(255,214,140,${night * 0.85})`;
-    let i = 0;
-    for (let rowY = horizon - height + 8 * s; rowY < horizon - 6; rowY += 11 * s)
-      for (let columnX = x + 5 * s; columnX < x + width - 6 * s; columnX += 9 * s)
-        if (windows[i++ % WINDOWS] > 0.55) ctx.fillRect(columnX, rowY, 3 * s, 4 * s);
-  },
-
-  drawBurjKhalifa(ctx, { t }, x, night) {
-    const { horizon, scale: s } = this;
-    const height = Math.min(horizon * 0.86, 560 * s);
-    fillShape(ctx, [
-      [x - 46 * s, horizon + 20],
-      ...BURJ_KHALIFA.map(([dx, part]) => [x + dx * s, horizon - height * part]),
-      [x + 46 * s, horizon + 20],
-    ]);
-    if (night <= 0.05) return;
-    ctx.fillStyle = `rgba(255,240,210,${night})`;
-    for (let part = 0.05; part < 0.86; part += 0.035) ctx.fillRect(x - 2 * s, horizon - height * part, 4 * s, 1.6 * s);
-    const isBlinking = Math.sin(t * 4) > 0.2;
-    ctx.fillStyle = `rgba(255,80,80,${isBlinking ? night : 0})`;
-    fillCircle(ctx, x, horizon - height - 2, 2.5);
-  },
-
-  drawBurjAlArab(ctx, x) {
-    const { horizon, scale: s } = this;
-    ctx.beginPath();
-    ctx.moveTo(x - 30 * s, horizon + 10);
-    ctx.lineTo(x - 30 * s, horizon - 210 * s);
-    ctx.quadraticCurveTo(x + 40 * s, horizon - 150 * s, x + 44 * s, horizon + 10);
-    ctx.fill();
-    ctx.fillRect(x - 36 * s, horizon - 232 * s, 4 * s, 240 * s);
-  },
-
-  /** A ring standing on its side. */
-  drawMuseumOfTheFuture(ctx, x) {
-    const s = this.scale;
-    ctx.save();
-    ctx.translate(x, this.horizon - 44 * s);
-    ctx.scale(1, 0.8);
-    ctx.beginPath();
-    ctx.ellipse(0, 0, 46 * s, 40 * s, 0, 0, TAU);
-    ctx.ellipse(-4 * s, 0, 26 * s, 20 * s, 0, 0, TAU, true);
-    ctx.fill('evenodd');
-    ctx.restore();
+  /** Fade from the day pictures to sunset, and from sunset to night. */
+  drawSkyline(ctx, { t }, night) {
+    const ground = this.horizon + 14; // behind the first dune
+    const sunset = clamp((this.sun - 0.2) / (SUNSET - 0.2), 0, 1);
+    for (const { x, pictures } of this.buildings) {
+      const [byDay, atSunset, byNight] = pictures;
+      if (sunset < 1) drawSprite(ctx, byDay, x, ground);
+      if (sunset > 0 && night < 1) {
+        ctx.globalAlpha = sunset;
+        drawSprite(ctx, atSunset, x, ground);
+      }
+      if (night > 0) {
+        ctx.globalAlpha = night;
+        drawSprite(ctx, byNight, x, ground);
+      }
+      ctx.globalAlpha = 1;
+    }
+    if (night > 0.05 && Math.sin(t * 4) > 0.2) {
+      ctx.fillStyle = `rgba(255,80,80,${night})`;
+      fillCircle(ctx, this.beacon.x, this.beacon.y + 14, 2.5);
+    }
   },
 
   /** How high up the canvas dune `i` is at x. */
