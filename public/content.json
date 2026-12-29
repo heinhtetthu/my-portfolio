@@ -162,19 +162,19 @@
     "proof": "OCNA Wireless certificate, office move project"
    },
    {
-    "name": "Omada wireless design",
+    "name": "Omada Wi-Fi",
     "group": "net",
-    "level": 1,
-    "match": "omada|tp-?link|ocna|ssid|\\bpoe\\b|roaming|mesh|wireless design|site survey",
-    "how": "Newly certified: picking access points, planning channels and coverage, SSIDs and VLANs, PoE, mesh, roaming and guest portals.",
-    "proof": "OCNA Wireless certificate, Dec 2026"
+    "level": 2,
+    "match": "omada|tp-?link|ocna|ssid|\\bpoe\\b|vlan|roaming|mesh|captive|guest portal|portal auth|rate limit|wireless design|site survey",
+    "how": "I've used Omada at work since our office move, and I'm certified in it: VLANs, rate limits, portal logins, Wi-Fi standards and roaming.",
+    "proof": "OCNA Wireless certificate, office move project"
    },
    {
     "name": "Routers and switches",
     "group": "net",
     "level": 2,
-    "match": "router|switch|cisco|firewall|network device",
-    "how": "Basic setup and troubleshooting. Advanced firewall work I'm still learning.",
+    "match": "router|switch|cisco|mikrotik|engenius|zyxel|firewall|network device",
+    "how": "I work with MikroTik, Cisco, EnGenius and Zyxel gear: basic setup and troubleshooting. Advanced firewall work I'm still learning.",
     "proof": "Office move project"
    },
    {
@@ -544,7 +544,7 @@
     "years": "2025 to 2026",
     "title": "BSc Information Technology (Top-Up)",
     "school": "European International University, Paris",
-    "note": "All projects submitted. Waiting for the degree to be awarded.",
+    "note": "Built on my hands-on IT experience.",
     "icon": "cap"
    }
   ]
@@ -1269,15 +1269,15 @@
    },
    {
     "match": "ocna|omada|tp-?link|wireless (cert|exam)|wi-?fi cert",
-    "answer": "Yes, I'm an Omada Certified Network Administrator (OCNA) in Wireless. I passed TP-Link's exam in December 2026, and it's valid to December 2029. It covers choosing access points, planning channels and coverage, SSIDs and VLANs, PoE, mesh, roaming, guest portals and Wi-Fi troubleshooting. It's a new certificate, and it builds on the office Wi-Fi work I already do.",
+    "answer": "Yes, I'm an Omada Certified Network Administrator (OCNA) in Wireless. I passed TP-Link's exam in December 2026, and it's valid to December 2029. It covers choosing access points, planning channels and coverage, SSIDs and VLANs, PoE, mesh, roaming, guest portals and Wi-Fi troubleshooting. The certificate is new, but the gear isn't: I've used Omada at work since our office move.",
     "followups": [
      "Can you set up an office network?",
      "What certificates do you have?"
     ]
    },
    {
-    "match": "network|wi-?fi|wifi|lan|wan|dns|dhcp|tcp|vpn|router|switch|cabl|firewall|access point|internet",
-    "answer": "Yes. I handle TCP/IP, DNS, DHCP, LAN and Wi-Fi, VPNs and basic router and switch setup, and I directed the cabling and access points for our 3-floor office. When lightning took out five access points at our smart office, I had the Wi-Fi back within 1.5 working days. I'm also OCNA Wireless certified. For advanced firewall work I'd be honest that I'm at a basic level.",
+    "match": "network|wi-?fi|wifi|mikrotik|engenius|zyxel|vlan|lan|wan|dns|dhcp|tcp|vpn|router|switch|cabl|firewall|access point|internet",
+    "answer": "Yes. I handle TCP/IP, DNS, DHCP, LAN and Wi-Fi, VPNs, VLANs and basic router and switch setup. I've worked with Omada, MikroTik, Cisco, EnGenius and Zyxel gear, and I directed the cabling and access points for our 3-floor office. When lightning took out five access points at our smart office, I had the Wi-Fi back within 1.5 working days. I'm also OCNA Wireless certified. For advanced firewall work I'd be honest that I'm at a basic level.",
     "followups": [
      "Tell me about the office move",
      "Do you have a Cisco certificate?"
@@ -1285,7 +1285,7 @@
    },
    {
     "match": "cisco|ccna|ccnp|comptia|a\\+|network\\+|security\\+",
-    "answer": "Not yet. I do have a wireless one from TP-Link, the Omada Certified Network Administrator (OCNA) Wireless, plus the Google IT Support certificate and real work on office networks. A CCNA or CompTIA certificate is on my list.",
+    "answer": "Not yet, though I do work with Cisco switches. I do have a wireless one from TP-Link, the Omada Certified Network Administrator (OCNA) Wireless, plus the Google IT Support certificate and real work on office networks. A CCNA or CompTIA certificate is on my list.",
     "followups": [
      "What certificates do you have?"
     ]
@@ -1514,7 +1514,7 @@
    },
    {
     "match": "degree|study|educat|universit|college|bsc|bachelor|diploma|school",
-    "answer": "I've finished the work for my BSc in Information Technology (top-up) at European International University, Paris. All my projects are in, and I'm waiting for the degree to be awarded. Before that I earned a Level 4 Diploma in Business Computing from NCC Education, UK and studied mechanical engineering at Yangon Technological University, until COVID-19 and the political crisis stopped it.",
+    "answer": "I studied a BSc in Information Technology (top-up) at European International University, Paris, from 2025 to 2026. Before that I earned a Level 4 Diploma in Business Computing from NCC Education, UK and studied mechanical engineering at Yangon Technological University, until COVID-19 and the political crisis stopped it.",
     "followups": [
      "What certificates do you have?"
     ]
