@@ -173,8 +173,8 @@
     "name": "Routers and switches",
     "group": "net",
     "level": 2,
-    "match": "router|switch|cisco|mikrotik|engenius|zyxel|firewall|network device",
-    "how": "I work with MikroTik, Cisco, EnGenius and Zyxel gear: basic setup and troubleshooting. Advanced firewall work I'm still learning.",
+    "match": "router|switch|cisco|mikrotik|engenius|firewall|network device",
+    "how": "I work with MikroTik, Cisco and EnGenius gear: basic setup and troubleshooting. Advanced firewall work I'm still learning.",
     "proof": "Office move project"
    },
    {
@@ -1276,8 +1276,8 @@
     ]
    },
    {
-    "match": "network|wi-?fi|wifi|mikrotik|engenius|zyxel|vlan|lan|wan|dns|dhcp|tcp|vpn|router|switch|cabl|firewall|access point|internet",
-    "answer": "Yes. I handle TCP/IP, DNS, DHCP, LAN and Wi-Fi, VPNs, VLANs and basic router and switch setup. I've worked with Omada, MikroTik, Cisco, EnGenius and Zyxel gear, and I directed the cabling and access points for our 3-floor office. When lightning took out five access points at our smart office, I had the Wi-Fi back within 1.5 working days. I'm also OCNA Wireless certified. For advanced firewall work I'd be honest that I'm at a basic level.",
+    "match": "network|wi-?fi|wifi|mikrotik|engenius|vlan|lan|wan|dns|dhcp|tcp|vpn|router|switch|cabl|firewall|access point|internet",
+    "answer": "Yes. I handle TCP/IP, DNS, DHCP, LAN and Wi-Fi, VPNs, VLANs and basic router and switch setup. I've worked with Omada, MikroTik, Cisco and EnGenius gear, and I directed the cabling and access points for our 3-floor office. When lightning took out five access points at our smart office, I had the Wi-Fi back within 1.5 working days. I'm also OCNA Wireless certified. For advanced firewall work I'd be honest that I'm at a basic level.",
     "followups": [
      "Tell me about the office move",
      "Do you have a Cisco certificate?"
