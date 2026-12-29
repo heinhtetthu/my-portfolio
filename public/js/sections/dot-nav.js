@@ -1,4 +1,5 @@
-// The dot menu on the right: one dot per section. The current one stretches, and hover or focus shows its name.
+// The dot menu on the right: one dot per section. The current one stretches. Pointing at a dot shows its name,
+// and a tap or click shows it for a moment. Scrolling never does.
 import { $, $$, el, esc, scrollBehavior } from '../core/dom.js';
 
 const NAMES = {
@@ -12,6 +13,7 @@ const NAMES = {
   certificates: 'Certificates',
   contact: 'Contact',
 };
+const NAME_TIME = 1800; // milliseconds
 const nameOf = (section) => NAMES[section.id] || $('h2', section)?.textContent || section.id;
 
 /** The section that fills most of the upper part of the screen. */
@@ -37,6 +39,11 @@ export function initDotNav() {
   const links = $$('a', nav);
   let current = '';
   let timer;
+  const showName = (link) => {
+    links.forEach((other) => other.classList.toggle('peek', other === link));
+    clearTimeout(timer);
+    timer = setTimeout(() => link.classList.remove('peek'), NAME_TIME);
+  };
   const mark = ({ id }) => {
     if (id === current) return;
     current = id;
@@ -46,15 +53,12 @@ export function initDotNav() {
       if (on) link.setAttribute('aria-current', 'true');
       else link.removeAttribute('aria-current');
     }
-    // show the name for a moment
-    nav.classList.add('peek');
-    clearTimeout(timer);
-    timer = setTimeout(() => nav.classList.remove('peek'), 1400);
   };
 
   for (const link of links)
     link.onclick = (e) => {
       e.preventDefault();
+      showName(link);
       const { id } = link.dataset;
       document.getElementById(id).scrollIntoView({ behavior: scrollBehavior });
       history.replaceState(null, '', id === 'top' ? location.pathname : `#${id}`);

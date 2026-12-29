@@ -9,6 +9,7 @@ import { makePicker } from './written-answers.js';
 const GREETING = "Tap it to ask, or type your own. If I haven't done something, I'll say so.";
 const OPEN_KEY = 'askMeOpen';
 const FALLBACK_HOOKS = ['do this'];
+const SHOWN = 3; // sample questions with their own button. Surprise me also picks from the others
 
 /** Adds the button and its panel. Returns ask(question), which opens the chat, so other sections can use it. */
 export function initChat({ site, place, isPreview }) {
@@ -33,7 +34,7 @@ export function initChat({ site, place, isPreview }) {
     { className: 'am-intro' },
     hook.node,
     el('p', { textContent: GREETING }),
-    el('div', { className: 'am-ideas' }, surprise, ...suggestions.map(askButton)),
+    el('div', { className: 'am-ideas' }, ...suggestions.slice(0, SHOWN).map(askButton), surprise),
   );
 
   intro.setAttribute('aria-live', 'off'); // the typing would be read out letter by letter

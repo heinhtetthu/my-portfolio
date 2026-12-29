@@ -326,7 +326,7 @@ html.culture .facts .in > div:hover {
 @media (max-width: 760px) {
   .hero .ctl {
     bottom: 20px;
-    max-width: calc(100% - 190px); /* beside Ask Me */
+    max-width: calc(100% - 114px); /* beside Ask Me */
     min-height: 52px;
     border-radius: 26px;
     line-height: 1.25;

@@ -67,6 +67,7 @@ html[data-theme='thailand'] h3 {
   & .hero h1 {
     margin: 0;
     line-height: 0.98;
+    white-space: nowrap; /* the name stays on one line */
     color: #fff;
   }
   & .hero .copy p {
@@ -84,7 +85,7 @@ html[data-theme='dubai'] .hero {
   padding-bottom: clamp(90px, 13vh, 130px);
 }
 html[data-theme='dubai'] .hero h1 {
-  font-size: clamp(60px, 8.6vw, 132px);
+  font-size: clamp(56px, 7vw, 116px);
 }
 html[data-theme='dubai'] .hero .scrim {
   background: linear-gradient(to top, #1d120cd0, #1d120c55 40%, transparent 70%);
@@ -114,7 +115,7 @@ html[data-theme='malaysia'] .hero .copy {
   align-items: center;
 }
 html[data-theme='malaysia'] .hero h1 {
-  font-size: clamp(52px, 7.4vw, 112px);
+  font-size: clamp(52px, 6.4vw, 102px);
 }
 html[data-theme='malaysia'] .hero .greet {
   justify-content: center;
@@ -127,7 +128,7 @@ html[data-theme='thailand'] .hero {
   padding-bottom: clamp(90px, 13vh, 130px);
 }
 html[data-theme='thailand'] .hero h1 {
-  font-size: clamp(54px, 7.2vw, 110px);
+  font-size: clamp(52px, 6.6vw, 104px);
 }
 html[data-theme='thailand'] .hero .scrim {
   background:
@@ -222,7 +223,7 @@ html[data-theme='singapore'] .flow li.ok::before {
       background: linear-gradient(to top, #0a0a14e6, #0a0a14a0 45%, transparent 72%);
     }
     & .hero h1 {
-      font-size: clamp(46px, 13vw, 64px);
+      font-size: clamp(36px, 13vw, 64px);
     }
   }
 }

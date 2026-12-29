@@ -503,7 +503,12 @@ export const SECTIONS = {
         type: 'lines',
         hint: 'The opening line types these one by one, and a tap asks it. No question mark needed',
       },
-      { key: 'suggestions', label: 'Question buttons', type: 'lines' },
+      {
+        key: 'suggestions',
+        label: 'Question buttons',
+        type: 'lines',
+        hint: 'The first three get a button. "Surprise me" picks from all of them',
+      },
       {
         key: 'openers',
         label: 'Ways to say yes',

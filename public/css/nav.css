@@ -102,11 +102,17 @@ nav i {
     opacity 0.2s,
     transform 0.2s;
 }
-.dotnav a:hover span,
 .dotnav a:focus-visible span,
-.dotnav.peek a.on span {
+.dotnav a.peek span {
   opacity: 1;
   transform: none;
+}
+/* not on touch screens, where a tapped dot would keep its name showing */
+@media (hover: hover) {
+  .dotnav a:hover span {
+    opacity: 1;
+    transform: none;
+  }
 }
 .dotnav a:focus-visible {
   outline: 2px solid var(--mint);
