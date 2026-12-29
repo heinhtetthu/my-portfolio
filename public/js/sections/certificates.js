@@ -157,7 +157,7 @@ function initDeck(certs) {
     $('.cempty', deck)?.remove();
     if (!shown) {
       const textContent = filter.text
-        ? `No certificate for "${filter.text}" yet. Ask me about it in the chat above and I'll tell you honestly.`
+        ? `No certificate for "${filter.text}" yet. Tap Ask Me and I'll tell you honestly.`
         : 'Nothing here for that mix. Try another year or topic.';
       deck.append(el('p', { id: 'cempty', className: 'cempty', textContent }));
     }

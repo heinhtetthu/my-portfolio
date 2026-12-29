@@ -1,65 +1,95 @@
-// The "Can he do this?" chat. Gemini answers when it can, and the written answers are the backup.
-import { $, $$, el, reducedMotion, wait } from '../core/dom.js';
-import { geminiChat } from './gemini.js';
-import { makePicker, writtenAnswers } from './written-answers.js';
+// The Ask Me chat, on every page. Gemini answers when it can, and the written answers are the backup.
+import { el } from '../core/dom.js';
+import { startConversation } from './conversation.js';
+import { typedHook } from './hook.js';
+import { iconButton, isPhone, makePanel } from './panel.js';
+import { recall, remember } from './memory.js';
+import { makePicker } from './written-answers.js';
 
-const GREETINGS = [
-  "Hi, I'm Allen. Ask me if I can do something, and I'll tell you honestly. Typos are fine.",
-  "Hi, I'm Allen. Ask me anything about my work. I answer honestly, typos welcome.",
-];
+const GREETING = "Tap it to ask, or type your own. If I haven't done something, I'll say so.";
+const OPEN_KEY = 'askMeOpen';
+const FALLBACK_HOOKS = ['do this'];
 
-/** Sets up the chat and returns ask(question), so other sections can start a conversation. */
-export function initChat({ site, place }) {
+/** Adds the button and its panel. Returns ask(question), which opens the chat, so other sections can use it. */
+export function initChat({ site, place, isPreview }) {
+  const { suggestions = [], hooks = [] } = site.chat;
+  const endings = hooks.length ? hooks : FALLBACK_HOOKS;
   const pick = makePicker();
-  const askWritten = writtenAnswers(site.chat, pick);
-  const askGemini = geminiChat(place);
-  const history = [];
-  const log = $('#log');
+  let conversation = null;
+  const ask = (question) => conversation.ask(question);
+  const askButton = (question) => el('button', { type: 'button', textContent: question, onclick: () => ask(question) });
 
-  const scrollDown = () => (log.scrollTop = log.scrollHeight);
-  const button = (text) => el('button', { type: 'button', textContent: text, onclick: () => ask(text) });
-  const addBubble = (text, className) => {
-    const bubble = el('p', { className, textContent: text });
-    log.append(bubble);
-    scrollDown();
-    return bubble;
-  };
-  const clearFollowups = () => $$('.fu', log).forEach((node) => node.remove());
-  const showFollowups = (questions) => {
-    clearFollowups();
-    if (questions.length) log.append(el('div', { className: 'fu' }, ...questions.map(button)));
-    scrollDown();
-  };
+  // ---------- the start of the chat ----------
+  const hook = typedHook(endings, ask);
+  const surprises = [...suggestions, ...endings.map((ending) => `Can Allen ${ending}?`)];
+  const surprise = el('button', {
+    type: 'button',
+    className: 'am-surprise',
+    textContent: 'Surprise me',
+    onclick: () => ask(pick('surprise', surprises)),
+  });
+  const intro = el(
+    'div',
+    { className: 'am-intro' },
+    hook.node,
+    el('p', { textContent: GREETING }),
+    el('div', { className: 'am-ideas' }, surprise, ...suggestions.map(askButton)),
+  );
 
-  async function ask(text) {
-    const question = text.trim();
-    if (!question) return;
-    clearFollowups();
-    addBubble(question, 'u');
-    const bubble = addBubble('', 'a typing');
-    bubble.append(el('i'), el('i'), el('i'));
+  intro.setAttribute('aria-live', 'off'); // the typing would be read out letter by letter
 
-    const started = Date.now();
-    const written = askWritten(question);
-    const reply = await askGemini(question, history);
-    if (!reply && !reducedMotion) {
-      // a written answer is instant, so pause for as long as typing would take
-      await wait(550 + Math.min(800, question.length * 10) - (Date.now() - started));
-    }
-    const answer = reply?.answer || written.answer;
-    history.push({ me: 1, t: question }, { t: answer });
-    bubble.classList.remove('typing');
-    bubble.textContent = answer;
-    showFollowups(reply?.followups?.length ? reply.followups : written.followups);
-  }
-
-  addBubble(pick('hello', GREETINGS), 'a');
-  $('#sugg').replaceChildren(...site.chat.suggestions.map(button));
-  $('#askF').onsubmit = (e) => {
+  // ---------- messages and the question box ----------
+  const log = el('div', { className: 'am-log' });
+  log.setAttribute('aria-live', 'polite');
+  const input = el('input', {
+    className: 'am-input',
+    autocomplete: 'off',
+    maxLength: 160,
+    enterKeyHint: 'send',
+    placeholder: 'Can Allen...',
+  });
+  input.setAttribute('aria-label', 'Your question');
+  const send = el('button', { type: 'submit', textContent: 'Ask' });
+  send.onmousedown = (e) => e.preventDefault(); // keeps the phone's keyboard open
+  const form = el('form', { className: 'am-form' }, input, send);
+  form.onsubmit = (e) => {
     e.preventDefault();
-    const input = $('#askI');
     ask(input.value);
     input.value = '';
   };
-  return ask;
+
+  const again = iconButton('Start over', 'M4 12a8 8 0 1 0 2.6-5.9M4 4v5h5', () => conversation.startOver());
+  conversation = startConversation({
+    log,
+    intro,
+    site,
+    place,
+    isPreview,
+    onChange: (count) => (again.hidden = !count),
+  });
+
+  const panel = makePanel({
+    content: [log, form],
+    input,
+    tools: [again],
+    isPreview,
+    onToggle(isOpen) {
+      if (isOpen) {
+        hook.play();
+        conversation.scrollDown();
+      } else hook.stop();
+      if (!isPreview) remember(OPEN_KEY, isOpen);
+    },
+  });
+  new ResizeObserver(conversation.scrollDown).observe(log); // the keyboard opens or closes
+
+  // Carry on where the last page left off. On a phone it would cover the page they just opened.
+  const wasOpen = !isPreview && recall(OPEN_KEY);
+  if (location.hash === '#ask') panel.open();
+  else if (wasOpen && !isPhone.matches) panel.open({ quietly: true });
+
+  return (question) => {
+    panel.open();
+    ask(question);
+  };
 }

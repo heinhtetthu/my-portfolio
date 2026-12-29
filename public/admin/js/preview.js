@@ -130,8 +130,9 @@ async function reload({ isNewPage = false } = {}) {
 
 /** Same spot on the page as before. Measured from the section being edited, as others can change height. */
 function keepPosition(oldFrame, newFrame) {
-  const area = target?.section.onSite.area || 'body';
-  const topOf = ({ contentDocument }) => $(area, contentDocument)?.getBoundingClientRect().top || 0;
+  const { area = 'body', openWith } = target?.section.onSite || {};
+  const topOf = ({ contentDocument }) => $(openWith ? 'body' : area, contentDocument)?.getBoundingClientRect().top || 0;
+  openArea(newFrame.contentDocument);
   if (target) findItem(newFrame.contentDocument, target.section, target.index);
   newFrame.contentWindow.scrollTo(0, newFrame.contentWindow.scrollY + topOf(newFrame) - topOf(oldFrame));
 }
@@ -179,18 +180,31 @@ function scrollSideways(node) {
   }
 }
 
+/** Open the Ask Me panel while its texts are edited, and close it for the rest of the page. */
+function openArea(page) {
+  for (const { onSite } of Object.values(SECTIONS)) {
+    if (!onSite?.openWith) continue;
+    const button = $(onSite.openWith, page);
+    const shouldOpen = target?.section.onSite.area === onSite.area;
+    if (button && (button.getAttribute('aria-expanded') === 'true') !== shouldOpen) button.click();
+  }
+}
+
 function showTarget() {
   const page = frame?.contentDocument;
   const { section, index } = target || {};
+  if (page) openArea(page);
   const area = page && section && $(section.onSite.area, page);
   if (!area) return;
   movedAt = Date.now();
   const item = findItem(page, section, index);
   if (item) scrollSideways(item);
   const { contentWindow } = frame;
-  const top = (item || area).getBoundingClientRect().top + contentWindow.scrollY;
-  const space = item ? contentWindow.innerHeight * 0.35 : 0;
-  contentWindow.scrollTo({ top: Math.max(0, top - space), behavior: reducedMotion ? 'auto' : 'smooth' });
+  if (!section.onSite.openWith) {
+    const top = (item || area).getBoundingClientRect().top + contentWindow.scrollY;
+    const space = item ? contentWindow.innerHeight * 0.35 : 0;
+    contentWindow.scrollTo({ top: Math.max(0, top - space), behavior: reducedMotion ? 'auto' : 'smooth' });
+  }
   if (!item) return;
   const showBriefly = () => {
     if (frame?.contentDocument !== page || !item.isConnected) return;

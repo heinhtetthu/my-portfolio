@@ -181,8 +181,9 @@
     padding-top: 84px;
   }
   .hint {
-    text-align: center;
-    font-size: 15px;
+    right: 172px; /* beside Ask Me */
+    font-size: 14px;
+    line-height: 1.35;
   }
   .hero.globe .copy {
     padding-bottom: 58vw;

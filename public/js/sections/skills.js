@@ -1,6 +1,6 @@
 // Skills: browse them by group or level, or paste a job ad and see how well they match.
 import { SKILL_GROUPS as GROUPS, SKILL_LEVELS as LEVELS } from '../core/choices.js';
-import { $, $$, esc, press, scrollBehavior } from '../core/dom.js';
+import { $, $$, esc, press } from '../core/dom.js';
 
 const levelBars = (level) => `<i class="lv l${level}" aria-hidden="true"><b></b><b></b><b></b></i>`;
 const filterButton = (key, content) => `<button type="button" data-k="${key}" aria-pressed="false">${content}</button>`;
@@ -42,10 +42,7 @@ function initBrowse(chips, askChat) {
       <p class="lvl">${levelBars(skill.level)} ${LEVELS[skill.level]}</p><p>${esc(skill.how)}</p>
       ${skill.proof ? `<p class="small">Proof: ${esc(skill.proof)}</p>` : ''}
       <button type="button" class="skask">Ask me about it</button>`;
-    $('#skDet .skask').onclick = () => {
-      $('#ask').scrollIntoView({ behavior: scrollBehavior });
-      askChat(`Tell me about ${skill.name.toLowerCase()}`);
-    };
+    $('#skDet .skask').onclick = () => askChat(`Tell me about ${skill.name.toLowerCase()}`);
   };
   const passes = ({ node, skill }, key) => {
     if (key === 'all') return true;

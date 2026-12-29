@@ -46,3 +46,4 @@ export const THEMES = {
 };
 
 export const fontUrl = (font) => `https://fonts.googleapis.com/css2?family=${font}&display=swap`;
+export const fontName = (font) => font.split(':')[0].replaceAll('+', ' ');

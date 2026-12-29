@@ -60,7 +60,7 @@
 }
 footer {
   background: #1c0a24;
-  padding: 20px max(5vw, 18px);
+  padding: 20px max(5vw, 18px) 88px; /* room for the Ask Me button */
 }
 footer .in {
   display: flex;

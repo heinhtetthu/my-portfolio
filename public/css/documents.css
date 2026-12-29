@@ -1,7 +1,7 @@
 /* Resume and cover letter pop-up. */
 
 /* Laid out while closed too, so the pages inside are drawn before they are asked for. */
-dialog {
+#doc {
   display: flex;
   flex-direction: column;
   border: 0;
@@ -13,14 +13,14 @@ dialog {
   color: var(--plum);
   overflow: hidden;
 }
-dialog:not([open]) {
+#doc:not([open]) {
   position: fixed;
   inset: 0;
   margin: auto;
   visibility: hidden;
   pointer-events: none;
 }
-dialog::backdrop {
+#doc::backdrop {
   background: #150820cc;
 }
 .dh {
@@ -60,14 +60,14 @@ dialog::backdrop {
   background: #fff;
   visibility: hidden;
 }
-dialog[open] .dp iframe.on.ready {
+#doc[open] .dp iframe.on.ready {
   visibility: visible;
 }
 /* the note under them, for a slow connection */
 .dp p {
   opacity: 0;
 }
-dialog[open] .dp p {
+#doc[open] .dp p {
   opacity: 0.7;
   transition: opacity 0.2s 0.4s;
 }

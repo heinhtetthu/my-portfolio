@@ -391,6 +391,20 @@
   cursor: pointer;
 }
 
+.sknot {
+  margin-top: 22px;
+  font-size: 18px;
+}
+.sknot button {
+  background: none;
+  color: inherit;
+  padding: 0 4px;
+  font-weight: 600;
+  font-size: inherit;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
 @property --p {
   syntax: '<angle>';
   inherits: false;

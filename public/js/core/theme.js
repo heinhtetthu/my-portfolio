@@ -1,7 +1,7 @@
 // Recolours the page for a theme. Each colour keeps its lightness, so contrast stays the same,
 // and moves its hue and saturation into the theme's palette (see themes.js).
 import { $, $$, el, loadStylesheet } from './dom.js';
-import { THEMES, fontUrl } from './themes.js';
+import { THEMES, fontName, fontUrl } from './themes.js';
 
 const HEX = /#([0-9a-f]{8}|[0-9a-f]{6}|[0-9a-f]{3,4})(?![0-9a-f])/gi;
 const RGB = /rgba?\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)\s*(,\s*[\d.]+\s*)?\)/g;
@@ -111,6 +111,7 @@ export function applyTheme(name) {
     recolourStylesheets(recolour);
     recolourElements(recolour);
     document.documentElement.dataset.theme = name;
+    if (theme.font) document.documentElement.style.setProperty('--theme-font', `'${fontName(theme.font)}'`);
   }
   return { fonts: loadFonts(theme) };
 }

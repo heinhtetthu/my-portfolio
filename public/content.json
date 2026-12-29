@@ -1140,15 +1140,24 @@
   }
  ],
  "chat": {
+  "hooks": [
+   "calm a grumpy printer",
+   "fix slow Wi-Fi",
+   "plan an office move",
+   "build an app for that",
+   "stop a phishing email",
+   "explain IT without the jargon",
+   "support a team overseas"
+  ],
   "suggestions": [
-   "Can he manage Intune?",
-   "Why should we hire him?",
-   "What can't he do yet?",
-   "Can he lead a team?",
-   "Can he set up an office network?",
-   "Has he won anything?",
+   "Can Allen manage Intune?",
+   "Why should we hire Allen?",
+   "What can't Allen do yet?",
+   "Can Allen lead a team?",
+   "Can Allen set up an office network?",
+   "Has Allen won anything?",
    "Tell me a joke",
-   "Where is he looking to work?"
+   "Where is Allen looking to work?"
   ],
   "openers": [
    "Yes.",
@@ -1161,15 +1170,15 @@
    "Good question. That isn't something I've listed here, so I won't guess. Email me at heinhtetthu@outlook.com and I'll give you a straight answer.",
    "404: answer not found. I'd rather not make one up. Email heinhtetthu@outlook.com and I'll reply properly.",
    "That one's outside my knowledge base, and I don't do guesswork. Try rephrasing, or email heinhtetthu@outlook.com.",
-   "Hmm, my parser didn't catch that. Try a skill or a task, like \"Can he manage Intune?\""
+   "Hmm, my parser didn't catch that. Try a skill or a task, like \"Can Allen manage Intune?\""
   ],
   "qa": [
    {
     "match": "been to|visited|countries (have|has)|which countries|where have (you|he) been|born|grew up|hometown|where (are|is) (you|he) from|bali|indonesia|second home|cameron|genting|melaka|johor|chiang mai|pattaya|gwangju|jeju|busan|seoul",
     "answer": "I'm from Yangon, Myanmar. I've travelled to Thailand (my second home: Bangkok, Chiang Mai, Pattaya), Malaysia (KL, Cameron Highlands, Genting, Melaka, Johor), Singapore, Bali in Indonesia, South Korea (Seoul, Gwangju, Busan, Jeju), Spain and the UK. Not Dubai yet, but it's on my list.",
     "followups": [
-     "Where is he looking to work?",
-     "Has he worked with international teams?"
+     "Where is Allen looking to work?",
+     "Has Allen worked with international teams?"
     ]
    },
    {
@@ -1369,7 +1378,7 @@
     "answer": "Yes. I use n8n, and now Claude too, which I find more convenient. I'm automating our company social media (replies to messages and comments, for leads and customer service), content creation and scheduling, and office network monitoring that sends an alert if there's any downtime.",
     "followups": [
      "Which tools have you built?",
-     "Can he set up an office network?"
+     "Can Allen set up an office network?"
     ]
    },
    {
@@ -1538,7 +1547,7 @@
     ],
     "followups": [
      "What do you do day to day?",
-     "Why should we hire him?"
+     "Why should we hire Allen?"
     ]
    },
    {
@@ -1573,7 +1582,7 @@
     ],
     "followups": [
      "Tell me another joke",
-     "Why should we hire him?"
+     "Why should we hire Allen?"
     ]
    },
    {
@@ -1674,7 +1683,7 @@
      "Hot outside, cool heads inside. That's the IT way."
     ],
     "followups": [
-     "When can he start?"
+     "When can Allen start?"
     ]
    },
    {
@@ -1706,14 +1715,14 @@
      "I aim for one laugh per ticket."
     ],
     "followups": [
-     "Why should we hire him?",
+     "Why should we hire Allen?",
      "Tell me a joke"
     ]
    },
    {
     "match": "who (made|built|designed) (this|the) (site|website|page|chat)",
     "answers": [
-     "Allen did, with AI-assisted coding. It runs on Cloudflare Pages, and yes, he fixes his own bugs."
+     "I did, with AI-assisted coding. It runs on Cloudflare Pages, and yes, I fix my own bugs."
     ],
     "followups": [
      "Can you build an app?"
@@ -1725,7 +1734,7 @@
      "Only if you want your printer problems to stay a mystery. Honestly though, ask me what I can't do yet. I'll tell you."
     ],
     "followups": [
-     "What can't he do yet?"
+     "What can't Allen do yet?"
     ]
    }
   ]

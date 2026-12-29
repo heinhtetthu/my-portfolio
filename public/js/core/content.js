@@ -25,7 +25,7 @@ function readDraft() {
 }
 
 function slugFromUrl(query) {
-  const slug = (location.pathname.split('/')[1] || query.get('for') || '').toLowerCase().replace(/\.html$/, '');
+  const slug = (query.get('for') || location.pathname.split('/')[1] || '').toLowerCase().replace(/\.html$/, '');
   return slug === 'index' ? '' : slug;
 }
 

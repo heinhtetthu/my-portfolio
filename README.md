@@ -48,7 +48,7 @@ public/
     country/          interactive hero and Hello section of the country pages. draw.js has the shared drawing helpers
     projects/         "Projects you can play with", one file per project
     sections/         every other section, one file each
-    chat/             "Can he do this?" chat
+    chat/             the Ask Me button and chat, on every page. panel.js is the window, conversation.js the messages
   admin/css/          one file per part of the admin
   admin/js/
     main.js           top bar, shortcuts, and which screen is open
@@ -97,7 +97,7 @@ tools/make-pdfs.js    makes the resume and cover letter PDFs. The deploy runs it
 
 ## AI chat (Gemini)
 
-The "Can he do this?" chat asks Gemini through `/api/chat` (`public/_worker.js/api/chat.js`). Gemini only gets the facts in `content.json` and `resume.html`, and is told not to make anything up. If Gemini is off or fails, the chat uses the written answers in `content.json`.
+The Ask Me chat (the button in the corner of every page) asks Gemini through `/api/chat` (`public/_worker.js/api/chat.js`). Gemini only gets the facts in `content.json` and `resume.html`, and is told not to make anything up. If Gemini is off or fails, the chat uses the written answers in `content.json`.
 
 To switch it on:
 

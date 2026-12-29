@@ -41,8 +41,12 @@
     </script>
     <!-- Everything main.js imports, fetched together so the page opens faster. A file missing here still works. -->
     <link rel="preload" href="/content.json" as="fetch" crossorigin />
+    <link rel="modulepreload" href="/js/chat/conversation.js" />
     <link rel="modulepreload" href="/js/chat/gemini.js" />
+    <link rel="modulepreload" href="/js/chat/hook.js" />
     <link rel="modulepreload" href="/js/chat/index.js" />
+    <link rel="modulepreload" href="/js/chat/memory.js" />
+    <link rel="modulepreload" href="/js/chat/panel.js" />
     <link rel="modulepreload" href="/js/chat/written-answers.js" />
     <link rel="modulepreload" href="/js/core/choices.js" />
     <link rel="modulepreload" href="/js/core/content.js" />
@@ -105,9 +109,9 @@
   </head>
   <body>
     <nav id="nav">
-      <b>Allen</b><a href="#skills">Skills</a><a href="#ask">Ask me</a><a href="#projects">Projects</a
-      ><a href="#apps">Apps</a><a href="#career">Career</a><a href="#certificates">Certificates</a
-      ><a class="keep" href="#contact">Contact</a><i id="bar"></i>
+      <b>Allen</b><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#apps">Apps</a
+      ><a href="#career">Career</a><a href="#certificates">Certificates</a><a class="keep" href="#contact">Contact</a
+      ><i id="bar"></i>
     </nav>
     <header class="hero" id="top">
       <div class="night" id="night"></div>
@@ -243,35 +247,7 @@
             <div class="skcloud" id="skCloud"></div>
           </div>
         </div>
-      </div>
-    </section>
-
-    <!-- Chat -->
-    <section class="band" id="ask">
-      <div class="in ask">
-        <div class="rise">
-          <h2>Can he do this?</h2>
-          <p style="margin-top: 14px">
-            Ask about a skill or a task from your job ad, and I'll answer from my real experience. If it's something I
-            haven't done, I'll say so.
-          </p>
-          <div class="sugg" id="sugg"></div>
-        </div>
-        <div class="chat rise">
-          <div class="ch">
-            <img src="/img/allen.jpg" alt="" />
-            <div><b>Allen</b><span>Usually replies instantly</span></div>
-          </div>
-          <div class="log" id="log" aria-live="polite"></div>
-          <form id="askF" class="askf">
-            <label class="sr" for="askI">Your question</label
-            ><input id="askI" autocomplete="off" maxlength="160" placeholder="Can he manage Microsoft Intune?" /><button
-              type="submit"
-            >
-              Ask
-            </button>
-          </form>
-        </div>
+        <p class="sknot">Not sure if I can do it? <button type="button" data-ask>Ask me</button></p>
       </div>
     </section>
 

@@ -34,6 +34,9 @@ function keywordsIn(patterns) {
   return [...new Set(words)].filter((word) => /^[a-z]{5,}$/.test(word));
 }
 
+/** "Can Allen do this?" means "Can you do this?", which is what the keywords look for. text is in lower case. */
+export const allenIsYou = (text) => text.replace(/\ballen's\b/g, 'your').replace(/\ballen\b/g, 'you');
+
 /** Returns a picker that never gives the same option twice in a row for the same key. */
 export function makePicker() {
   const last = {};
@@ -75,7 +78,7 @@ export function writtenAnswers({ qa, smalltalk, openers, unknown }, pick) {
       .toLowerCase()
       .replace(/\u2019/g, "'")
       .replace(/[^a-z0-9+#'.\- ]/g, ' ');
-    const fixed = fixTypos(` ${text} `);
+    const fixed = fixTypos(` ${allenIsYou(text)} `);
     return /another joke|one more joke/.test(fixed) ? ' joke ' : fixed;
   };
 
