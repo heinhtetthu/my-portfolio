@@ -244,8 +244,9 @@ function listenToPage(page) {
     // findItem clicks things on the page too. Only a click by hand opens the editor.
     const found = canClickToEdit && e.isTrusted && findField(e.target, slug);
     const link = e.target.closest('a[href]');
-    const isAnchor = link?.getAttribute('href').startsWith('#');
-    if (!found && (!link || isAnchor)) return;
+    // The page handles its own anchors, and opens the resume and cover letter in a pop-up.
+    const isForPage = link && (link.getAttribute('href').startsWith('#') || link.dataset.doc);
+    if (!found && (!link || isForPage)) return;
     e.preventDefault();
     if (!found) {
       openLink(link);

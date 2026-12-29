@@ -86,16 +86,14 @@ function initDeckArrows(deck) {
   return refresh;
 }
 
-function initDeck(certs) {
-  const yearOf = (cert) => (cert.date || '').slice(0, 4);
-  const inYear = (year) => certs.filter((cert) => yearOf(cert) === year);
-  const known = certs.map(yearOf).filter(Boolean).sort();
-  const [first, last] = [+known[0], +known.at(-1)];
-  const years = Array.from({ length: last - first + 1 }, (_, i) => String(first + i));
-  const busiest = Math.max(...years.map((year) => inYear(year).length));
+const yearOf = (cert) => (cert.date || '').slice(0, 4);
 
+/** The numbers, topic buttons, year bars and cards. Returns their nodes. */
+function renderDeck(certs, years) {
+  const lastYear = years.at(-1);
+  const thisYear = certs.filter((cert) => yearOf(cert) === lastYear);
   $('#cstat').innerHTML =
-    `<p><b>${certs.length}</b>certificates</p><p><b>${inYear(String(last)).length}</b>in ${last}</p><p><b>${last - first}</b>years of learning</p>`;
+    `<p><b>${certs.length}</b>certificates</p><p><b>${thisYear.length}</b>in ${lastYear}</p><p><b>${years.length - 1}</b>years of learning</p>`;
   $('#cchips').innerHTML = [['all', { name: 'All', colour: '#fff1e2' }], ...Object.entries(TOPICS)]
     .map(([key, { name, colour }]) => {
       const count = key === 'all' ? certs.length : certs.filter((cert) => cert.topic === key).length;
@@ -110,10 +108,22 @@ function initDeck(certs) {
     .join('');
   const deck = $('#cdeck');
   deck.innerHTML = certs.map(cardHtml).join('');
-  const cards = $$('.cc', deck);
+  return {
+    deck,
+    cards: $$('.cc', deck),
+    topicButtons: $$('#cchips button'),
+    yearButtons: $$('#cyears button'),
+  };
+}
+
+function initDeck(certs) {
+  const known = certs.map(yearOf).filter(Boolean).sort();
+  const [first, last] = [+known[0], +known.at(-1)];
+  const years = Array.from({ length: last - first + 1 }, (_, i) => String(first + i));
+  const inYear = (year) => certs.filter((cert) => yearOf(cert) === year);
+  const busiest = Math.max(...years.map((year) => inYear(year).length));
+  const { deck, cards, topicButtons, yearButtons } = renderDeck(certs, years);
   cards.forEach(makeFlippable);
-  const topicButtons = $$('#cchips button');
-  const yearButtons = $$('#cyears button');
 
   const filter = { topic: 'all', year: '', text: '' };
   const matches = (cert) => {

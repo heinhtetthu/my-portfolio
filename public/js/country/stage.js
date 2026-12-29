@@ -6,6 +6,7 @@
 //   px, py    pointer position       on        1 while the pointer is over the hero
 //   mx        pointer, 0 to 1 from left to right, smoothed, for parallax
 //   dpr       device pixels per CSS pixel      cv   the canvas itself
+//   isNarrow  true on phones
 import { $, el, reducedMotion } from '../core/dom.js';
 
 export function runScene(hero, scene) {
@@ -13,7 +14,7 @@ export function runScene(hero, scene) {
   canvas.setAttribute('aria-hidden', 'true');
   hero.prepend(canvas);
   const ctx = canvas.getContext('2d');
-  const stage = { cv: canvas, W: 0, H: 0, t: 0, px: -999, py: -999, on: 0, mx: 0.5, dpr: 1 };
+  const stage = { cv: canvas, W: 0, H: 0, t: 0, px: -999, py: -999, on: 0, mx: 0.5, dpr: 1, isNarrow: false };
   let pointerX = 0.5;
   let isDown = false;
   let isVisible = true;
@@ -24,6 +25,7 @@ export function runScene(hero, scene) {
     stage.dpr = Math.min(devicePixelRatio || 1, 2);
     stage.W = hero.clientWidth;
     stage.H = hero.clientHeight;
+    stage.isNarrow = stage.W < 700;
     canvas.width = stage.W * stage.dpr;
     canvas.height = stage.H * stage.dpr;
     ctx.setTransform(stage.dpr, 0, 0, stage.dpr, 0, 0);

@@ -236,7 +236,7 @@ h1 {
 
 @keyframes pop {
   from {
-    transform: translateY(8px) scale(0.97);
+    transform: scale(0.7);
     opacity: 0;
   }
 }

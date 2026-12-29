@@ -1,4 +1,5 @@
 // Publishing: a list of what changed, then saving it to GitHub, then waiting until the live site shows it.
+import { wait } from '../../js/core/dom.js';
 import { deployStatus, writeFile } from './api.js';
 import { listAllChanges, putBack } from './changes.js';
 import { iconNode, button, h, iconButton, openDialog, plural, toast } from './ui.js';
@@ -14,7 +15,6 @@ const MAX_TRIES = 4;
 const CHECK_EVERY = 6000;
 const GIVE_UP_AFTER = 5 * 60 * 1000;
 
-const wait = (ms) => new Promise((done) => setTimeout(done, ms));
 let isPublishing = false;
 
 /** A value as text for the comparison. */

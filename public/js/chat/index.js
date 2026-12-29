@@ -1,5 +1,5 @@
 // The "Can he do this?" chat. Gemini answers when it can, and the written answers are the backup.
-import { $, $$, el, reducedMotion } from '../core/dom.js';
+import { $, $$, el, reducedMotion, wait } from '../core/dom.js';
 import { geminiChat } from './gemini.js';
 import { makePicker, writtenAnswers } from './written-answers.js';
 
@@ -7,7 +7,6 @@ const GREETINGS = [
   "Hi, I'm Allen. Ask me if I can do something, and I'll tell you honestly. Typos are fine.",
   "Hi, I'm Allen. Ask me anything about my work. I answer honestly, typos welcome.",
 ];
-const wait = (ms) => new Promise((done) => setTimeout(done, ms));
 
 /** Sets up the chat and returns ask(question), so other sections can start a conversation. */
 export function initChat({ site, place }) {

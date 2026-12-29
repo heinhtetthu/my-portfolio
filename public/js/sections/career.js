@@ -1,5 +1,5 @@
 // Career: a timeline you can tap, plus the education cards.
-import { $, $$, esc, press, replay } from '../core/dom.js';
+import { $, $$, esc, onFirstView, press, replay } from '../core/dom.js';
 
 const ICONS = {
   chip: '<rect x="9" y="9" width="22" height="22" rx="4"/><rect x="15" y="15" width="10" height="10" rx="2"/><path d="M14 4v5M20 4v5M26 4v5M14 31v5M20 31v5M26 31v5M4 14h5M4 20h5M4 26h5M31 14h5M31 20h5M31 26h5"/>',
@@ -63,15 +63,7 @@ function renderTimeline(allJobs) {
   );
 
   // the bars grow the first time the timeline is on screen
-  const observer = new IntersectionObserver(
-    ([entry]) => {
-      if (!entry.isIntersecting) return;
-      timeline.classList.add('go');
-      observer.disconnect();
-    },
-    { threshold: 0.4 },
-  );
-  observer.observe(timeline);
+  onFirstView([timeline], 0.4, () => timeline.classList.add('go'));
 }
 
 function renderJob(job, { isFirst, isLast }) {

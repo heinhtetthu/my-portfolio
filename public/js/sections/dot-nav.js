@@ -26,6 +26,7 @@ function currentSection(sections) {
 
 export function initDotNav() {
   const sections = $$('header.hero[id],section[id]').filter((section) => section.offsetHeight > 0);
+  if (!sections.length) return; // the page is hidden, as in the admin's closed preview
   const nav = el('div', { className: 'dotnav' });
   nav.setAttribute('role', 'navigation');
   nav.setAttribute('aria-label', 'Sections');

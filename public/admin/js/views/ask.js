@@ -1,15 +1,15 @@
 // Ask Allen: chat with the private clone. Its modes, tones and ideas are in ../ask-options.js.
 // The conversation fills the screen, and everything that shapes an answer sits in the question box below it.
-import { $, press } from '../../../js/core/dom.js';
+// Answers, ideas and the "Teach it a fact" pop-up are in the other ask-*.js files.
+import { press } from '../../../js/core/dom.js';
 import { privateApi } from '../api.js';
 import { MODES, TONES } from '../ask-options.js';
-import { markdown } from '../markdown.js';
 import { session } from '../session.js';
-import { button, h, iconButton, iconNode, openDialog, toast } from '../ui.js';
-import { scholarshipLength, scholarshipTask } from './scholarship.js';
+import { button, h, iconNode, toast } from '../ui.js';
+import { answerCard } from './ask-answer.js';
+import { ideaList, openIdeas } from './ask-ideas.js';
+import { openTeach } from './ask-teach.js';
 
-/** The clone ends an answer with this when it lacks a fact, see _worker.js/ask-prompts.js. */
-const MISSING = /Missing from my notes:/i;
 const SENT_BACK = 12; // messages sent along so it can follow the conversation
 const KEPT = 60; // messages kept in this browser
 const BOX_HEIGHT = 220;
@@ -38,12 +38,6 @@ function setMessages(newMessages) {
   localStorage.setItem('askHist', JSON.stringify(messages));
 }
 
-/** The answer, and what the clone said it was missing. Only the answer is copied, so the note never gets pasted. */
-function splitAnswer(text) {
-  const [answer, missing = ''] = text.split(MISSING);
-  return answer.trim() ? { answer: answer.trim(), missing: missing.trim().replace(/\.$/, '') } : { answer: text };
-}
-
 /** Questions and answers to send along. A question that got no answer is left out. */
 const conversation = () =>
   messages.filter((message, i) => !message.failed && !messages[i + 1]?.failed).slice(-SENT_BACK);
@@ -51,51 +45,6 @@ const conversation = () =>
 function getAnswer(body) {
   if (session.isPractice) return Promise.resolve({ answer: SAMPLE_ANSWER, scholarship: body.scholarship });
   return privateApi('ask', { method: 'POST', body });
-}
-
-/** Add a fact to the knowledge base. `missing` is what the clone said it didn't know. */
-function openTeach(missing = '') {
-  const input = h('textarea', { rows: 3, required: true, placeholder: "I'm free to start in March 2027" });
-  const send = h('button', { type: 'submit', class: 'pri' }, 'Add it');
-  const onsubmit = async (e) => {
-    e.preventDefault();
-    const fact = input.value.trim();
-    if (!fact) return;
-    send.disabled = true;
-    try {
-      await privateApi('kb', { method: 'POST', body: { add: missing ? `${missing}: ${fact}` : fact } });
-      dialog.close();
-      toast('Added to your knowledge base');
-    } catch (error) {
-      send.disabled = false;
-      toast(`Couldn't save that: ${error.message}`, { duration: 8000 });
-    }
-  };
-  const dialog = openDialog(
-    'box',
-    h('h2', {}, missing ? 'Fill in the gap' : 'Teach it a fact'),
-    h(
-      'form',
-      { class: 'form', onsubmit },
-      h(
-        'label',
-        { class: 'fd' },
-        h(
-          'span',
-          {},
-          missing ? `I didn't know this: ${missing}` : 'It goes into your knowledge base, for every answer.',
-        ),
-        input,
-      ),
-      h(
-        'div',
-        { class: 'foot' },
-        button('Cancel', () => dialog.close(), { class: 'soft' }),
-        send,
-      ),
-    ),
-  );
-  input.focus();
 }
 
 export function showAsk(main) {
@@ -109,50 +58,18 @@ export function showAsk(main) {
   const newChat = button('New chat', startNewChat, { class: 'soft', icon: 'plus' });
 
   // ---------- conversation ----------
-  function answerNode({ t: text, m, tn, s: scholarship, failed }) {
-    const { answer, missing } = splitAnswer(text);
-    const content = h('div', { class: 'answer' });
-    content.innerHTML = markdown(answer); // markdown() escapes it
-    if (failed) return h('article', {}, content, button('Try again', tryAgain, { class: 'soft sm' }));
-
-    const length = scholarshipLength(answer, scholarship);
-    const madeWith = [scholarshipTask(scholarship) || MODES[m]?.name, TONES[tn]].filter(Boolean).join(', ');
-    const copy = async (e) => {
-      const label = $('span', e.currentTarget);
-      await navigator.clipboard.writeText(answer);
-      label.textContent = 'Copied';
-      setTimeout(() => (label.textContent = 'Copy'), 1500);
-    };
-    return h(
-      'article',
-      {},
-      content,
-      missing &&
-        h(
-          'p',
-          { class: 'missing' },
-          h('span', {}, `I didn't know: ${missing}`),
-          button('Fill it in', () => openTeach(missing), { class: 'soft sm' }),
-        ),
-      h(
-        'footer',
-        {},
-        button('Copy', copy, { class: 'soft sm', icon: 'copy' }),
-        length?.isOver && button('Make it shorter', () => ask(length.shorten), { class: 'soft sm' }),
-        length && h('b', { class: length.isOver ? 'over' : '' }, length.text),
-        h('small', {}, madeWith),
-      ),
-    );
-  }
-
   function drawConversation() {
     newChat.hidden = !messages.length;
     if (!messages.length) {
       const { welcome, help } = MODES[mode];
-      log.replaceChildren(h('div', { class: 'welcome' }, h('h2', {}, welcome), h('p', {}, help), ideas()));
+      log.replaceChildren(
+        h('div', { class: 'welcome' }, h('h2', {}, welcome), h('p', {}, help), ideaList(MODES[mode].ideas, pickIdea)),
+      );
       return;
     }
-    const nodes = messages.map((message) => (message.me ? h('p', { class: 'mine' }, message.t) : answerNode(message)));
+    const nodes = messages.map((message) =>
+      message.me ? h('p', { class: 'mine' }, message.t) : answerCard(message, { onRetry: tryAgain, onAsk: ask }),
+    );
     if (isBusy) nodes.push(h('p', { class: 'typing', 'aria-label': 'Writing' }, h('i'), h('i'), h('i')));
     log.replaceChildren(...nodes);
     // Start reading at the last question, not at the end of a long answer.
@@ -160,55 +77,11 @@ export function showAsk(main) {
     log.scrollTop = last ? last.offsetTop - 20 : log.scrollHeight;
   }
 
-  /** Example questions of the open mode. `onPicked` runs when one is chosen. */
-  function ideas(onPicked = () => {}) {
-    const { ideas: groups, editIdeas } = MODES[mode];
-    const list = h('ul', { class: 'ideas' });
-    const pick = (group, text) => {
-      onPicked();
-      tools?.pickIdea(group);
-      if (editIdeas) setDraft(text);
-      else ask(text);
-    };
-    const show = (group) =>
-      list.replaceChildren(
-        ...group.items.map((text) =>
-          h(
-            'li',
-            {},
-            button(text, () => pick(group, text)),
-          ),
-        ),
-      );
-    show(groups[0]);
-    if (groups.length === 1) return list;
-    const tabs = groups.map((group, i) =>
-      h(
-        'button',
-        {
-          type: 'button',
-          'aria-pressed': i === 0,
-          onclick(e) {
-            press(tabs, e.currentTarget);
-            show(group);
-          },
-        },
-        group.group,
-      ),
-    );
-    return h('div', {}, h('div', { class: 'facets' }, tabs), list);
-  }
-  function openIdeas() {
-    const dialog = openDialog(
-      'box wide',
-      h(
-        'header',
-        {},
-        h('h2', {}, 'Question ideas'),
-        iconButton('Close', 'close', () => dialog.close()),
-      ),
-      ideas(() => dialog.close()),
-    );
+  /** An idea is asked straight away, or only filled in when the mode lets Allen edit it first. */
+  function pickIdea(text, group) {
+    tools?.pickIdea(group);
+    if (MODES[mode].editIdeas) setDraft(text);
+    else ask(text);
   }
 
   function startNewChat() {
@@ -261,7 +134,9 @@ export function showAsk(main) {
     toolbar.replaceChildren(
       ...(tools?.nodes || []),
       toneSelect,
-      ...(messages.length ? [button('Ideas', openIdeas, { class: 'pick more-ideas' })] : []),
+      ...(messages.length
+        ? [button('Ideas', () => openIdeas(MODES[mode].ideas, pickIdea), { class: 'pick more-ideas' })]
+        : []),
     );
   }
 
@@ -271,7 +146,7 @@ export function showAsk(main) {
     side.hidden = !messages.length;
     if (sideMode === mode) return; // keep the open tab
     sideMode = mode;
-    side.replaceChildren(h('h2', {}, 'Question ideas'), ideas());
+    side.replaceChildren(h('h2', {}, 'Question ideas'), ideaList(MODES[mode].ideas, pickIdea));
   }
 
   function draw() {

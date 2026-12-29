@@ -1,5 +1,5 @@
 // Contact section: city lights, copy buttons and fireworks.
-import { $, $$, reducedMotion, svgEl } from '../core/dom.js';
+import { $, $$, onFirstView, reducedMotion, svgEl } from '../core/dom.js';
 import { steadyRandom as random } from '../core/random.js';
 
 const SPARK_COLOURS = ['#f2dfd0', '#cf7f78', '#7be3d3', '#fff1e2'];
@@ -88,13 +88,5 @@ export function initContact() {
   const celebrate = initFireworks();
   initCopyButtons(celebrate);
   // and once when the section first scrolls into view
-  const observer = new IntersectionObserver(
-    ([entry]) => {
-      if (!entry.isIntersecting) return;
-      observer.disconnect();
-      celebrate();
-    },
-    { threshold: 0.15 },
-  );
-  observer.observe($('#contact'));
+  onFirstView([$('#contact')], 0.15, celebrate);
 }

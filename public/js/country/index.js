@@ -3,7 +3,7 @@
 //
 // To give a theme its own scene: add js/country/scenes/<theme>.js and an entry in COUNTRIES below,
 // and set `scene: true` for it in js/core/themes.js.
-import { $, $$, el, esc, reducedMotion } from '../core/dom.js';
+import { $, $$, el, esc, onFirstView, reducedMotion } from '../core/dom.js';
 import { addHelloSection } from './hello.js';
 import { runScene } from './stage.js';
 
@@ -56,21 +56,6 @@ function addIcons(icon) {
     heading.insertAdjacentHTML('afterbegin', `<svg class="mi" viewBox="0 0 24 24" aria-hidden="true">${icon}</svg>`);
 }
 
-/** Headings and cards rise in when you scroll to them. */
-function revealOnScroll() {
-  const observer = new IntersectionObserver(
-    (entries) => {
-      for (const { isIntersecting, target } of entries) {
-        if (!isIntersecting) continue;
-        target.classList.add('in-view');
-        observer.unobserve(target);
-      }
-    },
-    { threshold: 0.3 },
-  );
-  $$('section.band h2,.local .lc').forEach((node) => observer.observe(node));
-}
-
 /** A light dot trail behind the mouse, outside the hero. */
 function addCursorTrail(colour) {
   if (reducedMotion || !matchMedia('(pointer:fine)').matches) return;
@@ -93,7 +78,8 @@ export async function startCountry(place) {
   addHeroText(hero, place, country);
   addHelloSection(place, country);
   addIcons(country.icon);
-  revealOnScroll();
+  // headings and cards rise in when you scroll to them
+  onFirstView($$('section.band h2,.local .lc'), 0.3, (node) => node.classList.add('in-view'));
   addCursorTrail(country.trail);
   const { scene } = await import(`./scenes/${place.theme}.js`);
   runScene(hero, scene);

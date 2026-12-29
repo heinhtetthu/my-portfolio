@@ -45,7 +45,7 @@ public/
     document-page.js  resume and cover letter
     core/             shared: loading content, themes, small helpers, choices also used by the admin
     hero/  globe/     top of the main page
-    country/          interactive hero and Hello section of the country pages
+    country/          interactive hero and Hello section of the country pages. draw.js has the shared drawing helpers
     projects/         "Projects you can play with", one file per project
     sections/         every other section, one file each
     chat/             "Can he do this?" chat
@@ -61,7 +61,7 @@ public/
     fields.js         field types for the forms. The bigger ones are in field-lists.js and field-maps.js
     ask-options.js    Ask Allen's modes, tones and example questions
     scholarship-options.js  the scholarship helper's tasks and question bank
-    views/            one file per kind of screen
+    views/            one file per kind of screen. Ask Allen's are the ask*.js files
   _worker.js/         the server part. It is a folder, bundled when it deploys
     index.js          routes and security headers
     ask-prompts.js    what Ask Allen is told for each mode and tone
@@ -82,6 +82,7 @@ tools/make-pdfs.js    makes the resume and cover letter PDFs. The deploy runs it
 | An interactive country hero                       | Write `js/country/scenes/<theme>.js` and set `scene: true` on the theme                                                                                                                                                        |
 | A skyline picture                                 | Add an entry to `js/hero/skylines.js`. The admin picks it up                                                                                                                                                                   |
 | Something new to edit in the admin                | Add an entry to `admin/js/schema.js`                                                                                                                                                                                           |
+| A group in the admin's menu                       | Use its name as the `group` of an entry in `admin/js/schema.js`, and give it an icon in `GROUP_ICONS` there                                                                                                                    |
 | A kind of field in the admin's forms              | Write its function in `admin/js/fields.js` and add it to `TYPES`                                                                                                                                                               |
 | An Ask Allen mode or tone                         | Add it to `_worker.js/ask-prompts.js` and `admin/js/ask-options.js`, with the same key                                                                                                                                         |
 | An API route                                      | Write `_worker.js/api/<name>.js` and add it to `ROUTES` in `_worker.js/index.js`                                                                                                                                               |

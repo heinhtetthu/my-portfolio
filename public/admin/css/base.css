@@ -12,7 +12,7 @@
   --rule: #d7e2ee;
   --line: #b9c9dc;
   --line-strong: #8ea5c0;
-  --ring: var(--ring);
+  --ring: #14708a2e;
   /* surfaces: the page, panels on it, and buttons on those panels */
   --page: #fff;
   --card: #fff;
@@ -36,7 +36,7 @@
   --coral: #ff8a5c;
   --on-bright: #0b1a3a;
   --warm: #fff1ea;
-  --bad-soft: var(--bad-soft);
+  --bad-soft: #fde9e6;
   --green: #1f9d57;
   --green-text: #14713d;
   --added: #cdeedb;
@@ -202,7 +202,7 @@ button:disabled {
 }
 .del:hover {
   color: var(--red);
-  background: #fde9e6 !important;
+  background: var(--bad-soft) !important;
 }
 .ib {
   padding: 9px;
@@ -254,7 +254,7 @@ textarea:focus,
 select:focus {
   outline: 0;
   border-color: var(--teal);
-  box-shadow: 0 0 0 3px #14708a2e;
+  box-shadow: 0 0 0 3px var(--ring);
 }
 .bad {
   border-color: var(--red) !important;

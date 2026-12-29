@@ -41,6 +41,23 @@ export function replay(node, className) {
   node.classList.add(className);
 }
 
+/** Run action(node) once for each node, the first time that `threshold` of it (0 to 1) is on screen. */
+export function onFirstView(nodes, threshold, action) {
+  const observer = new IntersectionObserver(
+    (entries) => {
+      for (const { isIntersecting, target } of entries) {
+        if (!isIntersecting) continue;
+        observer.unobserve(target);
+        action(target);
+      }
+    },
+    { threshold },
+  );
+  nodes.forEach((node) => observer.observe(node));
+}
+
+export const wait = (ms) => new Promise((done) => setTimeout(done, ms));
+
 /** Load a stylesheet and wait for it. Never rejects: a missing font should not break the page. */
 export function loadStylesheet(href) {
   return new Promise((done) => {
