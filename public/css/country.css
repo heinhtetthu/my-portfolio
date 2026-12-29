@@ -40,7 +40,7 @@
 .hero .ctl {
   position: absolute;
   z-index: 2;
-  right: max(5vw, 18px);
+  left: max(5vw, 18px); /* the right corner is for Ask Me */
   bottom: 28px;
   display: flex;
   align-items: center;
@@ -56,6 +56,7 @@
   transition: opacity 0.6s;
 }
 .hero .ctl i {
+  flex: none;
   width: 10px;
   height: 10px;
   border-radius: 50%;
@@ -324,9 +325,11 @@ html.culture .facts .in > div:hover {
 
 @media (max-width: 760px) {
   .hero .ctl {
-    left: 18px;
-    right: auto;
-    bottom: 24px;
+    bottom: 20px;
+    max-width: calc(100% - 190px); /* beside Ask Me */
+    min-height: 52px;
+    border-radius: 26px;
+    line-height: 1.25;
     font-size: 13px;
   }
   html.culture section.band::before {

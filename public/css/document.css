@@ -75,6 +75,11 @@ b {
 .letter li {
   margin-bottom: 5px;
 }
+@media screen {
+  .has-ask {
+    padding-bottom: 88px; /* room for the Ask Me button */
+  }
+}
 @media screen and (max-width: 640px) {
   header,
   main {

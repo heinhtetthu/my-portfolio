@@ -6,7 +6,6 @@ const NAMES = {
   numbers: 'In numbers',
   local: 'Hello',
   skills: 'Skills',
-  ask: 'Ask me',
   projects: 'Projects',
   apps: 'Apps',
   career: 'Career',

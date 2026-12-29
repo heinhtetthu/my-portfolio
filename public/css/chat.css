@@ -1,166 +1,441 @@
-/* The "Can he do this?" chat. */
+/* The Ask Me button and its chat panel. Used on every page, also the resume and cover letter, which don't load
+   base.css. So everything it needs is here, and every class starts with am-. */
 
-.ask {
-  display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
-  gap: clamp(24px, 4vw, 60px);
+.am-button,
+.am-panel {
+  --am-deep: #34102f;
+  --am-card: #5a1a3e;
+  --am-main: #cf7f78;
+  --am-light: #fff1e2;
+  --am-focus: #7be3d3;
+  --am-on-main: var(--am-deep);
+  --am-typed: var(--am-main);
+  box-sizing: border-box;
+  font:
+    16px/1.45 Figtree,
+    system-ui,
+    sans-serif;
+}
+/* its violet is too dark for dark text */
+html[data-theme='singapore'] :is(.am-button, .am-panel) {
+  --am-on-main: #fff;
+  --am-typed: color-mix(in srgb, var(--am-main) 50%, #fff);
+}
+.am-panel * {
+  box-sizing: border-box;
+}
+.am-panel [hidden] {
+  display: none !important;
+}
+.am-button:focus-visible,
+.am-panel :focus-visible {
+  outline: 3px solid var(--am-focus);
+  outline-offset: 2px;
+}
+/* taps answer at once, with no zoom delay and no grey flash */
+.am-button,
+.am-panel button {
+  margin: 0;
+  border: 0;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* ---------- the button ---------- */
+.am-button {
+  position: fixed;
+  z-index: 45;
+  right: calc(max(1.2vw, 14px) + env(safe-area-inset-right, 0px));
+  bottom: calc(18px + env(safe-area-inset-bottom, 0px));
+  display: flex;
   align-items: center;
+  height: 56px;
+  padding: 6px;
+  border-radius: 99px;
+  background: var(--am-main);
+  color: var(--am-on-main);
+  font-weight: 600;
+  font-size: 17px;
+  box-shadow:
+    0 10px 28px -6px #000a,
+    0 0 0 1px #ffffff40 inset;
+  transition: transform 0.2s;
+  animation: am-in 0.45s cubic-bezier(0.2, 1.3, 0.4, 1) backwards;
 }
-.sugg {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 24px;
-}
-.sugg button {
-  background: #ffffff1a;
-  color: var(--cream);
-  font-size: 15px;
-  min-height: 40px;
-  padding: 8px 14px;
-  transition: background 0.25s;
-}
-.sugg button:hover {
-  background: var(--coral);
-  color: var(--plum);
-}
-.chat {
-  background: var(--wine);
-  border-radius: 24px;
-  box-shadow: 0 24px 60px #0006;
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
-}
-.ch {
-  display: flex;
-  gap: 12px;
-  align-items: center;
-  padding: 14px 18px;
-  background: #ffffff10;
-}
-.ch img {
+.am-button img {
   width: 44px;
   height: 44px;
   border-radius: 50%;
   object-fit: cover;
 }
-.ch b {
+.am-button span {
+  max-width: 90px;
+  padding: 0 14px 0 11px;
+  overflow: hidden;
+  white-space: nowrap;
+  transition:
+    max-width 0.25s,
+    padding 0.25s,
+    opacity 0.2s;
+}
+.am-button:active {
+  transform: scale(0.94);
+}
+
+/* ---------- the panel: a card beside the button ---------- */
+.am-panel {
+  position: fixed;
+  z-index: 60;
+  inset: auto calc(max(1.2vw, 14px) + env(safe-area-inset-right, 0px)) 86px auto;
+  width: 400px;
+  height: min(620px, calc(100vh - 110px));
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 1px solid #ffffff24;
+  border-radius: 24px;
+  overflow: hidden;
+  background: var(--am-card);
+  color: var(--am-light);
+  box-shadow: 0 24px 60px #0009;
+  text-align: left;
+}
+.am-panel[open] {
+  display: flex;
+  flex-direction: column;
+  transform-origin: 100% 100%;
+  animation: am-open 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.am-panel.still {
+  animation: none;
+}
+.am-panel::backdrop {
+  background: #0009;
+}
+.am-panel p {
+  margin: 0;
+  max-width: none;
+}
+.am-top {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 8px 10px 16px;
+  background: #ffffff10;
+}
+.am-top img {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+.am-top div {
+  flex: 1;
+  min-width: 0;
+  line-height: 1.25;
+}
+.am-top b {
   display: block;
+  font-weight: 600;
 }
-.ch span {
+.am-top span {
   font-size: 13px;
-  opacity: 0.75;
+  opacity: 0.8;
 }
-.log {
-  height: 400px;
+.am-panel .am-icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border-radius: 50%;
+  background: none;
+  color: inherit;
+}
+.am-icon svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.am-log {
+  position: relative;
+  flex: 1;
+  min-height: 0;
   overflow-y: auto;
-  padding: 18px;
+  overscroll-behavior: contain;
+  padding: 18px 16px;
   display: flex;
   flex-direction: column;
   gap: 10px;
-  scroll-behavior: smooth;
 }
-.log p {
+.am-log > * {
+  flex: none;
+}
+
+/* the start: "Can Allen ...?" and sample questions */
+.am-intro {
+  padding-bottom: 6px;
+}
+.am-panel .am-hook {
+  display: flex; /* text at the top */
+  width: 100%;
+  min-height: 2.3em; /* two lines, so nothing jumps while it types */
+  padding: 0;
+  background: none;
+  color: inherit;
+  text-align: left;
+  font:
+    600 30px/1.15 var(--theme-font, Urbanist),
+    Urbanist,
+    sans-serif;
+}
+.am-typed {
+  color: var(--am-typed);
+  filter: brightness(1.15);
+}
+.am-typed::after {
+  content: '';
+  display: inline-block;
+  width: 3px;
+  height: 0.9em;
+  margin-left: 3px;
+  vertical-align: -0.1em;
+  background: currentColor;
+  animation: am-blink 1s steps(2) infinite;
+}
+.am-intro p {
+  margin-top: 8px;
+  font-size: 15px;
+  opacity: 0.88;
+}
+.am-ideas,
+.am-next {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.am-ideas {
+  margin-top: 16px;
+}
+.am-panel :is(.am-ideas, .am-next) button {
+  min-height: 44px;
+  padding: 9px 15px;
+  border-radius: 22px;
+  background: #ffffff1a;
+  color: inherit;
+  font: inherit;
+  font-size: 15px;
+  text-align: left;
+  transition: background 0.2s;
+}
+.am-panel .am-ideas .am-surprise {
+  background: var(--am-main);
+  color: var(--am-on-main);
+  font-weight: 600;
+}
+.am-panel :is(.am-ideas, .am-next) button:active {
+  transform: scale(0.96);
+}
+
+/* messages */
+.am-panel .am-a,
+.am-panel .am-q {
   max-width: 88%;
   width: fit-content;
-  height: auto;
-  white-space: pre-line;
   padding: 10px 15px;
-  border-radius: 16px;
-  font-size: 16px;
-  line-height: 1.45;
-  animation: pop 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+  border-radius: 18px;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+  animation: am-pop 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
-.log .a {
-  background: var(--cream);
-  color: var(--plum);
-  border-bottom-left-radius: 4px;
+.am-panel .am-a {
   align-self: flex-start;
+  background: var(--am-light);
+  color: var(--am-deep);
+  border-bottom-left-radius: 4px;
 }
-.log .u {
-  background: var(--coral);
-  color: var(--plum);
-  border-bottom-right-radius: 4px;
+.am-panel .am-q {
   align-self: flex-end;
+  background: var(--am-main);
+  color: var(--am-on-main);
+  border-bottom-right-radius: 4px;
 }
-.typing {
+.am-dots {
   display: flex;
   gap: 5px;
 }
-.typing i {
+.am-dots i {
   width: 8px;
   height: 8px;
+  margin: 7px 0;
   border-radius: 50%;
-  background: var(--plum);
+  background: var(--am-deep);
   opacity: 0.4;
-  animation: dot 1s infinite;
+  animation: am-dot 1s infinite;
 }
-.typing i:nth-child(2) {
+.am-dots i:nth-child(2) {
   animation-delay: 0.15s;
 }
-.typing i:nth-child(3) {
+.am-dots i:nth-child(3) {
   animation-delay: 0.3s;
 }
-.askf {
+
+/* the question box */
+.am-form {
+  flex: none;
   display: flex;
   gap: 8px;
-  padding: 12px;
-  background: #00000026;
+  margin: 0;
+  padding: 10px 12px;
+  background: #00000030;
 }
-.askf input {
+.am-input {
   flex: 1;
-  min-height: 46px;
+  min-width: 0;
+  height: 48px;
+  margin: 0;
+  padding: 0 18px;
   border: 0;
   border-radius: 99px;
-  padding: 0 18px;
-  font:
-    16px Figtree,
-    sans-serif;
-  background: var(--cream);
-  color: var(--plum);
+  background: var(--am-light);
+  color: var(--am-deep);
+  font: inherit;
+  font-size: 16px; /* smaller makes iPhones zoom in */
 }
-.askf button {
-  background: var(--coral);
-  color: var(--plum);
+.am-input::placeholder {
+  color: inherit;
+  opacity: 0.65;
+}
+.am-panel .am-form button {
+  height: 48px;
+  padding: 0 20px;
+  border-radius: 99px;
+  background: var(--am-main);
+  color: var(--am-on-main);
+  font: inherit;
   font-weight: 600;
 }
-.log .fu {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  align-self: flex-start;
-  max-width: 92%;
-  animation: pop 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
-}
-.log .fu button {
-  min-height: 36px;
-  padding: 6px 12px;
-  font-size: 14px;
-  background: transparent;
-  color: var(--cream);
-  border: 1.5px solid #fff1e266;
-  transition:
-    background 0.2s,
-    color 0.2s;
-}
-.log .fu button:hover {
-  background: var(--cream);
-  color: var(--plum);
+
+@media (hover: hover) {
+  .am-button:hover {
+    transform: translateY(-3px);
+  }
+  .am-panel .am-icon:hover,
+  .am-panel :is(.am-ideas, .am-next) button:not(.am-surprise):hover {
+    background: #ffffff33;
+  }
 }
 
-@keyframes dot {
+/* ---------- phones, also on their side (same query as in js/chat/panel.js) ---------- */
+@media (max-width: 640px), (max-height: 520px) {
+  /* only the photo while reading down the page */
+  .am-button.small span {
+    max-width: 0;
+    padding: 0;
+    opacity: 0;
+  }
+  /* --am-top and --am-height follow the part of the screen that the keyboard leaves free */
+  .am-panel:modal {
+    --gap: 10px;
+    inset: calc(var(--am-top, 0px) + var(--gap)) 0 auto;
+    width: 100%;
+    height: calc(var(--am-height, 100dvh) - var(--gap));
+    border-width: 1px 0 0;
+    border-radius: 22px 22px 0 0;
+    padding-inline: env(safe-area-inset-left, 0px) env(safe-area-inset-right, 0px);
+  }
+  .am-panel:modal[open]:not(.still) {
+    animation-name: am-up;
+  }
+  .am-panel:modal.typing {
+    --gap: 0px;
+    border-radius: 0;
+  }
+  .am-panel:modal:not(.typing) .am-form {
+    padding-bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+  }
+  .am-lock {
+    overflow: hidden;
+  }
+}
+/* little height: a phone on its side, or with the keyboard open */
+@media (max-height: 520px) {
+  .am-top {
+    padding-block: 2px;
+  }
+  .am-top img {
+    width: 32px;
+    height: 32px;
+  }
+  .am-log {
+    padding-block: 10px;
+  }
+  .am-form {
+    padding-block: 6px;
+  }
+  .am-panel .am-hook {
+    min-height: 1.2em;
+    font-size: 26px;
+  }
+}
+
+@keyframes am-in {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+}
+@keyframes am-open {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.96);
+  }
+}
+@keyframes am-up {
+  from {
+    transform: translateY(60%);
+    opacity: 0;
+  }
+}
+@keyframes am-pop {
+  from {
+    transform: scale(0.8);
+    opacity: 0;
+  }
+}
+@keyframes am-dot {
   50% {
     opacity: 1;
     transform: translateY(-3px);
   }
 }
-
-@media (max-width: 900px) {
-  .ask {
-    grid-template-columns: minmax(0, 1fr);
+@keyframes am-blink {
+  50% {
+    opacity: 0;
   }
-  .log {
-    height: 360px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .am-button,
+  .am-button *,
+  .am-panel,
+  .am-panel *,
+  .am-panel *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+@media print {
+  .am-button,
+  .am-panel {
+    display: none !important;
   }
 }

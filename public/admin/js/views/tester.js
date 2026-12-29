@@ -1,4 +1,5 @@
 // Try a visitor's question: shows which written answers it finds, and starts a new one when there is none.
+import { allenIsYou } from '../../../js/chat/written-answers.js';
 import { openScreen } from '../nav.js';
 import { SECTIONS } from '../schema.js';
 import { edit, itemsOf } from '../store.js';
@@ -14,11 +15,7 @@ const NOT_KEYWORDS = new Set(
 );
 let question = ''; // kept while Allen opens an answer and comes back
 
-const clean = (text) =>
-  ` ${text
-    .toLowerCase()
-    .replace(/’/g, "'")
-    .replace(/[^a-z0-9+#'.\- ]/g, ' ')} `;
+const clean = (text) => ` ${allenIsYou(text.toLowerCase().replace(/’/g, "'")).replace(/[^a-z0-9+#'.\- ]/g, ' ')} `;
 
 /** The words of the question that an entry's keywords match. */
 function matchedWords({ match }, text) {
@@ -84,7 +81,7 @@ export function drawTester(section) {
   };
   const input = h('input', {
     value: question,
-    placeholder: 'Try a question, like: Can he set up Wi-Fi?',
+    placeholder: 'Try a question, like: Can Allen set up Wi-Fi?',
     'aria-label': 'Try a question',
     oninput,
   });

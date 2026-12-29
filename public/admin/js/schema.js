@@ -457,7 +457,7 @@ export const SECTIONS = {
     title: (item) => item.answer,
     subtitle: (item) => item.match,
     nameKey: 'answer',
-    onSite: { area: '#ask' },
+    onSite: { area: '#askPanel', openWith: '#askButton' },
     extra: 'tester',
     fields: [
       { key: 'match', label: 'Keywords', type: 'keywords', hint: 'The answer with the longest match wins' },
@@ -480,7 +480,7 @@ export const SECTIONS = {
     title: (item) => (item.answers || [])[0] || item.match,
     subtitle: (item) => item.match,
     nameKey: 'match',
-    onSite: { area: '#ask' },
+    onSite: { area: '#askPanel', openWith: '#askButton' },
     fields: [
       { key: 'match', label: 'Keywords', type: 'keywords' },
       { key: 'answers', label: 'Replies', type: 'lines' },
@@ -494,9 +494,15 @@ export const SECTIONS = {
     label: 'Chat buttons',
     view: 'object',
     path: 'chat',
-    help: 'The question buttons beside the chat, and the stock replies.',
-    onSite: { area: '#ask' },
+    help: 'The opening line and question buttons of the Ask Me chat, and the stock replies.',
+    onSite: { area: '#askPanel', openWith: '#askButton' },
     fields: [
+      {
+        key: 'hooks',
+        label: 'Endings for "Can Allen ...?"',
+        type: 'lines',
+        hint: 'The opening line types these one by one, and a tap asks it. No question mark needed',
+      },
       { key: 'suggestions', label: 'Question buttons', type: 'lines' },
       {
         key: 'openers',
