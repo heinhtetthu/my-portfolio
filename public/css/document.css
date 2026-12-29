@@ -20,7 +20,7 @@ body {
 header {
   background: linear-gradient(100deg, #0b1a3a, #16407a 70%, #1aa7bd);
   color: #fff1e2;
-  padding: 26px 46px 20px;
+  padding: 23px 46px 18px;
 }
 h1 {
   font:
@@ -38,14 +38,14 @@ a {
   color: inherit;
 }
 main {
-  padding: 9px 46px;
+  padding: 6px 46px;
 }
 h2 {
   font:
     600 11.5pt Urbanist,
     sans-serif;
   color: #7a2f54;
-  margin: 9px 0 4px;
+  margin: 7px 0 3px;
   padding-bottom: 2px;
   border-bottom: 1px solid #cf7f78;
 }

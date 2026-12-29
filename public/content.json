@@ -158,8 +158,16 @@
     "group": "net",
     "level": 3,
     "match": "lan|wan|wi-?fi|wifi|wireless|vpn|access point",
-    "how": "I planned the Wi-Fi and cabling for a 3-floor office.",
-    "proof": "Office move project"
+    "how": "I planned the Wi-Fi and cabling for a 3-floor office, and I'm OCNA Wireless certified.",
+    "proof": "OCNA Wireless certificate, office move project"
+   },
+   {
+    "name": "Omada wireless design",
+    "group": "net",
+    "level": 1,
+    "match": "omada|tp-?link|ocna|ssid|\\bpoe\\b|roaming|mesh|wireless design|site survey",
+    "how": "Newly certified: picking access points, planning channels and coverage, SSIDs and VLANs, PoE, mesh, roaming and guest portals.",
+    "proof": "OCNA Wireless certificate, Dec 2026"
    },
    {
     "name": "Routers and switches",
@@ -533,10 +541,10 @@
     "icon": "gear"
    },
    {
-    "years": "2025 to present",
+    "years": "2025 to 2026",
     "title": "BSc Information Technology (Top-Up)",
     "school": "European International University, Paris",
-    "note": "Topping up my IT experience with a full degree.",
+    "note": "All projects submitted. Waiting for the degree to be awarded.",
     "icon": "cap"
    }
   ]
@@ -639,6 +647,15 @@
    }
   ],
   "list": [
+   {
+    "name": "Omada Certified Network Administrator (OCNA) Wireless",
+    "issuer": "Omada by TP-Link",
+    "date": "2026-12",
+    "topic": "it",
+    "tags": "Omada, Wi-Fi design, VLANs, PoE, Roaming",
+    "note": "Planning, setting up and fixing business Wi-Fi. Valid to Dec 2029. No. BBC5A45ACE994A44.",
+    "link": "https://training.tp-link.com/"
+   },
    {
     "name": "Google IT Support Professional Certificate",
     "issuer": "Google, Coursera",
@@ -1174,7 +1191,7 @@
    },
    {
     "match": "weak|don.?t (you |he )?know|not good|can.?t (you |he )?do|\\bdo yet|gaps?|improv|learning next|lack",
-    "answer": "Honestly: I haven't run Azure or AWS in production, I don't have a Cisco or CompTIA certificate yet, and I haven't used ServiceNow or SCCM. My firewall skills are basic. These are next on my list, and the Google IT Support certificate gave me a solid base.",
+    "answer": "Honestly: I haven't run Azure or AWS in production, I don't have a Cisco or CompTIA certificate yet, and I haven't used ServiceNow or SCCM. My firewall skills are basic. These are next on my list, and my Google IT Support and OCNA Wireless certificates gave me a solid base.",
     "followups": [
      "Do you know Azure?",
      "What certificates do you have?"
@@ -1251,8 +1268,16 @@
     ]
    },
    {
+    "match": "ocna|omada|tp-?link|wireless (cert|exam)|wi-?fi cert",
+    "answer": "Yes, I'm an Omada Certified Network Administrator (OCNA) in Wireless. I passed TP-Link's exam in December 2026, and it's valid to December 2029. It covers choosing access points, planning channels and coverage, SSIDs and VLANs, PoE, mesh, roaming, guest portals and Wi-Fi troubleshooting. It's a new certificate, and it builds on the office Wi-Fi work I already do.",
+    "followups": [
+     "Can you set up an office network?",
+     "What certificates do you have?"
+    ]
+   },
+   {
     "match": "network|wi-?fi|wifi|lan|wan|dns|dhcp|tcp|vpn|router|switch|cabl|firewall|access point|internet",
-    "answer": "Yes. I handle TCP/IP, DNS, DHCP, LAN and Wi-Fi, VPNs and basic router and switch setup, and I directed the cabling and access points for our 3-floor office. For advanced firewall work I'd be honest that I'm at a basic level.",
+    "answer": "Yes. I handle TCP/IP, DNS, DHCP, LAN and Wi-Fi, VPNs and basic router and switch setup, and I directed the cabling and access points for our 3-floor office. When lightning took out five access points at our smart office, I had the Wi-Fi back within 1.5 working days. I'm also OCNA Wireless certified. For advanced firewall work I'd be honest that I'm at a basic level.",
     "followups": [
      "Tell me about the office move",
      "Do you have a Cisco certificate?"
@@ -1260,7 +1285,7 @@
    },
    {
     "match": "cisco|ccna|ccnp|comptia|a\\+|network\\+|security\\+",
-    "answer": "Not yet. My networking comes from real work and the Google IT Support certificate. A CCNA or CompTIA certificate is on my list.",
+    "answer": "Not yet. I do have a wireless one from TP-Link, the Omada Certified Network Administrator (OCNA) Wireless, plus the Google IT Support certificate and real work on office networks. A CCNA or CompTIA certificate is on my list.",
     "followups": [
      "What certificates do you have?"
     ]
@@ -1489,14 +1514,14 @@
    },
    {
     "match": "degree|study|educat|universit|college|bsc|bachelor|diploma|school",
-    "answer": "I'm studying for a BSc in Information Technology (top-up) at European International University, Paris (2025 to present). Before that I earned a Level 4 Diploma in Business Computing from NCC Education, UK and studied mechanical engineering at Yangon Technological University, until COVID-19 and the political crisis stopped it.",
+    "answer": "I've finished the work for my BSc in Information Technology (top-up) at European International University, Paris. All my projects are in, and I'm waiting for the degree to be awarded. Before that I earned a Level 4 Diploma in Business Computing from NCC Education, UK and studied mechanical engineering at Yangon Technological University, until COVID-19 and the political crisis stopped it.",
     "followups": [
      "What certificates do you have?"
     ]
    },
    {
     "match": "certif|qualif|course|google it",
-    "answer": "My main one is the Google IT Support Professional Certificate. I also hold certificates in Microsoft Intune, Docker, GitHub, Odoo, Power BI, SQL and Python, 30 in all. You can filter them in the Certificates section.",
+    "answer": "My main one is the Google IT Support Professional Certificate. My newest is the Omada Certified Network Administrator (OCNA) Wireless from TP-Link, passed in December 2026. I also hold certificates in Microsoft Intune, Docker, GitHub, Odoo, Power BI, SQL and Python, 31 in all. You can filter them in the Certificates section.",
     "followups": [
      "What don't you know yet?"
     ]
@@ -1636,7 +1661,7 @@
     "match": "hobb(y|ies)|free time|for fun|weekend",
     "answers": [
      "Building apps, mostly. Some people do crosswords, I ship side projects. You can see a few in the Apps section.",
-     "Side projects and learning new tools. My certificate list got to 30 somehow."
+     "Side projects and learning new tools. My certificate list got to 31 somehow."
     ],
     "followups": [
      "Which tools did you build?"
