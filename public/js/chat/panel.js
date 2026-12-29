@@ -1,10 +1,9 @@
 // The Ask Me button in the corner, and the panel it opens: a card beside the button on computers,
-// a sheet that fills the screen on phones.
+// a sheet over most of the screen on phones. A tap outside it closes it.
 import { $, $$, el, svgEl } from '../core/dom.js';
 
 /** Small in either direction, so a phone on its side also gets the sheet. Same query as in css/chat.css. */
 export const isPhone = matchMedia('(max-width: 640px), (max-height: 520px)');
-const SHRINK_AFTER = 240; // pixels from the top
 
 function icon(path) {
   const svg = svgEl(document.createDocumentFragment(), 'svg', { viewBox: '0 0 24 24', 'aria-hidden': 'true' });
@@ -16,17 +15,6 @@ export const iconButton = (label, path, onclick) => {
   node.setAttribute('aria-label', label);
   return node;
 };
-
-/** On phones: small while reading down the page, full again on the way up. */
-function shrinkOnScroll(button) {
-  let last = scrollY;
-  const update = () => {
-    if (Math.abs(scrollY - last) < 8) return;
-    button.classList.toggle('small', scrollY > last && scrollY > SHRINK_AFTER);
-    last = scrollY;
-  };
-  addEventListener('scroll', update, { passive: true });
-}
 
 /** Keep the sheet in the part of the screen that the on-screen keyboard leaves free. */
 function fitAboveKeyboard(panel) {
@@ -68,7 +56,6 @@ export function makePanel({ content, input, tools = [], isPreview, onToggle }) {
   button.setAttribute('aria-expanded', 'false');
   document.body.append(button, panel);
   fitAboveKeyboard(panel);
-  shrinkOnScroll(button);
 
   const usesSheet = () => isPhone.matches && !isPreview;
   const show = () => {
@@ -102,9 +89,20 @@ export function makePanel({ content, input, tools = [], isPreview, onToggle }) {
     document.documentElement.classList.remove('am-lock');
     changed(false);
   });
-  panel.addEventListener('click', (e) => {
-    if (e.target === panel) close(); // the strip of page above the sheet
-  });
+  // A tap outside. Runs before the page's own clicks, so a button that opens the chat still can.
+  // On phones the page behind is blocked, and a tap there counts as one on the panel itself.
+  const isOutside = ({ target, clientX, clientY }) => {
+    if (target !== panel) return !panel.contains(target) && !button.contains(target);
+    const { left, right, top: edge, bottom } = panel.getBoundingClientRect();
+    return clientX < left || clientX > right || clientY < edge || clientY > bottom;
+  };
+  document.addEventListener(
+    'click',
+    (e) => {
+      if (panel.open && !isPreview && e.isTrusted && isOutside(e)) close();
+    },
+    { capture: true },
+  );
   addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && panel.open && !$('dialog:modal')) close();
   });

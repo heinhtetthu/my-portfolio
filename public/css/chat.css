@@ -10,6 +10,7 @@
   --am-focus: #7be3d3;
   --am-on-main: var(--am-deep);
   --am-typed: var(--am-main);
+  --am-glow: color-mix(in srgb, var(--am-main) 65%, #fff);
   box-sizing: border-box;
   font:
     16px/1.45 Figtree,
@@ -20,6 +21,7 @@
 html[data-theme='singapore'] :is(.am-button, .am-panel) {
   --am-on-main: #fff;
   --am-typed: color-mix(in srgb, var(--am-main) 50%, #fff);
+  --am-glow: var(--am-main); /* stays dark enough for white text */
 }
 .am-panel * {
   box-sizing: border-box;
@@ -42,7 +44,7 @@ html[data-theme='singapore'] :is(.am-button, .am-panel) {
   -webkit-tap-highlight-color: transparent;
 }
 
-/* ---------- the button ---------- */
+/* ---------- the button: Allen's face in a glowing ring, which grows into a pill ---------- */
 .am-button {
   position: fixed;
   z-index: 45;
@@ -50,37 +52,60 @@ html[data-theme='singapore'] :is(.am-button, .am-panel) {
   bottom: calc(18px + env(safe-area-inset-bottom, 0px));
   display: flex;
   align-items: center;
-  height: 56px;
-  padding: 6px;
+  height: 60px;
+  padding: 4px;
   border-radius: 99px;
-  background: var(--am-main);
+  background: none;
   color: var(--am-on-main);
   font-weight: 600;
   font-size: 17px;
-  box-shadow:
-    0 10px 28px -6px #000a,
-    0 0 0 1px #ffffff40 inset;
   transition: transform 0.2s;
   animation: am-in 0.45s cubic-bezier(0.2, 1.3, 0.4, 1) backwards;
 }
+/* the glow */
+.am-button::before {
+  content: '';
+  position: absolute;
+  z-index: -2;
+  inset: -5px;
+  border-radius: 99px;
+  background: linear-gradient(120deg, var(--am-focus), var(--am-main), var(--am-glow));
+  filter: blur(11px);
+  animation: am-glow 3.2s ease-in-out infinite;
+}
+/* the ring, and the pill's own colour */
+.am-button::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border-radius: 99px;
+  background: linear-gradient(120deg, var(--am-focus), var(--am-main) 55%, var(--am-glow));
+  box-shadow: 0 6px 18px -6px #000a;
+}
 .am-button img {
-  width: 44px;
-  height: 44px;
+  width: 52px;
+  height: 52px;
   border-radius: 50%;
   object-fit: cover;
 }
 .am-button span {
-  max-width: 90px;
-  padding: 0 14px 0 11px;
+  max-width: 0;
   overflow: hidden;
   white-space: nowrap;
+  opacity: 0;
   transition:
-    max-width 0.25s,
-    padding 0.25s,
+    max-width 0.3s cubic-bezier(0.2, 0.8, 0.2, 1),
+    padding 0.3s cubic-bezier(0.2, 0.8, 0.2, 1),
     opacity 0.2s;
 }
+.am-button:is(:active, :focus-visible, [aria-expanded='true']) span {
+  max-width: 100px;
+  padding: 0 16px 0 11px;
+  opacity: 1;
+}
 .am-button:active {
-  transform: scale(0.94);
+  transform: scale(0.95);
 }
 
 /* ---------- the panel: a card beside the button ---------- */
@@ -325,8 +350,10 @@ html[data-theme='singapore'] :is(.am-button, .am-panel) {
 }
 
 @media (hover: hover) {
-  .am-button:hover {
-    transform: translateY(-3px);
+  .am-button:hover span {
+    max-width: 100px;
+    padding: 0 16px 0 11px;
+    opacity: 1;
   }
   .am-panel .am-icon:hover,
   .am-panel :is(.am-ideas, .am-next) button:not(.am-surprise):hover {
@@ -336,17 +363,13 @@ html[data-theme='singapore'] :is(.am-button, .am-panel) {
 
 /* ---------- phones, also on their side (same query as in js/chat/panel.js) ---------- */
 @media (max-width: 640px), (max-height: 520px) {
-  /* only the photo while reading down the page */
-  .am-button.small span {
-    max-width: 0;
-    padding: 0;
-    opacity: 0;
-  }
   /* --am-top and --am-height follow the part of the screen that the keyboard leaves free */
   .am-panel:modal {
-    --gap: 10px;
+    --gap: clamp(12px, 14dvh, 130px); /* the page shows above it: a tap there closes the chat */
     inset: calc(var(--am-top, 0px) + var(--gap)) 0 auto;
     width: 100%;
+    max-width: 640px;
+    margin-inline: auto;
     height: calc(var(--am-height, 100dvh) - var(--gap));
     border-width: 1px 0 0;
     border-radius: 22px 22px 0 0;
@@ -393,6 +416,15 @@ html[data-theme='singapore'] :is(.am-button, .am-panel) {
     transform: scale(0.6);
   }
 }
+@keyframes am-glow {
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 1;
+  }
+}
 @keyframes am-open {
   from {
     opacity: 0;
@@ -425,6 +457,7 @@ html[data-theme='singapore'] :is(.am-button, .am-panel) {
 
 @media (prefers-reduced-motion: reduce) {
   .am-button,
+  .am-button::before,
   .am-button *,
   .am-panel,
   .am-panel *,

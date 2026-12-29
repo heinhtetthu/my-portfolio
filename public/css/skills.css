@@ -392,7 +392,7 @@
 }
 
 .sknot {
-  margin-top: 22px;
+  margin-top: clamp(40px, 5vw, 60px);
   font-size: 18px;
 }
 .sknot button {
