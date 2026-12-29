@@ -1,12 +1,17 @@
 <!doctype html>
 <html lang="en">
   <head>
-    <script>
-      document.documentElement.dataset.theme = (
-        new URLSearchParams(location.search).get('for') || 'nova'
-      ).toLowerCase();
-    </script>
     <meta charset="utf-8" />
+    <!-- Hidden until it shows the right phone, colours and fonts, so nothing changes in view. document-page.js shows it. -->
+    <style>
+      html.wait body {
+        visibility: hidden;
+      }
+    </style>
+    <script>
+      document.documentElement.classList.add('wait');
+      setTimeout(() => document.documentElement.classList.remove('wait'), 5000); // in case something hangs
+    </script>
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>Hein Htet Thu cover letter</title>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=4" />
@@ -18,7 +23,15 @@
       href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Urbanist:wght@500;600&display=swap"
     />
     <link rel="stylesheet" href="/css/document.css" />
-    <script type="module" src="/js/document-page.js"></script>
+    <link rel="preload" href="/content.json" as="fetch" crossorigin />
+    <link rel="modulepreload" href="/js/core/content.js" />
+    <link rel="modulepreload" href="/js/core/dom.js" />
+    <link rel="modulepreload" href="/js/core/themes.js" />
+    <script
+      type="module"
+      src="/js/document-page.js"
+      onerror="document.documentElement.classList.remove('wait')"
+    ></script>
   </head>
   <body>
     <header>

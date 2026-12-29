@@ -358,7 +358,7 @@
     "group": "lang",
     "level": 3,
     "match": "burmese|myanmar",
-    "how": "My first language.",
+    "how": "Native speaker. I'm Burmese, born and raised, with a bit of mixed Chinese blood.",
     "proof": ""
    },
    {
@@ -1481,14 +1481,14 @@
    },
    {
     "match": "arabic|\\bhindi|\\burdu|\\bfrench|\\bgerman|\\bmandarin|\\bchinese|\\btagalog",
-    "answer": "Not yet. I speak English (C1), Burmese, and basic Japanese, Korean and Bahasa Indonesia. I'd love to pick up the local language wherever I land.",
+    "answer": "Not yet. I speak English (C1), native Burmese, and basic Japanese, Korean and Bahasa Indonesia. I'd love to pick up the local language wherever I land.",
     "followups": [
      "Where are you looking to work?"
     ]
    },
    {
     "match": "english|language|speak|communicat|japanese|korean|bahasa|indonesian|burmese|myanmar",
-    "answer": "Yes. My English is fluent (CEFR C1, British Council). I also speak Burmese, and basic Japanese, Korean and Bahasa Indonesia.",
+    "answer": "Yes. My English is fluent (CEFR C1, British Council). I'm a native Burmese speaker, and I speak basic Japanese, Korean and Bahasa Indonesia.",
     "followups": [
      "Do you train staff?"
     ]

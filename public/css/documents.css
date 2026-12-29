@@ -10,9 +10,17 @@ dialog {
   color: var(--plum);
   overflow: hidden;
 }
-dialog[open] {
+/* Laid out while closed too, so the pages inside are drawn before they are asked for. */
+dialog {
   display: flex;
   flex-direction: column;
+}
+dialog:not([open]) {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  visibility: hidden;
+  pointer-events: none;
 }
 dialog::backdrop {
   background: #150820cc;
@@ -38,9 +46,30 @@ dialog::backdrop {
   background: none;
   color: var(--plum);
 }
-dialog iframe {
+/* the pages, on top of each other. Only the open one shows, once it is ready */
+.dp {
+  position: relative;
   flex: 1;
+  display: grid;
+  place-items: center;
+}
+.dp iframe {
+  position: absolute;
+  inset: 0;
   width: 100%;
+  height: 100%;
   border: 0;
   background: #fff;
+  visibility: hidden;
+}
+dialog[open] .dp iframe.on.ready {
+  visibility: visible;
+}
+/* the note under them, for a slow connection */
+.dp p {
+  opacity: 0;
+}
+dialog[open] .dp p {
+  opacity: 0.7;
+  transition: opacity 0.2s 0.4s;
 }

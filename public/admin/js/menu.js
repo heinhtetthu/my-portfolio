@@ -1,7 +1,7 @@
 // The menu: a sidebar that folds to icons on computers, and a panel above the tab bar on phones.
 import { $, $$ } from '../../js/core/dom.js';
 import { listAllChanges } from './changes.js';
-import { SECTIONS } from './schema.js';
+import { GROUP_ICONS, SECTIONS } from './schema.js';
 import { itemsOf } from './store.js';
 import { h, iconNode, plural } from './ui.js';
 
@@ -58,6 +58,7 @@ export function drawMenu(active) {
     const title = h(
       'button',
       { type: 'button', class: 'gt', 'aria-expanded': !closedGroups.has(name), onclick },
+      iconNode(GROUP_ICONS[name]),
       h('span', {}, name),
       changed > 0 && changeBadge(changed),
       iconNode('down'),

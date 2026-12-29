@@ -8,7 +8,7 @@ export async function siteNotes(env, origin) {
   if (cache && Date.now() - cachedAt < KEEP_FOR) return cache;
   const read = async (path) => (await env.ASSETS.fetch(new Request(origin + path))).text();
   const site = JSON.parse(await read('/content.json'));
-  const resume = await read('/resume.html').then(textOf, () => '');
+  const resume = await read('/resume').then(textOf, () => '');
   const profile = site.profile || {};
   cache = {
     text: [...factsIn(site), ...(resume ? [`RESUME TEXT:\n${resume}`] : [])].join('\n'),

@@ -31,6 +31,15 @@ export const BAR_COLOURS = [
   ['var(--mint)', 'Cyan', '#9beef7'],
 ];
 
+/** Icon beside each group name in the menu, from icons.js. A new group needs one too. */
+export const GROUP_ICONS = {
+  'About me': 'about',
+  Work: 'work',
+  Learning: 'learning',
+  'Site chat': 'chat',
+  Files: 'folder',
+};
+
 const isEmpty = (value) => !String(value ?? '').trim();
 
 function hasBrokenKeywords({ match }) {
@@ -203,7 +212,7 @@ export const SECTIONS = {
       },
       { key: 'group', label: 'Group', type: 'select', options: choices(SKILL_GROUPS) },
       { key: 'how', label: 'How I use it', type: 'textarea' },
-      { key: 'proof', label: 'Proof', hint: 'A certificate or a project' },
+      { key: 'proof', label: 'Proof', hint: 'A certificate or a project. A language can go without' },
       {
         key: 'match',
         label: 'Job ad keywords',
@@ -212,7 +221,7 @@ export const SECTIONS = {
       },
     ],
     checks: [
-      { problem: 'have no proof', test: (item) => isEmpty(item.proof) },
+      { problem: 'have no proof', test: (item) => item.group !== 'lang' && isEmpty(item.proof) },
       { problem: "don't say how you use them", test: (item) => isEmpty(item.how) },
       { problem: 'have missing or broken keywords', test: hasBrokenKeywords },
     ],
