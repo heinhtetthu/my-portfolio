@@ -158,11 +158,11 @@
   color: var(--rail-dim);
   font-size: 13px;
 }
-.gt span:first-child {
+.gt > span {
   flex: 1;
   text-align: left;
 }
-.gt .ic {
+.gt .ic:last-child {
   width: 15px;
   height: 15px;
   transition: rotate 0.2s;
@@ -171,7 +171,7 @@
 .group:not(.closed) > .gt .chg {
   display: none;
 }
-.closed > .gt .ic {
+.closed > .gt .ic:last-child {
   rotate: -90deg;
 }
 .fold {
