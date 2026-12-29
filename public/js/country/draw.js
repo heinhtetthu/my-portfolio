@@ -1,54 +1,112 @@
 // Drawing helpers shared by the country scenes. Colours are [r, g, b].
 export const TAU = Math.PI * 2;
 export const between = (a, b) => a + Math.random() * (b - a);
-export const clamp = (v, min, max) => Math.max(min, Math.min(max, v));
-export const mix = (a, b, t) => a.map((v, i) => Math.round(v + (b[i] - v) * t));
-export const rgb = (c, a = 1) => `rgba(${c[0]},${c[1]},${c[2]},${a})`;
+export const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
+export const mix = (a, b, amount) => a.map((value, i) => Math.round(value + (b[i] - value) * amount));
+export const rgb = ([r, g, b], alpha = 1) => `rgba(${r},${g},${b},${alpha})`;
 
-// one glow sprite reused by fireflies, lanterns and sparks
-export function glow(col, size = 64) {
-  const c = document.createElement('canvas');
-  c.width = c.height = size;
-  const ctx = c.getContext('2d'),
-    g = ctx.createRadialGradient(size / 2, size / 2, 0, size / 2, size / 2, size / 2);
-  g.addColorStop(0, rgb(col, 1));
-  g.addColorStop(0.25, rgb(col, 0.55));
-  g.addColorStop(1, rgb(col, 0));
-  ctx.fillStyle = g;
+/** `count` random numbers from 0 to 1, for a tower's windows. Kept between frames so they don't flicker. */
+export const randomWindows = (count) => Array.from({ length: count }, () => Math.random());
+
+// ---------- shapes ----------
+export function fillCircle(ctx, x, y, radius) {
+  ctx.beginPath();
+  ctx.arc(x, y, radius, 0, TAU);
+  ctx.fill();
+}
+
+export function fillEllipse(ctx, x, y, radiusX, radiusY, rotation = 0) {
+  ctx.beginPath();
+  ctx.ellipse(x, y, radiusX, radiusY, rotation, 0, TAU);
+  ctx.fill();
+}
+
+/** A new path through [x, y] points. Fill or stroke it afterwards. */
+export function tracePoints(ctx, points) {
+  ctx.beginPath();
+  points.forEach(([x, y], i) => (i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)));
+}
+
+export function fillShape(ctx, points) {
+  tracePoints(ctx, points);
+  ctx.fill();
+}
+
+export function strokeLine(ctx, points) {
+  tracePoints(ctx, points);
+  ctx.stroke();
+}
+
+/** Draw an image with its middle at x, y. */
+export const drawCentred = (ctx, image, x, y, size) => ctx.drawImage(image, x - size / 2, y - size / 2, size, size);
+
+/** A soft round light of one colour, to draw many times: fireflies, lanterns, the sun. */
+export function glow(colour, size = 64) {
+  const canvas = document.createElement('canvas');
+  canvas.width = canvas.height = size;
+  const ctx = canvas.getContext('2d');
+  const middle = size / 2;
+  const gradient = ctx.createRadialGradient(middle, middle, 0, middle, middle, middle);
+  gradient.addColorStop(0, rgb(colour, 1));
+  gradient.addColorStop(0.25, rgb(colour, 0.55));
+  gradient.addColorStop(1, rgb(colour, 0));
+  ctx.fillStyle = gradient;
   ctx.fillRect(0, 0, size, size);
-  return c;
+  return canvas;
 }
 
-// windows for a block of towers (kept between frames so they don't flicker)
-export function randomWindows(n) {
-  return Array.from({ length: n }, () => Math.random());
+// ---------- sky and water ----------
+/** Fill the sky down to the horizon. stops: [[0, colour], [1, colour]]. `overlap` goes a bit below the horizon. */
+export function drawSky(ctx, { W }, horizon, stops, overlap = 0) {
+  const gradient = ctx.createLinearGradient(0, 0, 0, horizon);
+  for (const [place, colour] of stops) gradient.addColorStop(place, colour);
+  ctx.fillStyle = gradient;
+  ctx.fillRect(0, 0, W, horizon + overlap);
 }
 
+export const makeStars = (count, width, height, maxSize = 1.3) =>
+  Array.from({ length: count }, () => ({
+    x: between(0, width),
+    y: between(0, height),
+    size: between(0.4, maxSize),
+    phase: between(0, TAU),
+  }));
+
+/** alphaOf(phase) says how bright a star is now. */
+export function drawStars(ctx, stars, colour, alphaOf) {
+  for (const { x, y, size, phase } of stars) {
+    ctx.fillStyle = rgb(colour, alphaOf(phase));
+    ctx.fillRect(x, y, size, size);
+  }
+}
+
+const MIRROR_SCALE = 0.5;
+const WAVE_HEIGHT = 6;
+const SQUASH = 1.15; // the reflection is a bit shorter than the real thing
 const mirror = document.createElement('canvas');
 
-// mirror what is above the waterline into the water, with a gentle wave
-export function reflect(ctx, c, stage, hz, alpha, tint) {
-  const d = stage.dpr,
-    W = stage.W,
-    h = stage.H - hz,
-    sh = Math.min(hz, h * 1.15),
-    k = 0.5;
-  const ox = mirror.getContext('2d');
-  const ow = Math.ceil(W * k),
-    oh = Math.ceil(sh * k);
-  if (mirror.width !== ow || mirror.height !== oh) {
-    mirror.width = ow;
-    mirror.height = oh;
-  }
-  ox.setTransform(1, 0, 0, -1, 0, oh);
-  ox.drawImage(c, 0, (hz - sh) * d, W * d, sh * d, 0, 0, ow, oh);
+/** Mirror what is above the waterline into the water, with a gentle wave, and colour it with `tint`. */
+export function drawReflection(ctx, stage, waterline, alpha, tint) {
+  const { W, H, dpr, t } = stage;
+  const depth = H - waterline;
+  const sourceHeight = Math.min(waterline, depth * SQUASH);
+  const width = Math.ceil(W * MIRROR_SCALE);
+  const height = Math.ceil(sourceHeight * MIRROR_SCALE);
+  if (mirror.width !== width || mirror.height !== height) Object.assign(mirror, { width, height });
+  const mirrorCtx = mirror.getContext('2d');
+  mirrorCtx.setTransform(1, 0, 0, -1, 0, height);
+  const sourceTop = (waterline - sourceHeight) * dpr;
+  mirrorCtx.drawImage(stage.cv, 0, sourceTop, W * dpr, sourceHeight * dpr, 0, 0, width, height);
+
   ctx.save();
   ctx.globalAlpha = alpha;
-  for (let y = 0; y < h; y += 6) {
-    const off = Math.sin(stage.t * 2 + y * 0.08) * (1 + y * 0.04);
-    ctx.drawImage(mirror, 0, (y / 1.15) * k, ow, (6 / 1.15) * k, off, hz + y, W, 6);
+  const sliceHeight = (WAVE_HEIGHT / SQUASH) * MIRROR_SCALE;
+  for (let y = 0; y < depth; y += WAVE_HEIGHT) {
+    const shift = Math.sin(t * 2 + y * 0.08) * (1 + y * 0.04);
+    const sliceTop = (y / SQUASH) * MIRROR_SCALE;
+    ctx.drawImage(mirror, 0, sliceTop, width, sliceHeight, shift, waterline + y, W, WAVE_HEIGHT);
   }
   ctx.restore();
   ctx.fillStyle = tint;
-  ctx.fillRect(0, hz, W, h);
+  ctx.fillRect(0, waterline, W, depth);
 }

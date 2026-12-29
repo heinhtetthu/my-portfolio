@@ -39,56 +39,45 @@ html[data-theme='thailand'] h3 {
   font-weight: 600;
   letter-spacing: -0.01em;
 }
-:is(html[data-theme='dubai'], html[data-theme='singapore'], html[data-theme='malaysia'], html[data-theme='thailand'])
-  .hero {
-  height: 100svh;
-  min-height: 600px;
-  max-height: none;
-  background: var(--hero-bg);
-  display: flex;
-  padding: 0 max(5vw, 18px);
-  overflow: hidden;
-  color: #fff;
-}
-:is(html[data-theme='dubai'], html[data-theme='singapore'], html[data-theme='malaysia'], html[data-theme='thailand'])
-  .hero
-  > svg,
-:is(html[data-theme='dubai'], html[data-theme='singapore'], html[data-theme='malaysia'], html[data-theme='thailand'])
-  .hero
-  .night,
-:is(html[data-theme='dubai'], html[data-theme='singapore'], html[data-theme='malaysia'], html[data-theme='thailand'])
-  .hero
-  .hint {
-  display: none;
+/* The country heroes fill the screen with a drawn scene, instead of the main site's picture. */
+:is(html[data-theme='dubai'], html[data-theme='singapore'], html[data-theme='malaysia'], html[data-theme='thailand']) {
+  & .hero {
+    height: 100svh;
+    min-height: 600px;
+    max-height: none;
+    background: var(--hero-bg);
+    display: flex;
+    padding: 0 max(5vw, 18px);
+    overflow: hidden;
+    color: #fff;
+  }
+  & .hero > svg,
+  & .hero .night,
+  & .hero .hint {
+    display: none;
+  }
+  & .hero .copy {
+    position: relative;
+    z-index: 2;
+    margin: 0;
+    padding: 0;
+    max-width: 640px;
+    text-shadow: 0 2px 18px #0007;
+  }
+  & .hero h1 {
+    margin: 0;
+    line-height: 0.98;
+    color: #fff;
+  }
+  & .hero .copy p {
+    color: #fff;
+    opacity: 0.94;
+    max-width: 40ch;
+    margin: 18px 0 26px;
+  }
 }
 html[data-theme='dubai'] .hero canvas.scene {
   cursor: grab;
-}
-:is(html[data-theme='dubai'], html[data-theme='singapore'], html[data-theme='malaysia'], html[data-theme='thailand'])
-  .hero
-  .copy {
-  position: relative;
-  z-index: 2;
-  margin: 0;
-  padding: 0;
-  max-width: 640px;
-  text-shadow: 0 2px 18px #0007;
-}
-:is(html[data-theme='dubai'], html[data-theme='singapore'], html[data-theme='malaysia'], html[data-theme='thailand'])
-  .hero
-  h1 {
-  margin: 0;
-  line-height: 0.98;
-  color: #fff;
-}
-:is(html[data-theme='dubai'], html[data-theme='singapore'], html[data-theme='malaysia'], html[data-theme='thailand'])
-  .hero
-  .copy
-  p {
-  color: #fff;
-  opacity: 0.94;
-  max-width: 40ch;
-  margin: 18px 0 26px;
 }
 html[data-theme='dubai'] .hero {
   align-items: flex-end;
@@ -210,32 +199,30 @@ html[data-theme='singapore'] .flow li.ok::before {
 }
 
 @media (max-width: 760px) {
-  :is(html[data-theme='dubai'], html[data-theme='singapore'], html[data-theme='malaysia'], html[data-theme='thailand'])
-    .hero {
-    align-items: flex-end;
-    justify-content: flex-start;
-    text-align: left;
-    padding: 0 18px 92px;
-  }
-  :is(html[data-theme='dubai'], html[data-theme='singapore'], html[data-theme='malaysia'], html[data-theme='thailand'])
-    .hero
-    .copy {
-    align-items: flex-start;
-    padding-bottom: 0;
-  }
-  :is(html[data-theme='dubai'], html[data-theme='singapore'], html[data-theme='malaysia'], html[data-theme='thailand'])
-    .hero
-    .greet {
-    justify-content: flex-start;
-  }
-  :is(html[data-theme='dubai'], html[data-theme='singapore'], html[data-theme='malaysia'], html[data-theme='thailand'])
-    .hero
-    .scrim {
-    background: linear-gradient(to top, #0a0a14e6, #0a0a14a0 45%, transparent 72%);
-  }
-  :is(html[data-theme='dubai'], html[data-theme='singapore'], html[data-theme='malaysia'], html[data-theme='thailand'])
-    .hero
-    h1 {
-    font-size: clamp(46px, 13vw, 64px);
+  :is(
+    html[data-theme='dubai'],
+    html[data-theme='singapore'],
+    html[data-theme='malaysia'],
+    html[data-theme='thailand']
+  ) {
+    & .hero {
+      align-items: flex-end;
+      justify-content: flex-start;
+      text-align: left;
+      padding: 0 18px 92px;
+    }
+    & .hero .copy {
+      align-items: flex-start;
+      padding-bottom: 0;
+    }
+    & .hero .greet {
+      justify-content: flex-start;
+    }
+    & .hero .scrim {
+      background: linear-gradient(to top, #0a0a14e6, #0a0a14a0 45%, transparent 72%);
+    }
+    & .hero h1 {
+      font-size: clamp(46px, 13vw, 64px);
+    }
   }
 }

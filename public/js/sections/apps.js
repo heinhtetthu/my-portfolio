@@ -1,5 +1,5 @@
 // Apps carousel. The first slides come from content.json, the last two (ScreenOCR and Business card) are in index.html.
-import { $, esc, reducedMotion } from '../core/dom.js';
+import { $, esc, reducedMotion, replay } from '../core/dom.js';
 import { carousel } from './carousel.js';
 
 const list = (items, tag) => (items || []).map((item) => `<${tag}>${esc(item)}</${tag}>`).join('');
@@ -75,9 +75,8 @@ function slide(app) {
 function initScanDemo() {
   const scan = $('#scan');
   $('#scanb').onclick = () => {
-    scan.classList.remove('go', 'ok');
-    void scan.offsetWidth;
-    scan.classList.add('go');
+    scan.classList.remove('ok');
+    replay(scan, 'go');
     setTimeout(
       () => {
         $('#hud').textContent = 'Text copied';

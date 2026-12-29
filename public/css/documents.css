@@ -1,6 +1,9 @@
 /* Resume and cover letter pop-up. */
 
+/* Laid out while closed too, so the pages inside are drawn before they are asked for. */
 dialog {
+  display: flex;
+  flex-direction: column;
   border: 0;
   padding: 0;
   width: min(900px, 96vw);
@@ -9,11 +12,6 @@ dialog {
   background: var(--cream);
   color: var(--plum);
   overflow: hidden;
-}
-/* Laid out while closed too, so the pages inside are drawn before they are asked for. */
-dialog {
-  display: flex;
-  flex-direction: column;
 }
 dialog:not([open]) {
   position: fixed;

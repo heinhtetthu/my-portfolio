@@ -297,12 +297,6 @@ html.culture .facts .in > div:hover {
     transform: translateY(30px);
   }
 }
-@keyframes pop {
-  from {
-    transform: scale(0.7);
-    opacity: 0;
-  }
-}
 @keyframes trail {
   to {
     transform: translateY(14px) scale(0.2);

@@ -1,5 +1,5 @@
 // Things that happen when a block scrolls into view: it rises in, and numbers count up.
-import { $$, reducedMotion } from '../core/dom.js';
+import { $$, onFirstView, reducedMotion } from '../core/dom.js';
 
 function countUp(node) {
   const target = +node.dataset.n;
@@ -13,16 +13,8 @@ function countUp(node) {
 }
 
 export function initEntrances() {
-  const observer = new IntersectionObserver(
-    (entries) => {
-      for (const { isIntersecting, target } of entries) {
-        if (!isIntersecting) continue;
-        observer.unobserve(target);
-        if (target.dataset.n && !reducedMotion) countUp(target);
-        else target.classList.add('on');
-      }
-    },
-    { threshold: 0.15 },
-  );
-  $$('.rise,[data-n]').forEach((node) => observer.observe(node));
+  onFirstView($$('.rise,[data-n]'), 0.15, (node) => {
+    if (node.dataset.n && !reducedMotion) countUp(node);
+    else node.classList.add('on');
+  });
 }

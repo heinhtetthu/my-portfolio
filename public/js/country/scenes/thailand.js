@@ -1,179 +1,196 @@
 // Thailand: Yi Peng lanterns over the temple river. Tap to release a lantern.
-import { TAU, between, clamp, glow, reflect } from '../draw.js';
+import {
+  TAU,
+  between,
+  clamp,
+  drawCentred,
+  drawReflection,
+  drawSky,
+  drawStars,
+  fillCircle,
+  fillEllipse,
+  fillShape,
+  glow,
+  makeStars,
+} from '../draw.js';
+
+const SKY = [
+  [0, '#0e0a26'],
+  [0.6, '#3d1638'],
+  [1, '#b0563a'],
+];
+const SILHOUETTE = '#1e0d1e';
+const RIM_LIGHT = 'rgba(240,180,90,.55)';
+const PRANG_STEPS = 9;
+const MAX_LANTERNS = 90;
+
+/** size: 1 is close, 0.35 is far away. Far lanterns are smaller and rise slower. */
+const makeLantern = (x, y, size) => ({ x, y, size, phase: between(0, TAU), speed: between(14, 30) });
 
 export const scene = {
-  init(stage) {
-    const { W, H } = stage;
-    this.horizon = H * (W < 700 ? 0.48 : 0.7);
+  init({ W, H, isNarrow }) {
+    this.horizon = H * (isNarrow ? 0.48 : 0.7);
     this.scale = Math.min(W / 1400, H / 820) * 1.05 + 0.2;
-    this.ln =
-      this.ln ||
-      Array.from({ length: W < 700 ? 10 : 18 }, () =>
-        this.lantern(between(0, W), between(H * 0.05, this.horizon), between(0.35, 0.9)),
-      );
-    this.kr = Array.from({ length: 5 }, () => ({
+    this.moonGlow ??= glow([255, 230, 190], 200);
+    this.flameGlow ??= glow([255, 190, 90], 128);
+    this.lanterns ??= Array.from({ length: isNarrow ? 10 : 18 }, () =>
+      makeLantern(between(0, W), between(H * 0.05, this.horizon), between(0.35, 0.9)),
+    );
+    this.krathongs = Array.from({ length: 5 }, () => ({
       x: between(0, W),
       y: this.horizon + between(0.25, 0.85) * (H - this.horizon),
-      v: between(6, 14),
+      speed: between(6, 14),
     }));
-    this.stars = Array.from({ length: 100 }, () => ({
-      x: between(0, W),
-      y: between(0, this.horizon * 0.8),
-      r: between(0.4, 1.3),
-      p: between(0, TAU),
-    }));
-    this.next = 0;
+    this.stars = makeStars(100, W, this.horizon * 0.8);
+    this.nextLantern = 0; // seconds
   },
-  lantern(x, y, z) {
-    return { x, y, z, p: between(0, TAU), v: between(14, 30) };
-  },
-  tap(stage) {
+
+  tap({ px, py }) {
     for (let i = 0; i < 3; i++)
-      this.ln.push(this.lantern(stage.px + between(-30, 30), stage.py + between(-10, 20), between(0.8, 1.1)));
+      this.lanterns.push(makeLantern(px + between(-30, 30), py + between(-10, 20), between(0.8, 1.1)));
   },
+
   draw(ctx, stage, dt) {
-    const { W, H } = stage,
-      hz = this.horizon,
-      s = this.scale;
-    let g = ctx.createLinearGradient(0, 0, 0, hz);
-    g.addColorStop(0, '#0e0a26');
-    g.addColorStop(0.6, '#3d1638');
-    g.addColorStop(1, '#b0563a');
-    ctx.fillStyle = g;
-    ctx.fillRect(0, 0, W, hz + 4);
-    for (const p of this.stars) {
-      ctx.fillStyle = `rgba(255,240,220,${0.3 + 0.3 * Math.sin(stage.t * 1.2 + p.p)})`;
-      ctx.fillRect(p.x, p.y, p.r, p.r);
+    const { W, H, isNarrow, t } = stage;
+    const { horizon } = this;
+    drawSky(ctx, stage, horizon, SKY, 4);
+    drawStars(ctx, this.stars, [255, 240, 220], (phase) => 0.3 + 0.3 * Math.sin(t * 1.2 + phase));
+    this.drawMoon(ctx, W * 0.2, H * 0.18);
+    this.drawTemple(ctx, W * (isNarrow ? 0.62 : 0.68));
+    this.drawHall(ctx, W * (isNarrow ? 0.16 : 0.3));
+    ctx.fillStyle = '#160a17'; // river bank
+    ctx.fillRect(0, horizon - 6, W, 10);
+    drawReflection(ctx, stage, horizon, 0.4, 'rgba(30,10,30,.4)');
+    for (const krathong of this.krathongs) {
+      krathong.x += krathong.speed * dt;
+      if (krathong.x > W + 40) krathong.x = -40;
+      this.drawKrathong(ctx, stage, krathong);
     }
-    ctx.drawImage(
-      this.mg || (this.mg = glow([255, 230, 190], 200)),
-      W * 0.2 - 90 * s,
-      H * 0.18 - 90 * s,
-      180 * s,
-      180 * s,
-    );
+    this.moveLanterns(stage, dt);
+    for (const lantern of this.lanterns) this.drawLantern(ctx, stage, lantern);
+    this.lanterns = this.lanterns.slice(-MAX_LANTERNS);
+  },
+
+  drawMoon(ctx, x, y) {
+    drawCentred(ctx, this.moonGlow, x, y, 180 * this.scale);
     ctx.fillStyle = '#fff1d8';
-    ctx.beginPath();
-    ctx.arc(W * 0.2, H * 0.18, 26 * s, 0, TAU);
-    ctx.fill();
-    // temple: Wat Arun style prangs plus a tiered roof
-    const tc = W * (W < 700 ? 0.62 : 0.68),
-      sil = '#1e0d1e',
-      rim = 'rgba(240,180,90,.55)';
-    const prang = (cx, h, w) => {
-      ctx.beginPath();
-      ctx.moveTo(cx - w, hz);
-      const steps = 9;
-      for (let i = 0; i <= steps; i++) {
-        const f = i / steps,
-          ww = w * (1 - f * 0.82) * (1 + 0.06 * Math.sin(i * 1.7)),
-          yy = hz - h * f * 0.86;
-        ctx.lineTo(cx - ww, yy);
-        ctx.lineTo(cx - ww * 0.9, yy - h * 0.04);
-      }
-      ctx.quadraticCurveTo(cx - w * 0.14, hz - h * 0.98, cx, hz - h);
-      ctx.quadraticCurveTo(cx + w * 0.14, hz - h * 0.98, cx + w * 0.18, hz - h * 0.9);
-      for (let i = steps; i >= 0; i--) {
-        const f = i / steps,
-          ww = w * (1 - f * 0.82) * (1 + 0.06 * Math.sin(i * 1.7)),
-          yy = hz - h * f * 0.86;
-        ctx.lineTo(cx + ww * 0.9, yy - h * 0.04);
-        ctx.lineTo(cx + ww, yy);
-      }
-      ctx.closePath();
-      ctx.fillStyle = sil;
-      ctx.fill();
-      ctx.strokeStyle = rim;
-      ctx.lineWidth = 1.2;
-      ctx.stroke();
-      ctx.fillRect(cx - 1 * s, hz - h * 1.12, 2 * s, h * 0.14);
-    };
-    prang(tc - 150 * s, 190 * s, 34 * s);
-    prang(tc + 150 * s, 190 * s, 34 * s);
-    prang(tc, 330 * s, 62 * s);
-    const rx = W * (W < 700 ? 0.16 : 0.3),
-      rw = 120 * s;
-    ctx.fillStyle = sil;
-    for (let i = 0; i < 3; i++) {
-      const y = hz - 40 * s - i * 34 * s,
-        w = rw - i * 30 * s;
-      ctx.beginPath();
-      ctx.moveTo(rx - w, y + 30 * s);
-      ctx.lineTo(rx, y - 24 * s);
-      ctx.lineTo(rx + w, y + 30 * s);
-      ctx.fill();
-      ctx.strokeStyle = rim;
-      ctx.lineWidth = 1.5;
-      ctx.beginPath();
-      ctx.moveTo(rx + w, y + 30 * s);
-      ctx.quadraticCurveTo(rx + w + 10 * s, y + 28 * s, rx + w + 12 * s, y + 14 * s);
-      ctx.moveTo(rx - w, y + 30 * s);
-      ctx.quadraticCurveTo(rx - w - 10 * s, y + 28 * s, rx - w - 12 * s, y + 14 * s);
-      ctx.stroke();
-    }
-    ctx.fillRect(rx - rw * 0.8, hz - 40 * s, rw * 1.6, 44 * s);
-    ctx.fillRect(rx - 1, hz - 150 * s, 2, 50 * s);
-    ctx.fillStyle = '#160a17';
-    ctx.fillRect(0, hz - 6, W, 10);
-    reflect(ctx, stage.cv, stage, hz, 0.4, 'rgba(30,10,30,.4)');
-    // krathongs on the river
-    for (const k of this.kr) {
-      k.x += k.v * dt;
-      if (k.x > W + 40) k.x = -40;
-      const yy = k.y + Math.sin(stage.t * 2 + k.x * 0.03) * 2;
-      ctx.drawImage(this.lg || (this.lg = glow([255, 190, 90], 128)), k.x - 40, yy - 48, 80, 80);
-      ctx.fillStyle = '#2f6b3a';
-      ctx.beginPath();
-      ctx.ellipse(k.x, yy, 20, 6, 0, 0, TAU);
-      ctx.fill();
-      ctx.fillStyle = '#e3a3b8';
-      for (let i = -2; i <= 2; i++) {
-        ctx.beginPath();
-        ctx.ellipse(k.x + i * 6, yy - 5, 4, 7, i * 0.3, 0, TAU);
-        ctx.fill();
-      }
-      ctx.fillStyle = '#fff3c0';
-      ctx.fillRect(k.x - 1, yy - 16, 2, 8);
-      ctx.fillStyle = '#ffb347';
-      ctx.beginPath();
-      ctx.ellipse(k.x, yy - 19 + Math.sin(stage.t * 12 + k.x) * 0.6, 2, 3.5, 0, 0, TAU);
-      ctx.fill();
-    }
-    // lanterns rise
-    this.next -= dt;
-    if (this.next < 0) {
-      this.next = between(0.9, 1.8);
-      this.ln.push(this.lantern(between(0, W), H + 20, between(0.35, 0.9)));
-    }
-    const gl = this.lg;
-    this.ln = this.ln.filter((l) => {
-      l.p += dt;
-      l.y -= l.v * dt * l.z;
-      l.x += Math.sin(l.p * 0.8) * 8 * dt + 4 * dt;
-      if (l.y < -40) return false;
-      const z = l.z * s * 1.1,
-        fl = 0.85 + 0.15 * Math.sin(l.p * 9),
-        a = clamp(l.y / (H * 0.25), 0, 1);
-      ctx.globalAlpha = a;
-      ctx.drawImage(gl, l.x - 34 * z, l.y - 30 * z, 68 * z, 68 * z);
-      const lg = ctx.createLinearGradient(0, l.y - 16 * z, 0, l.y + 14 * z);
-      lg.addColorStop(0, `rgba(255,${(200 * fl) | 0},120,1)`);
-      lg.addColorStop(1, 'rgba(230,90,40,1)');
-      ctx.fillStyle = lg;
-      ctx.beginPath();
-      ctx.moveTo(l.x - 11 * z, l.y - 16 * z);
-      ctx.quadraticCurveTo(l.x, l.y - 20 * z, l.x + 11 * z, l.y - 16 * z);
-      ctx.lineTo(l.x + 8 * z, l.y + 12 * z);
-      ctx.lineTo(l.x - 8 * z, l.y + 12 * z);
-      ctx.closePath();
-      ctx.fill();
-      ctx.fillStyle = '#fff6c8';
-      ctx.beginPath();
-      ctx.arc(l.x, l.y + 10 * z, 2.2 * z, 0, TAU);
-      ctx.fill();
-      ctx.globalAlpha = 1;
-      return true;
+    fillCircle(ctx, x, y, 26 * this.scale);
+  },
+
+  /** Three towers in the style of Wat Arun. */
+  drawTemple(ctx, x) {
+    const s = this.scale;
+    this.drawPrang(ctx, x - 150 * s, 190 * s, 34 * s);
+    this.drawPrang(ctx, x + 150 * s, 190 * s, 34 * s);
+    this.drawPrang(ctx, x, 330 * s, 62 * s);
+  },
+
+  drawPrang(ctx, x, height, halfWidth) {
+    const ground = this.horizon;
+    // each step of the outline: how far from the middle, and how high
+    const steps = Array.from({ length: PRANG_STEPS + 1 }, (_, i) => {
+      const part = i / PRANG_STEPS;
+      return {
+        out: halfWidth * (1 - part * 0.82) * (1 + 0.06 * Math.sin(i * 1.7)),
+        y: ground - height * part * 0.86,
+      };
     });
-    if (this.ln.length > 90) this.ln.splice(0, this.ln.length - 90);
+    const stepHeight = height * 0.04;
+    ctx.beginPath();
+    ctx.moveTo(x - halfWidth, ground);
+    for (const { out, y } of steps) {
+      ctx.lineTo(x - out, y);
+      ctx.lineTo(x - out * 0.9, y - stepHeight);
+    }
+    ctx.quadraticCurveTo(x - halfWidth * 0.14, ground - height * 0.98, x, ground - height);
+    ctx.quadraticCurveTo(x + halfWidth * 0.14, ground - height * 0.98, x + halfWidth * 0.18, ground - height * 0.9);
+    for (const { out, y } of steps.toReversed()) {
+      ctx.lineTo(x + out * 0.9, y - stepHeight);
+      ctx.lineTo(x + out, y);
+    }
+    ctx.closePath();
+    ctx.fillStyle = SILHOUETTE;
+    ctx.fill();
+    ctx.strokeStyle = RIM_LIGHT;
+    ctx.lineWidth = 1.2;
+    ctx.stroke();
+    ctx.fillRect(x - this.scale, ground - height * 1.12, 2 * this.scale, height * 0.14);
+  },
+
+  /** A temple hall with a three-tiered roof and curled roof ends. */
+  drawHall(ctx, x) {
+    const { horizon, scale: s } = this;
+    const roofWidth = 120 * s;
+    ctx.fillStyle = SILHOUETTE;
+    ctx.strokeStyle = RIM_LIGHT;
+    ctx.lineWidth = 1.5;
+    for (let tier = 0; tier < 3; tier++) {
+      const y = horizon - 40 * s - tier * 34 * s;
+      const halfWidth = roofWidth - tier * 30 * s;
+      fillShape(ctx, [
+        [x - halfWidth, y + 30 * s],
+        [x, y - 24 * s],
+        [x + halfWidth, y + 30 * s],
+      ]);
+      ctx.beginPath();
+      for (const side of [1, -1]) {
+        const end = x + side * halfWidth;
+        ctx.moveTo(end, y + 30 * s);
+        ctx.quadraticCurveTo(end + side * 10 * s, y + 28 * s, end + side * 12 * s, y + 14 * s);
+      }
+      ctx.stroke();
+    }
+    ctx.fillRect(x - roofWidth * 0.8, horizon - 40 * s, roofWidth * 1.6, 44 * s);
+    ctx.fillRect(x - 1, horizon - 150 * s, 2, 50 * s);
+  },
+
+  /** A floating basket with flowers and a candle. */
+  drawKrathong(ctx, { t }, { x, y: restingY }) {
+    const y = restingY + Math.sin(t * 2 + x * 0.03) * 2;
+    drawCentred(ctx, this.flameGlow, x, y - 8, 80);
+    ctx.fillStyle = '#2f6b3a';
+    fillEllipse(ctx, x, y, 20, 6);
+    ctx.fillStyle = '#e3a3b8';
+    for (let petal = -2; petal <= 2; petal++) fillEllipse(ctx, x + petal * 6, y - 5, 4, 7, petal * 0.3);
+    ctx.fillStyle = '#fff3c0';
+    ctx.fillRect(x - 1, y - 16, 2, 8);
+    ctx.fillStyle = '#ffb347';
+    fillEllipse(ctx, x, y - 19 + Math.sin(t * 12 + x) * 0.6, 2, 3.5);
+  },
+
+  /** Lanterns rise and sway. A new one starts below the canvas every second or two. */
+  moveLanterns({ W, H }, dt) {
+    this.nextLantern -= dt;
+    if (this.nextLantern < 0) {
+      this.nextLantern = between(0.9, 1.8);
+      this.lanterns.push(makeLantern(between(0, W), H + 20, between(0.35, 0.9)));
+    }
+    for (const lantern of this.lanterns) {
+      lantern.phase += dt;
+      lantern.y -= lantern.speed * dt * lantern.size;
+      lantern.x += Math.sin(lantern.phase * 0.8) * 8 * dt + 4 * dt;
+    }
+    this.lanterns = this.lanterns.filter(({ y }) => y >= -40);
+  },
+
+  drawLantern(ctx, { H }, { x, y, size, phase }) {
+    const s = size * this.scale * 1.1;
+    const flicker = 0.85 + 0.15 * Math.sin(phase * 9);
+    ctx.globalAlpha = clamp(y / (H * 0.25), 0, 1); // fades out near the top
+    ctx.drawImage(this.flameGlow, x - 34 * s, y - 30 * s, 68 * s, 68 * s);
+    const paper = ctx.createLinearGradient(0, y - 16 * s, 0, y + 14 * s);
+    paper.addColorStop(0, `rgba(255,${(200 * flicker) | 0},120,1)`);
+    paper.addColorStop(1, 'rgba(230,90,40,1)');
+    ctx.fillStyle = paper;
+    ctx.beginPath();
+    ctx.moveTo(x - 11 * s, y - 16 * s);
+    ctx.quadraticCurveTo(x, y - 20 * s, x + 11 * s, y - 16 * s);
+    ctx.lineTo(x + 8 * s, y + 12 * s);
+    ctx.lineTo(x - 8 * s, y + 12 * s);
+    ctx.closePath();
+    ctx.fill();
+    ctx.fillStyle = '#fff6c8';
+    fillCircle(ctx, x, y + 10 * s, 2.2 * s);
+    ctx.globalAlpha = 1;
   },
 };

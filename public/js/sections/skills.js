@@ -7,10 +7,13 @@ const filterButton = (key, content) => `<button type="button" data-k="${key}" ar
 
 export function initSkills({ site }, { askChat }) {
   const { list: skills, gaps, roles } = site.skills;
-  const chips = renderChips(skills);
-  const skillOf = (chip) => skills[+chip.dataset.i];
+  const chips = renderChips(skills).map((node, i) => ({ node, skill: skills[i] }));
+  const filterBy = initBrowse(chips, askChat);
+  initMatcher(chips, { gaps, roles }, filterBy);
+  initViewSwitch();
+}
 
-  // ---------- browse ----------
+function renderFilters(skills) {
   $('#skStat').innerHTML = [3, 2, 1]
     .map((level) => {
       const count = skills.filter((skill) => +skill.level === level).length;
@@ -20,13 +23,21 @@ export function initSkills({ site }, { askChat }) {
   $('#skTabs').innerHTML = [['hit', 'Your match'], ['all', 'All'], ...Object.entries(GROUPS)]
     .map(([key, name]) => filterButton(key, name))
     .join('');
-  const filters = $$('#skTabs button,#skStat button');
-  const matchTab = $('#skTabs [data-k=hit]');
-  matchTab.hidden = true;
+  return $$('#skTabs button,#skStat button');
+}
 
-  const showSkill = (chip) => {
-    const skill = skillOf(chip);
-    press(chips, chip);
+/**
+ * The skill cloud, its filters and the card of one skill. chips: [{ node, skill }].
+ * Returns filterBy(key). key: 'all', 'hit' (fits the job ad), a level such as 'l3', or a group.
+ */
+function initBrowse(chips, askChat) {
+  const filters = renderFilters(chips.map(({ skill }) => skill));
+
+  const showSkill = ({ node, skill }) => {
+    press(
+      chips.map((chip) => chip.node),
+      node,
+    );
     $('#skDet').innerHTML = `<span class="kick">${GROUPS[skill.group]}</span><h3>${esc(skill.name)}</h3>
       <p class="lvl">${levelBars(skill.level)} ${LEVELS[skill.level]}</p><p>${esc(skill.how)}</p>
       ${skill.proof ? `<p class="small">Proof: ${esc(skill.proof)}</p>` : ''}
@@ -36,38 +47,48 @@ export function initSkills({ site }, { askChat }) {
       askChat(`Tell me about ${skill.name.toLowerCase()}`);
     };
   };
-  const passes = {
-    all: () => true,
-    hit: (chip) => chip.classList.contains('hit'),
-    l3: (chip) => +skillOf(chip).level === 3,
-    l2: (chip) => +skillOf(chip).level === 2,
-    l1: (chip) => +skillOf(chip).level === 1,
+  const passes = ({ node, skill }, key) => {
+    if (key === 'all') return true;
+    if (key === 'hit') return node.classList.contains('hit');
+    return key === `l${skill.level}` || key === skill.group;
   };
   const filterBy = (key) => {
-    const isShown = passes[key] || ((chip) => skillOf(chip).group === key);
-    filters.forEach((button) => button.setAttribute('aria-pressed', button.dataset.k === key));
-    chips.forEach((chip) => (chip.hidden = !isShown(chip)));
-    const first = chips.find((chip) => !chip.hidden);
+    press(
+      filters,
+      filters.find((button) => button.dataset.k === key),
+    );
+    for (const chip of chips) chip.node.hidden = !passes(chip, key);
+    const first = chips.find(({ node }) => !node.hidden);
     if (first) showSkill(first);
   };
 
   for (const chip of chips) {
-    chip.onclick = () => showSkill(chip);
-    chip.onpointerenter = (e) => {
+    chip.node.onclick = () => showSkill(chip);
+    chip.node.onpointerenter = (e) => {
       if (e.pointerType === 'mouse') showSkill(chip);
     };
   }
   for (const button of filters) button.onclick = () => filterBy(button.dataset.k);
   filterBy('sup');
 
-  // ---------- match a job ad ----------
+  return filterBy;
+}
+
+/** The box where visitors paste a job ad, or pick a sample role. */
+function initMatcher(chips, { gaps, roles }, filterBy) {
+  const matchTab = $('#skTabs [data-k=hit]');
+  matchTab.hidden = true;
+
   const match = (ad) => {
     const text = ` ${ad.toLowerCase()} `;
     const mentions = (item) => new RegExp(item.match).test(text);
-    const hits = chips.filter((chip) => mentions(skillOf(chip)));
+    const hits = chips.filter(({ skill }) => mentions(skill));
     const missing = gaps.filter(mentions).map((gap) => gap.label);
-    chips.forEach((chip) => chip.classList.toggle('hit', hits.includes(chip)));
-    renderResult(hits.map(skillOf), missing);
+    for (const chip of chips) chip.node.classList.toggle('hit', hits.includes(chip));
+    renderResult(
+      hits.map(({ skill }) => skill),
+      missing,
+    );
     if (!hits.length && !missing.length) return;
     matchTab.hidden = !hits.length;
     filterBy(hits.length ? 'hit' : 'all');
@@ -89,8 +110,6 @@ export function initSkills({ site }, { askChat }) {
     if (ad) match(ad);
     else adBox.focus();
   };
-
-  initViewSwitch();
 }
 
 function renderChips(skills) {

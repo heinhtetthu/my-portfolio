@@ -1,5 +1,5 @@
 // Shared carousel: a scroll-snap track with tabs, arrows and dots. Used by Projects and Apps.
-import { $, $$, press, scrollBehavior } from '../core/dom.js';
+import { $, $$, esc, press, scrollBehavior } from '../core/dom.js';
 
 /**
  * Turn a track into a carousel. `id` is the prefix of its elements in index.html:
@@ -11,8 +11,10 @@ export function carousel(id, names) {
   const slides = [...track.children];
   let current = 0;
 
-  tabList.replaceChildren(...names.map((name) => tabButton(name)));
-  $(`#${id}D`).replaceChildren(...names.map((name) => dotButton(name)));
+  tabList.innerHTML = names.map((name) => `<button type="button" role="tab">${esc(name)}</button>`).join('');
+  $(`#${id}D`).innerHTML = names
+    .map((name) => `<button type="button" aria-label="Go to ${esc(name)}"></button>`)
+    .join('');
   const tabs = $$('button', tabList);
   const dots = $$(`#${id}D button`);
 
@@ -53,19 +55,4 @@ export function carousel(id, names) {
   // slides added in front of the first one would otherwise leave the track scrolled to the old first slide
   track.scrollTo({ left: 0, behavior: 'instant' });
   mark(0);
-}
-
-function tabButton(name) {
-  const button = document.createElement('button');
-  button.type = 'button';
-  button.setAttribute('role', 'tab');
-  button.textContent = name;
-  return button;
-}
-
-function dotButton(name) {
-  const button = document.createElement('button');
-  button.type = 'button';
-  button.setAttribute('aria-label', `Go to ${name}`);
-  return button;
 }
