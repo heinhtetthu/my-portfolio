@@ -249,6 +249,34 @@ export function paintDomes(ctx) {
   }
 }
 
+export const BANK_BOX = [-330, 260, 150];
+
+/** The near bank of the gardens: a dark slope of plants with small lamps, rising towards the right. */
+export function paintBank(ctx) {
+  const random = seededRandom(59);
+  const height = (x) => 74 * Math.min(1, Math.max(0, (x + 320) / 170)) ** 0.7 + Math.sin(x * 0.03) * 4;
+  const slope = [];
+  for (let x = -320; x <= 260; x += 10) slope.push([x, height(x)]);
+  ctx.fillStyle = upwards(ctx, 0, 90, [
+    [0, '#070d1f'],
+    [1, '#123230'],
+  ]);
+  fillShape(ctx, [[-320, 0], ...slope, [260, 0]]);
+  // leaves: lighter on top, where the lamps and the trees shine on them
+  for (let i = 0; i < 1500; i++) {
+    const x = -316 + random() * 576;
+    const depth = random() ** 1.6;
+    const y = height(x) * (1 - depth) + random() * 7 * (1 - depth);
+    ctx.fillStyle = depth < 0.18 ? ['#27584a', '#356b52', '#3b4f78'][i % 3] : ['#0d2128', '#12302f', '#0a1826'][i % 3];
+    fillEllipse(ctx, x, y, 2 + random() * 4, 1.4 + random() * 2.4, random() * 2 - 1);
+  }
+  for (let i = 0; i < 46; i++) {
+    const x = -290 + random() * 550;
+    ctx.fillStyle = rgb(WARM_LIGHT, 0.35 + random() * 0.5);
+    fillCircle(ctx, x, height(x) * (0.35 + random() * 0.6), 0.9);
+  }
+}
+
 // A Supertree is 100 units tall. The trunk is a picture, the canopy is drawn live because its lights change colour.
 export const TRUNK_BOX = [-16, 16, 90];
 const CANOPY_FROM = 50;

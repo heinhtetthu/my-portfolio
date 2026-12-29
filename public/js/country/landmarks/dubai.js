@@ -406,40 +406,202 @@ export function paintEmiratesTowers(ctx, { tone, lights }) {
   }
 }
 
-// ---------- Cayan Tower ----------
-// 306 units tall, and it turns a quarter from the ground to the roof.
-export const CAYAN_BOX = [-40, 40, 310];
+// ---------- Dubai Frame ----------
+// 150 units tall and 93 wide, like the real one in metres: a golden picture frame with a glass bridge on top.
+export const FRAME_BOX = [-56, 56, 154];
 
-export function paintCayanTower(ctx, { tone, lights }) {
-  const random = seededRandom(31);
-  const floors = 74;
-  const floorHeight = 306 / floors;
-  for (let floor = 0; floor < floors; floor++) {
-    const turn = 0.35 + (floor / floors) * (Math.PI / 2);
-    const corners = [0, 1, 2, 3].map((i) => {
-      const angle = turn + [0.62, Math.PI - 0.62, Math.PI + 0.62, -0.62][i];
-      return [Math.cos(angle) * 34, Math.sin(angle)];
-    });
-    // show the two sides that face us, each with its own light
-    corners.forEach(([x0, depth0], i) => {
-      const [x1, depth1] = corners[(i + 1) % 4];
-      if (x1 >= x0) return; // this side faces away
-      const facing = Math.abs(depth1 - depth0);
-      const isLeft = depth0 < depth1;
-      const colour = mix(isLeft ? [222, 216, 206] : [150, 152, 162], GLASS, facing * 0.25);
-      const y = floor * floorHeight;
-      ctx.fillStyle = rgb(tone(colour));
-      ctx.fillRect(x1, y, x0 - x1, floorHeight + 0.4);
-      ctx.fillStyle = rgb(tone([58, 72, 94]), 0.8);
-      ctx.fillRect(x1 + 1, y + 1.2, x0 - x1 - 2, 1.9);
-      if (lights && random() > 0.35) {
-        ctx.fillStyle = rgb(WARM_LIGHT, 0.3 + random() * 0.5);
-        const place = random();
-        ctx.fillRect(x1 + (x0 - x1) * place * 0.7, y + 1.2, (x0 - x1) * 0.25, 1.9);
+export function paintDubaiFrame(ctx, { tone, lights }) {
+  const gold = (colour) => rgb(lights ? mix(tone(colour), [255, 196, 92], 0.62) : tone(colour));
+  const half = 46.5;
+  const leg = 13;
+  // the low hall at its feet
+  ctx.fillStyle = rgb(tone([206, 188, 160]));
+  ctx.fillRect(-54, 0, 108, 7);
+  ctx.fillStyle = lights ? 'rgba(255,220,150,.9)' : rgb(tone([84, 98, 112]));
+  ctx.fillRect(-50, 2, 100, 3);
+
+  // the inner sides, which show that the frame is thick
+  ctx.fillStyle = gold([128, 86, 34]);
+  ctx.fillRect(-half + leg, 7, 3, 127);
+  ctx.fillRect(-half + leg, 131, 2 * (half - leg), 4);
+  for (const left of [-half, half - leg]) {
+    ctx.fillStyle = across(ctx, left, left + leg, [
+      [0, gold([190, 138, 58])],
+      [0.3, gold([255, 226, 142])],
+      [0.65, gold([222, 172, 78])],
+      [1, gold([150, 102, 42])],
+    ]);
+    ctx.fillRect(left, 5, leg, 145);
+  }
+  ctx.fillStyle = upwards(ctx, 134, 150, [
+    [0, gold([176, 124, 50])],
+    [0.5, gold([244, 206, 116])],
+    [1, gold([255, 232, 156])],
+  ]);
+  ctx.fillRect(-half, 134, half * 2, 16);
+  // the pattern of rings, taken from the Expo logo
+  ctx.lineWidth = 0.6;
+  ctx.strokeStyle = lights ? 'rgba(120,64,10,.6)' : rgb(tone([128, 82, 28]), 0.65);
+  const ring = (x, y, radius) => {
+    for (const part of [1, 0.55]) {
+      ctx.beginPath();
+      ctx.arc(x, y, radius * part, 0, TAU);
+      ctx.stroke();
+    }
+  };
+  for (let y = 11; y < 132; y += 6.4)
+    for (const left of [-half, half - leg]) {
+      ring(left + 3.6, y, 2.8);
+      ring(left + 9.4, y + 3.2, 2.8);
+    }
+  for (let x = -half + 4; x < half - 2; x += 6.4) {
+    ring(x, 146.4, 2.6);
+    ring(x + 3.2, 137.4, 2.6);
+  }
+  // the glass bridge, and clean edges
+  ctx.fillStyle = lights ? 'rgba(255,246,214,.95)' : rgb(tone([70, 96, 122]));
+  ctx.fillRect(-half + leg, 140.4, 2 * (half - leg), 3.4);
+  ctx.strokeStyle = gold([255, 238, 178]);
+  ctx.lineWidth = 0.9;
+  ctx.strokeRect(-half, 5, half * 2, 145);
+  ctx.strokeRect(-half + leg, 5, 2 * (half - leg), 129);
+}
+
+// ---------- palm trees ----------
+export const PALMS_BOX = [-66, 66, 122];
+
+export function paintPalms(ctx, { tone }) {
+  const random = seededRandom(43);
+  for (const [foot, top, height, size] of [
+    [-24, -33, 66, 0.8],
+    [18, 27, 74, 0.86],
+    [-4, 1, 96, 1],
+  ]) {
+    ctx.strokeStyle = across(ctx, foot - 4, foot + 5, [
+      [0, rgb(tone([176, 130, 86]))],
+      [1, rgb(tone([88, 58, 42]))],
+    ]);
+    ctx.lineWidth = 3.8 * size;
+    ctx.beginPath();
+    ctx.moveTo(foot, 0);
+    ctx.quadraticCurveTo(foot, height * 0.6, top, height);
+    ctx.stroke();
+    ctx.lineCap = 'round';
+    for (let i = 0; i < 15; i++) {
+      const angle = (i / 14) * Math.PI * 1.36 - 0.56;
+      const reach = (25 + random() * 6) * size;
+      const tipX = top + Math.cos(angle) * reach;
+      const tipY = height + Math.sin(angle) * reach * 0.62 - 6 * size;
+      const middleX = top + Math.cos(angle) * reach * 0.5;
+      const middleY = height + Math.sin(angle) * reach * 0.6 + 6 * size;
+      ctx.strokeStyle = rgb(
+        tone(
+          [
+            [70, 104, 60],
+            [98, 134, 72],
+            [52, 80, 52],
+          ][i % 3],
+        ),
+      );
+      // each frond is a curved spine with leaflets that hang from it
+      for (let part = 0; part <= 1; part += 0.07) {
+        const at = (p0, p1, p2) => (1 - part) ** 2 * p0 + 2 * part * (1 - part) * p1 + part ** 2 * p2;
+        const x = at(top, middleX, tipX);
+        const y = at(height, middleY, tipY);
+        const hang = 6.5 * size * Math.sin(Math.PI * Math.min(1, part + 0.15));
+        ctx.lineWidth = 1.1 * size;
+        strokeLine(ctx, [
+          [x, y],
+          [x + Math.cos(angle) * 2.4, y - hang],
+        ]);
       }
-    });
+      ctx.lineWidth = 1.2 * size;
+      ctx.beginPath();
+      ctx.moveTo(top, height);
+      ctx.quadraticCurveTo(middleX, middleY, tipX, tipY);
+      ctx.stroke();
+    }
   }
 }
+
+// ---------- a hot-air balloon ----------
+export const BALLOON_BOX = [-26, 26, 72];
+
+export const paintBalloon =
+  (colours) =>
+  (ctx, { tone, lights }) => {
+    ctx.save();
+    ctx.beginPath();
+    ctx.moveTo(-6, 16);
+    ctx.bezierCurveTo(-12, 26, -24, 34, -24, 47);
+    ctx.bezierCurveTo(-24, 61, -13, 70, 0, 70);
+    ctx.bezierCurveTo(13, 70, 24, 61, 24, 47);
+    ctx.bezierCurveTo(24, 34, 12, 26, 6, 16);
+    ctx.closePath();
+    ctx.clip();
+    // strips of cloth: narrower towards the edges, because it is round
+    const strips = 10;
+    for (let i = 0; i < strips; i++) {
+      const [x0, x1] = [i, i + 1].map((edge) => -Math.cos((edge / strips) * Math.PI));
+      ctx.fillStyle = rgb(tone(colours[i % colours.length]));
+      ctx.beginPath();
+      ctx.moveTo(x0 * 4, 14);
+      ctx.bezierCurveTo(x0 * 25, 32, x0 * 32, 60, 0, 71);
+      ctx.bezierCurveTo(x1 * 32, 60, x1 * 25, 32, x1 * 4, 14);
+      ctx.fill();
+    }
+    ctx.fillStyle = across(ctx, -24, 24, [
+      [0, 'rgba(255,240,210,.12)'],
+      [0.3, 'rgba(255,240,210,.34)'],
+      [0.6, 'rgba(40,16,30,.05)'],
+      [1, 'rgba(40,16,30,.5)'],
+    ]);
+    ctx.fillRect(-26, 10, 52, 62);
+    if (lights) {
+      ctx.fillStyle = upwards(ctx, 14, 60, [
+        [0, 'rgba(255,196,96,.95)'],
+        [1, 'rgba(255,150,60,.1)'],
+      ]);
+      ctx.fillRect(-26, 10, 52, 62);
+    }
+    ctx.restore();
+    ctx.strokeStyle = rgb(tone([70, 46, 40]));
+    ctx.lineWidth = 0.6;
+    for (const x of [-1, 1])
+      strokeLine(ctx, [
+        [x * 5.4, 16],
+        [x * 3.4, 7],
+      ]);
+    ctx.fillStyle = rgb(tone([128, 82, 50]));
+    ctx.fillRect(-4, 1, 8, 6);
+    ctx.fillStyle = rgb(tone([196, 142, 88]));
+    ctx.fillRect(-4.6, 6, 9.2, 1.6);
+  };
+
+// ---------- a long evening cloud ----------
+export const CLOUD_BOX = [-150, 150, 60];
+
+const CLOUD_LIGHT = { day: [255, 252, 246], sunset: [255, 202, 160], night: [88, 88, 130] };
+
+export const paintCloud = (seed, time) => (ctx) => {
+  const random = seededRandom(seed);
+  for (let i = 0; i < 46; i++) {
+    const x = (random() * 2 - 1) * 112;
+    const room = 1 - (Math.abs(x) / 125) ** 2;
+    const y = 12 + random() * 26 * room;
+    const radius = 8 + random() * 15 * room;
+    const puff = ctx.createRadialGradient(x, y, 0, x, y, radius);
+    puff.addColorStop(0, rgb(CLOUD_LIGHT[time], 0.3));
+    puff.addColorStop(1, rgb(CLOUD_LIGHT[time], 0));
+    ctx.fillStyle = puff;
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.scale(1.7, 0.62);
+    ctx.translate(-x, -y);
+    ctx.fillRect(x - radius, y - radius, radius * 2, radius * 2);
+    ctx.restore();
+  }
+};
 
 // ---------- the towers in between ----------
 /** One wide strip of ordinary towers. Far ones are paler, so the landmarks stand out. */
