@@ -1,5 +1,25 @@
 // Malaysia: KL skyline from the rainforest. Fireflies follow you, tap to bloom a bunga raya.
-import { TAU, between, drawCentred, drawSky, fillCircle, fillEllipse, fillShape, glow, strokeLine } from '../draw.js';
+import {
+  TAU,
+  between,
+  drawCentred,
+  drawSky,
+  drawSprite,
+  fillCircle,
+  fillEllipse,
+  fillShape,
+  glow,
+  makeSprite,
+  strokeLine,
+} from '../draw.js';
+import {
+  CITY_HEIGHT,
+  KL_TOWER_BOX,
+  TWIN_TOWERS_BOX,
+  paintCity,
+  paintKlTower,
+  paintTwinTowers,
+} from '../landmarks/malaysia.js';
 
 const SKY = [
   [0, '#061a1e'],
@@ -10,30 +30,20 @@ const HILL_COLOURS = ['#123c33', '#0c2e27', '#071f1a']; // from far to near
 const HILL_POINTS = 40;
 const BLOOM_SECONDS = 3.2;
 
-// Petronas tiers from the ground up: [half width, where it starts as a part of the height].
-const PETRONAS_TIERS = [
-  [30, 0],
-  [27, 0.35],
-  [23, 0.55],
-  [19, 0.68],
-  [15, 0.78],
-  [10, 0.86],
-  [6, 0.92],
-];
-const PETRONAS_TOP = 0.95;
-// Half width of a row of lights, up to a part of the height.
-const PETRONAS_LIGHTS = [
-  [0.35, 26],
-  [0.55, 23],
-  [0.68, 19],
-  [0.78, 15],
-  [1, 10],
-];
-
 export const scene = {
-  init({ W, H, isNarrow }) {
+  init({ W, H, dpr, isNarrow }) {
     this.horizon = H * (isNarrow ? 0.52 : 0.72);
     this.scale = Math.min(W / 1400, H / 820) * 1.05 + 0.2;
+    // tablets need the towers further from the menu on the right edge
+    const isTablet = !isNarrow && W < 1000;
+    this.twinX = W * (isNarrow ? 0.5 : isTablet ? 0.7 : 0.795);
+    this.klX = W * (isNarrow ? 0.83 : isTablet ? 0.89 : 0.922);
+    this.zoom = isNarrow ? 1.25 : 1; // phones have room above the text
+    // 1 unit in the drawings is 1 metre
+    const metre = this.scale * 0.88;
+    this.twinTowers = makeSprite(TWIN_TOWERS_BOX, metre * this.zoom, dpr, paintTwinTowers);
+    this.klTower = makeSprite(KL_TOWER_BOX, metre * 0.9 * this.zoom, dpr, paintKlTower);
+    this.city = makeSprite([0, W / metre, CITY_HEIGHT], metre, dpr, (ctx) => paintCity(ctx, W / metre));
     this.fireflyGlow ??= glow([220, 255, 140], 48);
     this.fireflies = Array.from({ length: isNarrow ? 70 : 140 }, () => ({
       x: between(0, W),
@@ -63,8 +73,10 @@ export const scene = {
     const { W, H, isNarrow } = stage;
     drawSky(ctx, stage, this.horizon, SKY, 5);
     this.drawMoon(ctx, W * (isNarrow ? 0.88 : 0.7), H * 0.13);
-    this.drawKlTower(ctx, stage, W * (isNarrow ? 0.86 : 0.92));
-    this.drawTwinTowers(ctx, W * (isNarrow ? 0.6 : 0.8));
+    const ground = this.horizon + 6;
+    drawSprite(ctx, this.city, 0, ground);
+    this.drawKlTower(ctx, stage, this.klX, ground);
+    drawSprite(ctx, this.twinTowers, this.twinX, ground);
     this.drawHills(ctx, stage);
     this.drawLeaves(ctx, stage);
     this.drawKite(ctx, stage);
@@ -72,39 +84,25 @@ export const scene = {
     this.drawBlooms(ctx, dt);
   },
 
+  /** A crescent. */
   drawMoon(ctx, x, y) {
-    const s = this.scale;
+    const radius = 26 * this.scale;
     ctx.fillStyle = '#f6ead0';
-    fillCircle(ctx, x, y, 30 * s);
-    ctx.fillStyle = '#0a2629'; // the sky's colour, so that a crescent is left
-    fillCircle(ctx, x + 12 * s, y - 6 * s, 27 * s);
+    ctx.beginPath();
+    // the angles are where the two circles cross
+    ctx.arc(x, y, radius, 0.55, 4.767);
+    ctx.arc(x + radius * 0.42, y - radius * 0.22, radius * 0.86, 4.274, 1.044, true);
+    ctx.fill();
   },
 
-  drawKlTower(ctx, { t }, x) {
-    const { horizon, scale: s } = this;
-    ctx.fillStyle = '#19323a';
-    ctx.fillRect(x - 6 * s, horizon - 300 * s, 12 * s, 300 * s);
-    fillEllipse(ctx, x, horizon - 300 * s, 30 * s, 18 * s);
-    ctx.fillRect(x - 1.5 * s, horizon - 390 * s, 3 * s, 90 * s);
-    ctx.fillStyle = 'rgba(255,220,150,.8)';
-    ctx.fillRect(x - 28 * s, horizon - 302 * s, 56 * s, 3 * s);
-    ctx.fillStyle = `rgba(255,70,70,${Math.sin(t * 3) > 0 ? 1 : 0.2})`;
-    fillCircle(ctx, x, horizon - 392 * s, 3);
-  },
-
-  drawTwinTowers(ctx, x) {
-    const { horizon, scale: s } = this;
-    for (const side of [-1, 1]) drawPetronasTower(ctx, x + side * 58 * s, horizon, s);
-    // the bridge and its legs
-    ctx.fillStyle = '#b9c8d4';
-    ctx.fillRect(x - 46 * s, horizon - 235 * s, 92 * s, 7 * s);
-    ctx.strokeStyle = '#9fb1bf';
-    ctx.lineWidth = 2 * s;
-    strokeLine(ctx, [
-      [x - 20 * s, horizon - 200 * s],
-      [x, horizon - 232 * s],
-      [x + 20 * s, horizon - 200 * s],
-    ]);
+  /** KL Tower stands on its own green hill, with a red light on the mast. */
+  drawKlTower(ctx, { t }, x, ground) {
+    const base = ground - 24 * this.scale;
+    ctx.fillStyle = '#0f342d';
+    fillEllipse(ctx, x, ground, 84 * this.scale, 34 * this.scale);
+    drawSprite(ctx, this.klTower, x, base);
+    ctx.fillStyle = `rgba(255,80,80,${Math.sin(t * 3) > 0 ? 1 : 0.25})`;
+    fillCircle(ctx, x, base - 421 * 0.88 * 0.9 * this.scale * this.zoom, 2.6);
   },
 
   drawHills(ctx, { W, H, mx }) {
@@ -128,8 +126,9 @@ export const scene = {
     const sway = (speed, phase = 0) => Math.sin(t * speed + phase) * 0.05;
     drawLeaf(ctx, -20, H * 0.92, s * 2.2, -0.9 + sway(0.8));
     drawLeaf(ctx, 40 * s, H + 10, s * 1.8, -0.5 + sway(0.7, 1));
-    drawLeaf(ctx, W + 20, H * 0.9, s * 2.1, Math.PI + 0.85 + sway(0.9));
-    drawLeaf(ctx, W - 60 * s, H + 20, s * 1.6, Math.PI + 0.45 + sway(0.6, 2));
+    // lower on the right, so they don't hide the towers
+    drawLeaf(ctx, W + 30, H * 0.97, s * 1.7, Math.PI + 0.42 + sway(0.9));
+    drawLeaf(ctx, W - 30 * s, H + 26, s * 1.5, Math.PI + 0.3 + sway(0.6, 2));
   },
 
   /** A wau bulan kite drifting on its string. */
@@ -187,25 +186,6 @@ function moveFirefly(fly, { W, H, on, px, py }, dt) {
   if (fly.x > W + 20) fly.x = -20;
   if (fly.y < H * 0.1) fly.vy += 4;
   if (fly.y > H) fly.vy -= 6;
-}
-
-function drawPetronasTower(ctx, x, ground, s) {
-  const height = 330 * s;
-  const steel = ctx.createLinearGradient(x - 30 * s, 0, x + 30 * s, 0);
-  steel.addColorStop(0, '#5c7180');
-  steel.addColorStop(0.5, '#c9d6df');
-  steel.addColorStop(1, '#4a5d6b');
-  ctx.fillStyle = steel;
-  PETRONAS_TIERS.forEach(([halfWidth, from], i) => {
-    const to = PETRONAS_TIERS[i + 1]?.[1] ?? PETRONAS_TOP;
-    ctx.fillRect(x - halfWidth * s, ground - height * to, halfWidth * 2 * s, height * (to - from) + 1);
-  });
-  ctx.fillRect(x - 1.2 * s, ground - height * 1.18, 2.4 * s, height * 0.24); // spire
-  ctx.fillStyle = 'rgba(255,236,190,.6)';
-  for (let part = 0.05; part < 0.9; part += 0.03) {
-    const [, halfWidth] = PETRONAS_LIGHTS.find(([upTo]) => part < upTo);
-    ctx.fillRect(x - halfWidth * s, ground - height * part, halfWidth * 2 * s, 1.1 * s);
-  }
 }
 
 function drawLeaf(ctx, x, y, s, rotation) {

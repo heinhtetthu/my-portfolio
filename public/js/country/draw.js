@@ -55,6 +55,50 @@ export function glow(colour, size = 64) {
   return canvas;
 }
 
+// ---------- landmarks ----------
+/** The same "random" numbers every time, so a building keeps its windows when the page is resized. */
+export function seededRandom(seed) {
+  let state = seed;
+  return () => {
+    state = (state * 16807) % 2147483647;
+    return state / 2147483647;
+  };
+}
+
+/**
+ * Draw a detailed building once on its own canvas, so showing it costs almost nothing per frame.
+ * paint(ctx) works in the building's own units: x from its middle, y UP from the ground.
+ * box: [left, right, top], the space it needs in those units. scale: CSS pixels per unit.
+ */
+export function makeSprite([left, right, top], scale, dpr, paint) {
+  const canvas = document.createElement('canvas');
+  const density = scale * dpr;
+  canvas.width = Math.ceil((right - left) * density);
+  canvas.height = Math.ceil(top * density);
+  const ctx = canvas.getContext('2d');
+  ctx.setTransform(density, 0, 0, -density, -left * density, canvas.height);
+  paint(ctx);
+  return { canvas, left: left * scale, width: canvas.width / dpr, height: canvas.height / dpr };
+}
+
+/** Stand a sprite on the ground at x. */
+export const drawSprite = (ctx, { canvas, left, width, height }, x, ground) =>
+  ctx.drawImage(canvas, x + left, ground - height, width, height);
+
+/** A fill that runs from x0 to x1. stops: [[0, colour], [1, colour]]. */
+export function across(ctx, x0, x1, stops) {
+  const gradient = ctx.createLinearGradient(x0, 0, x1, 0);
+  for (const [place, colour] of stops) gradient.addColorStop(place, colour);
+  return gradient;
+}
+
+/** The same, from y0 to y1. */
+export function upwards(ctx, y0, y1, stops) {
+  const gradient = ctx.createLinearGradient(0, y0, 0, y1);
+  for (const [place, colour] of stops) gradient.addColorStop(place, colour);
+  return gradient;
+}
+
 // ---------- sky and water ----------
 /** Fill the sky down to the horizon. stops: [[0, colour], [1, colour]]. `overlap` goes a bit below the horizon. */
 export function drawSky(ctx, { W }, horizon, stops, overlap = 0) {
@@ -102,7 +146,7 @@ export function drawReflection(ctx, stage, waterline, alpha, tint) {
   ctx.globalAlpha = alpha;
   const sliceHeight = (WAVE_HEIGHT / SQUASH) * MIRROR_SCALE;
   for (let y = 0; y < depth; y += WAVE_HEIGHT) {
-    const shift = Math.sin(t * 2 + y * 0.08) * (1 + y * 0.04);
+    const shift = Math.sin(t * 2 + y * 0.08) * (1 + y * 0.016);
     const sliceTop = (y / SQUASH) * MIRROR_SCALE;
     ctx.drawImage(mirror, 0, sliceTop, width, sliceHeight, shift, waterline + y, W, WAVE_HEIGHT);
   }
