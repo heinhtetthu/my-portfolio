@@ -26,8 +26,12 @@ const SKY = [
   [0.6, '#0f3a3a'],
   [1, '#d08a4e'],
 ];
-const HILL_COLOURS = ['#123c33', '#0c2e27', '#071f1a']; // from far to near
-const HILL_POINTS = 40;
+// From far to near: colour at the top and bottom, how many waves, and how high.
+const HILLS = [
+  { colour: ['#1a4a3f', '#103a32'], wave: 7, height: 11 },
+  { colour: ['#11372f', '#0b2a24'], wave: 5, height: 16 },
+  { colour: ['#0a251f', '#061814'], wave: 3.6, height: 20 },
+];
 const BLOOM_SECONDS = 3.2;
 
 export const scene = {
@@ -45,15 +49,14 @@ export const scene = {
     this.klTower = makeSprite(KL_TOWER_BOX, metre * 0.9 * this.zoom, dpr, paintKlTower);
     this.city = makeSprite([0, W / metre, CITY_HEIGHT], metre, dpr, (ctx) => paintCity(ctx, W / metre));
     this.fireflyGlow ??= glow([220, 255, 140], 48);
-    this.fireflies = Array.from({ length: isNarrow ? 70 : 140 }, () => ({
+    this.fireflies = Array.from({ length: isNarrow ? 22 : 44 }, () => ({
       x: between(0, W),
-      y: between(H * 0.2, H),
+      y: between(this.horizon, H),
       vx: 0,
       vy: 0,
       phase: between(0, TAU),
     }));
     this.blooms ??= [];
-    this.hills = HILL_COLOURS.map(() => Array.from({ length: HILL_POINTS }, () => between(0.6, 1)));
   },
 
   /** A flower opens, and the fireflies around it scatter. */
@@ -105,30 +108,31 @@ export const scene = {
     fillCircle(ctx, x, base - 421 * 0.88 * 0.9 * this.scale * this.zoom, 2.6);
   },
 
+  /** Three soft layers of forest, lighter far away. */
   drawHills(ctx, { W, H, mx }) {
     const { horizon, scale: s } = this;
-    HILL_COLOURS.forEach((colour, i) => {
-      const parallax = (mx - 0.5) * (i + 1) * 14;
-      const base = horizon + i * (H - horizon) * 0.28;
-      const ridge = Array.from({ length: HILL_POINTS + 1 }, (_, point) => {
-        const treeTop = this.hills[i][point % HILL_POINTS] * 30 * s;
-        const wave = Math.sin(point * 0.9 + i + parallax * 0.02) * 10 * s;
-        return [(point / HILL_POINTS) * W, base - treeTop - wave];
-      });
-      ctx.fillStyle = colour;
+    HILLS.forEach(({ colour, wave, height }, i) => {
+      const shift = (mx - 0.5) * (i + 1) * 14;
+      const base = horizon + i * (H - horizon) * 0.3;
+      const ridge = [];
+      for (let x = 0; x <= W + 12; x += 12) {
+        const part = ((x + shift) / W) * wave;
+        ridge.push([x, base - (18 + Math.sin(part + i * 2.1) * height + Math.sin(part * 2.3 + i) * height * 0.3) * s]);
+      }
+      const fill = ctx.createLinearGradient(0, base - 40 * s, 0, base + (H - horizon) * 0.4);
+      fill.addColorStop(0, colour[0]);
+      fill.addColorStop(1, colour[1]);
+      ctx.fillStyle = fill;
       fillShape(ctx, [[0, H], ...ridge, [W, H]]);
     });
   },
 
-  /** Big leaves in the bottom corners, swaying. */
+  /** One big leaf in each bottom corner, swaying. */
   drawLeaves(ctx, { W, H, t }) {
     const s = this.scale;
     const sway = (speed, phase = 0) => Math.sin(t * speed + phase) * 0.05;
-    drawLeaf(ctx, -20, H * 0.92, s * 2.2, -0.9 + sway(0.8));
-    drawLeaf(ctx, 40 * s, H + 10, s * 1.8, -0.5 + sway(0.7, 1));
-    // lower on the right, so they don't hide the towers
-    drawLeaf(ctx, W + 30, H * 0.97, s * 1.7, Math.PI + 0.42 + sway(0.9));
-    drawLeaf(ctx, W - 30 * s, H + 26, s * 1.5, Math.PI + 0.3 + sway(0.6, 2));
+    drawLeaf(ctx, -34 * s, H + 6, s * 1.7, -0.62 + sway(0.8));
+    drawLeaf(ctx, W + 34 * s, H + 6, s * 1.6, Math.PI + 0.42 + sway(0.7, 1));
   },
 
   /** A wau bulan kite drifting on its string. */
@@ -136,11 +140,11 @@ export const scene = {
     const s = this.scale;
     const x = W * (0.13 + 0.05 * Math.sin(t * 0.15)) + (mx - 0.5) * 60;
     const y = H * (isNarrow ? 0.16 : 0.3) + Math.sin(t * 0.7) * 12;
-    drawWau(ctx, x, y, s * 1.1, Math.sin(t * 0.9) * 0.12);
-    ctx.strokeStyle = 'rgba(255,240,210,.35)';
+    drawWau(ctx, x, y, s * 0.85, Math.sin(t * 0.9) * 0.12);
+    ctx.strokeStyle = 'rgba(255,240,210,.16)';
     ctx.lineWidth = 1;
     ctx.beginPath();
-    ctx.moveTo(x, y + 40 * s);
+    ctx.moveTo(x, y + 30 * s);
     ctx.quadraticCurveTo(x + 40, H * 0.6, x + 120, H);
     ctx.stroke();
   },
@@ -149,9 +153,9 @@ export const scene = {
     ctx.save();
     ctx.globalCompositeOperation = 'lighter';
     for (const fly of this.fireflies) {
-      moveFirefly(fly, stage, dt);
+      moveFirefly(fly, stage, this.horizon, dt);
       ctx.globalAlpha = 0.4 + 0.6 * Math.max(0, Math.sin(fly.phase * 2.4));
-      drawCentred(ctx, this.fireflyGlow, fly.x, fly.y, 24);
+      drawCentred(ctx, this.fireflyGlow, fly.x, fly.y, 15);
     }
     ctx.restore();
   },
@@ -164,7 +168,7 @@ export const scene = {
 };
 
 /** Fireflies wander, are drawn to the pointer, and stay on the canvas. */
-function moveFirefly(fly, { W, H, on, px, py }, dt) {
+function moveFirefly(fly, { W, H, on, px, py }, horizon, dt) {
   fly.phase += dt;
   fly.vx += Math.cos(fly.phase * 1.3 + fly.y * 0.01) * 14 * dt;
   fly.vy += Math.sin(fly.phase * 1.1 + fly.x * 0.01) * 14 * dt;
@@ -184,7 +188,7 @@ function moveFirefly(fly, { W, H, on, px, py }, dt) {
   fly.y += fly.vy * dt;
   if (fly.x < -20) fly.x = W + 20;
   if (fly.x > W + 20) fly.x = -20;
-  if (fly.y < H * 0.1) fly.vy += 4;
+  if (fly.y < horizon) fly.vy += 50 * dt; // back down to the forest, away from the towers and the text
   if (fly.y > H) fly.vy -= 6;
 }
 

@@ -19,6 +19,7 @@ import {
 } from '../draw.js';
 import {
   ART_SCIENCE_BOX,
+  BANK_BOX,
   DOMES_BOX,
   HOTEL_BOX,
   ROOF,
@@ -26,6 +27,7 @@ import {
   drawCanopy,
   drawSkyway,
   paintArtScience,
+  paintBank,
   paintDomes,
   paintHotel,
   paintTrunk,
@@ -47,15 +49,25 @@ const FIREWORK_COLOURS = [
   [255, 200, 120],
   [120, 200, 255],
 ];
-// Supertrees, from the back to the front: place across a wide canvas, across a phone, and height.
-const TREES = [
-  [0.826, 0.3, 118],
-  [0.945, 0.52, 112],
-  [0.853, 0.35, 168],
-  [0.917, 0.47, 150],
-  [0.885, 0.41, 196],
-];
-const SKYWAY = [2, 3]; // the two trees that the walkway joins
+// Supertrees, from the back to the front: place across the canvas and height.
+// On wide screens they stand on the near bank, below the skyline, so they hide neither the hotel nor the Flyer.
+// Phones have text there, so three small ones stand between the Flyer and the hotel.
+const TREES = {
+  wide: [
+    [0.735, 92],
+    [0.935, 88],
+    [0.785, 122],
+    [0.892, 116],
+    [0.84, 142],
+  ],
+  narrow: [
+    [0.25, 96],
+    [0.408, 88],
+    [0.33, 126],
+  ],
+};
+// The two trees that the walkway joins, by their place in the lists above.
+const SKYWAY = { wide: [2, 3], narrow: [0, 1] };
 const WINDOWS = 60;
 const SHOW_SECONDS = 6; // how long lasers and fireworks go on after a tap
 
@@ -74,7 +86,7 @@ export const scene = {
     let x = -10;
     while (x < W * 0.5) {
       const width = between(26, 58) * this.scale;
-      const height = between(90, 300) * this.scale * (1 - (x / W) * 0.6);
+      const height = between(90, 300) * this.scale * (1 - (x / W) * 0.6) * (isNarrow ? 0.62 : 1);
       this.offices.push({ x, width, height, windows: randomWindows(WINDOWS), isSloped: Math.random() < 0.3 });
       x += width + between(2, 8) * this.scale;
     }
@@ -87,10 +99,14 @@ export const scene = {
     this.hotel = makeSprite(HOTEL_BOX, this.hotelScale, dpr, paintHotel);
     this.artScience = makeSprite(ART_SCIENCE_BOX, this.scale * 0.9, dpr, paintArtScience);
     this.domes = makeSprite(DOMES_BOX, this.scale, dpr, paintDomes);
-    this.trees = TREES.map(([wide, narrow, height], i) => {
-      const size = (height / 100) * this.scale * (isNarrow ? 0.8 : 1);
+    const layout = isNarrow ? 'narrow' : 'wide';
+    this.skyway = SKYWAY[layout];
+    this.gardenGround = isNarrow ? this.horizon : H - 58 * this.scale; // on top of the bank
+    this.bank = makeSprite(BANK_BOX, this.scale, dpr, paintBank);
+    this.trees = TREES[layout].map(([place, height], i) => {
+      const size = (height / 100) * this.scale;
       return {
-        x: W * (isNarrow ? narrow : wide),
+        x: W * place,
         size,
         hue: i * 24,
         trunk: makeSprite(TRUNK_BOX, size, dpr, paintTrunk),
@@ -113,23 +129,26 @@ export const scene = {
   },
 
   draw(ctx, stage, dt) {
-    const { W, isNarrow, t } = stage;
+    const { W, H, isNarrow, t } = stage;
     const isShowOn = t < this.showUntil;
     const { horizon, scale: s, hotelX } = this;
     drawSky(ctx, stage, this.horizon, SKY);
     drawStars(ctx, this.stars, [255, 255, 255], (phase) => 0.25 + 0.35 * Math.sin(t + phase));
     if (isShowOn) this.drawLasers(ctx, stage, hotelX);
     for (const office of this.offices) this.drawOffice(ctx, office);
-    this.drawFlyer(ctx, stage, W * (isNarrow ? 0.12 : 0.88));
+    this.drawFlyer(ctx, stage, W * (isNarrow ? 0.118 : 0.877));
     drawSprite(ctx, this.hotel, hotelX, horizon);
     drawSprite(ctx, this.artScience, hotelX - 150 * s, horizon);
-    if (!isNarrow) drawSprite(ctx, this.domes, W * 0.9, horizon);
-    this.drawGardens(ctx, stage);
+    if (isNarrow) this.drawGardens(ctx, stage);
     if (isShowOn && Math.random() < dt * 0.9)
       this.addFirework(between(W * 0.1, W * 0.9), between(this.horizon * 0.15, this.horizon * 0.5));
     this.drawSparks(ctx, dt);
     drawReflection(ctx, stage, this.horizon, 0.42, 'rgba(8,12,34,.45)');
     this.drawRipples(ctx, stage, hotelX);
+    if (isNarrow) return;
+    drawSprite(ctx, this.domes, W * 0.84, this.gardenGround);
+    this.drawGardens(ctx, stage);
+    drawSprite(ctx, this.bank, W * 0.84, H);
   },
 
   /** Lasers from the roof of Marina Bay Sands. */
@@ -175,8 +194,8 @@ export const scene = {
   drawFlyer(ctx, { t }, x) {
     const { horizon, scale: s } = this;
     const capsules = 28;
-    const y = horizon - 142 * s;
-    const radius = 96 * s;
+    const y = horizon - 104 * s;
+    const radius = 75 * s;
     ctx.strokeStyle = 'rgba(126,142,206,.35)';
     ctx.lineWidth = 0.7;
     for (let i = 0; i < capsules * 2; i++) {
@@ -220,13 +239,13 @@ export const scene = {
       ctx.save();
       ctx.globalCompositeOperation = 'lighter';
       ctx.globalAlpha = 0.3 + near * 0.6;
-      drawCentred(ctx, this.treeGlow, x, this.horizon - 88 * size, 120 * size);
+      drawCentred(ctx, this.treeGlow, x, this.gardenGround - 88 * size, 120 * size);
       ctx.restore();
-      drawSprite(ctx, trunk, x, this.horizon);
-      drawCanopy(ctx, x, this.horizon, size, colour, near);
-      if (i === SKYWAY[1]) {
-        const [from, to] = SKYWAY.map((tree) => this.trees[tree]);
-        drawSkyway(ctx, from.x, to.x, this.horizon - 62 * from.size, this.scale);
+      drawSprite(ctx, trunk, x, this.gardenGround);
+      drawCanopy(ctx, x, this.gardenGround, size, colour, near);
+      if (i === this.skyway[1]) {
+        const [from, to] = this.skyway.map((tree) => this.trees[tree]);
+        drawSkyway(ctx, from.x, to.x, this.gardenGround - 62 * from.size, this.scale);
       }
     });
   },

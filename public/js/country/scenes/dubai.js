@@ -18,32 +18,87 @@ import {
   strokeLine,
 } from '../draw.js';
 import {
+  BALLOON_BOX,
   BURJ_AL_ARAB_BOX,
   BURJ_KHALIFA_BOX,
-  CAYAN_BOX,
+  CLOUD_BOX,
   EMIRATES_TOWERS_BOX,
+  FRAME_BOX,
   MUSEUM_BOX,
+  PALMS_BOX,
   TIMES,
+  paintBalloon,
   paintBurjAlArab,
   paintBurjKhalifa,
-  paintCayanTower,
   paintCity,
+  paintCloud,
+  paintDubaiFrame,
   paintEmiratesTowers,
   paintMuseumOfTheFuture,
+  paintPalms,
 } from '../landmarks/dubai.js';
 
 // The sky goes from day to sunset to night while the sun moves from 0 to 1.
 const SUNSET = 0.6;
-const SKY_TOP = { day: [96, 150, 200], sunset: [58, 70, 118], night: [8, 12, 32] };
-const SKY_LOW = { day: [236, 214, 180], sunset: [248, 168, 96], night: [44, 36, 66] };
+const SKY_TOP = { day: [70, 140, 206], sunset: [50, 62, 134], night: [8, 12, 34] };
+const SKY_MIDDLE = { day: [146, 196, 226], sunset: [214, 116, 120], night: [26, 26, 66] };
+const SKY_LOW = { day: [250, 226, 186], sunset: [255, 190, 104], night: [70, 50, 92] };
 
 // Where each landmark stands across the canvas, and its size. From the back to the front.
 const LANDMARKS = [
   { box: EMIRATES_TOWERS_BOX, paint: paintEmiratesTowers, size: 0.6, wide: 0.628, narrow: 0.36 },
-  { box: CAYAN_BOX, paint: paintCayanTower, size: 0.62, wide: 0.8, narrow: 0.74 },
+  { box: FRAME_BOX, paint: paintDubaiFrame, size: 0.92, wide: 0.799, narrow: 0.717 },
   { box: BURJ_KHALIFA_BOX, paint: paintBurjKhalifa, size: 0, wide: 0.708, narrow: 0.55 }, // as tall as the sky allows
   { box: MUSEUM_BOX, paint: paintMuseumOfTheFuture, size: 0.86, wide: 0.55, narrow: 0.17 },
   { box: BURJ_AL_ARAB_BOX, paint: paintBurjAlArab, size: 0.66, wide: 0.888, narrow: 0.86 },
+];
+
+// Place across and down the sky, for a wide canvas and for a phone, then size.
+const BALLOONS = [
+  {
+    wide: [0.8, 0.3],
+    narrow: [0.8, 0.42],
+    size: 0.82,
+    colours: [
+      [214, 76, 56],
+      [250, 206, 120],
+      [240, 140, 62],
+    ],
+  },
+  {
+    wide: [0.575, 0.25],
+    narrow: [0.2, 0.52],
+    size: 1.12,
+    colours: [
+      [38, 112, 132],
+      [246, 232, 206],
+    ],
+  },
+  {
+    wide: [0.935, 0.19],
+    narrow: [0.33, 0.3],
+    size: 0.56,
+    colours: [
+      [176, 60, 84],
+      [250, 220, 170],
+    ],
+  },
+];
+const CLOUDS = [
+  { x: 0.1, y: 0.3, size: 1.5, speed: 3 },
+  { x: 0.52, y: 0.5, size: 1.25, speed: 5 },
+  { x: 0.86, y: 0.42, size: 1.7, speed: 4 },
+  { x: 0.7, y: 0.14, size: 1.1, speed: 2.4 },
+  { x: 0.3, y: 0.66, size: 1.3, speed: 6 },
+];
+const BIRDS = [
+  [0, 0],
+  [-22, 9],
+  [-44, 20],
+  [20, 12],
+  [41, 25],
+  [-64, 34],
+  [62, 40],
 ];
 
 // From far to near. `base` is where a dune starts, from the horizon (0) to the bottom (1).
@@ -62,7 +117,7 @@ export const scene = {
   init({ W, H, dpr, isNarrow }) {
     this.horizon = H * (isNarrow ? 0.5 : 0.62);
     this.scale = Math.min(W / 1400, H / 820) * 1.05 + 0.25;
-    this.sun ??= 0.42; // 0 is morning, 1 is night
+    this.sun ??= 0.5; // 0 is morning, 1 is night
     this.sunGlow ??= glow([255, 214, 150], 256);
     this.sand = Array.from({ length: isNarrow ? 70 : 150 }, () => ({
       x: between(0, W),
@@ -73,6 +128,7 @@ export const scene = {
     }));
     this.stars = makeStars(120, W, this.horizon * 0.9, 1.4);
     this.buildSkyline({ W, dpr, isNarrow });
+    this.buildSky({ dpr });
     const firstCamel = W * (isNarrow ? 0.5 : 0.62);
     this.camels = [0, 1, 2].map((i) => ({ x: firstCamel - i * 60 * this.scale, phase: i * 1.3 }));
   },
@@ -92,7 +148,23 @@ export const scene = {
         pictures: paintAll(box, size * s || burjScale, paint),
       })),
     ];
+    this.palms = paintAll(PALMS_BOX, s * 0.78, paintPalms);
     this.beacon = { x: W * (isNarrow ? 0.55 : 0.708), y: horizon - 1000 * burjScale };
+  },
+
+  buildSky({ dpr }) {
+    const s = this.scale;
+    const times = Object.entries(TIMES);
+    this.clouds = CLOUDS.map((cloud, i) => ({
+      ...cloud,
+      pictures: times.map(([name]) => makeSprite(CLOUD_BOX, cloud.size * s, dpr, paintCloud(51 + i * 8, name))),
+    }));
+    this.balloons = BALLOONS.map((balloon) => ({
+      ...balloon,
+      pictures: times.map(([, time]) =>
+        makeSprite(BALLOON_BOX, balloon.size * s, dpr, (ctx) => paintBalloon(balloon.colours)(ctx, time)),
+      ),
+    }));
   },
 
   drag(stage) {
@@ -104,16 +176,26 @@ export const scene = {
     const gold = clamp(1 - Math.abs(this.sun - SUNSET) / 0.35, 0, 1);
     const sky = [
       [0, rgb(skyColour(SKY_TOP, this.sun))],
+      [0.56, rgb(skyColour(SKY_MIDDLE, this.sun))],
       [1, rgb(skyColour(SKY_LOW, this.sun))],
     ];
     drawSky(ctx, stage, this.horizon, sky, 40);
     if (night > 0)
       drawStars(ctx, this.stars, [255, 246, 225], (phase) => night * (0.5 + 0.5 * Math.sin(stage.t * 1.5 + phase)));
     this.drawSun(ctx, stage, night, gold);
+    this.drawClouds(ctx, stage, night);
+    if (night > 0) this.drawBeams(ctx, stage, night);
     this.drawSkyline(ctx, stage, night);
+    this.drawBalloons(ctx, stage, night);
+    this.drawBirds(ctx, stage, night);
     DUNES.forEach((_, i) => {
       this.drawDune(ctx, stage, i, night, gold);
-      if (i === CAMEL_DUNE) this.drawCamels(ctx, stage, dt, night);
+      if (i !== CAMEL_DUNE) return;
+      if (!stage.isNarrow) {
+        const x = stage.W * 0.945;
+        this.drawAtThisTime(ctx, this.palms, x, this.duneY(i, x, stage) + 6, night);
+      }
+      this.drawCamels(ctx, stage, dt, night);
     });
     this.drawSand(ctx, stage, dt, night);
   },
@@ -137,27 +219,99 @@ export const scene = {
     ctx.setLineDash([]);
   },
 
-  /** Fade from the day pictures to sunset, and from sunset to night. */
+  /** Fade from the day picture to sunset, and from sunset to night. */
+  drawAtThisTime(ctx, [byDay, atSunset, byNight], x, ground, night, alpha = 1) {
+    const sunset = clamp((this.sun - 0.2) / (SUNSET - 0.2), 0, 1);
+    ctx.globalAlpha = alpha;
+    if (sunset < 1) drawSprite(ctx, byDay, x, ground);
+    if (sunset > 0 && night < 1) {
+      ctx.globalAlpha = alpha * sunset;
+      drawSprite(ctx, atSunset, x, ground);
+    }
+    if (night > 0) {
+      ctx.globalAlpha = alpha * night;
+      drawSprite(ctx, byNight, x, ground);
+    }
+    ctx.globalAlpha = 1;
+  },
+
   drawSkyline(ctx, { t }, night) {
     const ground = this.horizon + 14; // behind the first dune
-    const sunset = clamp((this.sun - 0.2) / (SUNSET - 0.2), 0, 1);
-    for (const { x, pictures } of this.buildings) {
-      const [byDay, atSunset, byNight] = pictures;
-      if (sunset < 1) drawSprite(ctx, byDay, x, ground);
-      if (sunset > 0 && night < 1) {
-        ctx.globalAlpha = sunset;
-        drawSprite(ctx, atSunset, x, ground);
-      }
-      if (night > 0) {
-        ctx.globalAlpha = night;
-        drawSprite(ctx, byNight, x, ground);
-      }
-      ctx.globalAlpha = 1;
-    }
-    if (night > 0.05 && Math.sin(t * 4) > 0.2) {
+    for (const { x, pictures } of this.buildings) this.drawAtThisTime(ctx, pictures, x, ground, night);
+    if (night <= 0.05) return;
+    const { x, y } = this.beacon;
+    if (Math.sin(t * 4) > 0.2) {
       ctx.fillStyle = `rgba(255,80,80,${night})`;
-      fillCircle(ctx, this.beacon.x, this.beacon.y + 14, 2.5);
+      fillCircle(ctx, x, y + 14, 2.5);
     }
+    // the light show on the Burj Khalifa: sparks that run up the tower
+    const height = ground - y;
+    for (let i = 0; i < 60; i++) {
+      const part = (i * 0.618 + t * 0.05) % 1;
+      const halfWidth = 0.06 * height * (1 - part) ** 1.15;
+      const twinkle = Math.max(0, Math.sin(t * 5 + i * 2.4));
+      ctx.fillStyle = `rgba(255,248,226,${night * twinkle})`;
+      fillCircle(ctx, x + Math.sin(i * 12.9) * halfWidth, ground - part * height * 0.84, 1.3);
+    }
+  },
+
+  /** Soft searchlights behind the skyline at night. */
+  drawBeams(ctx, { t, H }, night) {
+    const { x } = this.beacon;
+    ctx.save();
+    ctx.globalCompositeOperation = 'lighter';
+    for (let i = 0; i < 4; i++) {
+      const angle = -Math.PI / 2 + (i - 1.5) * 0.36 + Math.sin(t * 0.4 + i * 1.7) * 0.16;
+      const light = ctx.createLinearGradient(x, this.horizon, x + Math.cos(angle) * H * 0.7, this.horizon - H * 0.6);
+      light.addColorStop(0, `rgba(150,170,255,${0.3 * night})`);
+      light.addColorStop(1, 'rgba(150,170,255,0)');
+      ctx.fillStyle = light;
+      fillShape(ctx, [
+        [x, this.horizon],
+        [x + Math.cos(angle - 0.035) * H, this.horizon + Math.sin(angle - 0.035) * H],
+        [x + Math.cos(angle + 0.035) * H, this.horizon + Math.sin(angle + 0.035) * H],
+      ]);
+    }
+    ctx.restore();
+  },
+
+  /** Clouds drift slowly and come back on the left. */
+  drawClouds(ctx, { W, t }, night) {
+    for (const { x, y, size, speed, pictures } of this.clouds) {
+      const reach = 150 * size * this.scale;
+      const span = W + reach * 2;
+      const place = ((x * span + t * speed) % span) - reach;
+      this.drawAtThisTime(ctx, pictures, place, this.horizon * y + 30 * size * this.scale, night, 0.85 - night * 0.45);
+    }
+  },
+
+  /** Balloons bob, and lean a little away from the pointer. */
+  drawBalloons(ctx, { W, t, mx, isNarrow }, night) {
+    this.balloons.forEach(({ wide, narrow, size, pictures }, i) => {
+      const [across, down] = isNarrow ? narrow : wide;
+      const x = W * across + Math.sin(t * 0.22 + i * 2) * 14 - (mx - 0.5) * 34 * size;
+      const y = this.horizon * down + Math.sin(t * 0.5 + i * 1.9) * 7;
+      this.drawAtThisTime(ctx, pictures, x, y + 36 * size * this.scale, night);
+    });
+  },
+
+  /** A flock crosses the sky by day. */
+  drawBirds(ctx, { W, t }, night) {
+    if (night >= 1) return;
+    const s = this.scale;
+    const x = ((t * 26 + W * 0.42) % (W * 1.3)) - W * 0.1;
+    const y = this.horizon * 0.42 + Math.sin(t * 0.3) * 16;
+    ctx.strokeStyle = `rgba(62,36,48,${0.75 * (1 - night)})`;
+    ctx.lineWidth = 1.5 * s;
+    BIRDS.forEach(([dx, dy], i) => {
+      const flap = Math.sin(t * 6 + i) * 3.4;
+      const [birdX, birdY] = [x + dx * s, y + dy * s];
+      ctx.beginPath();
+      ctx.moveTo(birdX - 7 * s, birdY - flap * s);
+      ctx.quadraticCurveTo(birdX - 3 * s, birdY - 3 * s, birdX, birdY);
+      ctx.quadraticCurveTo(birdX + 3 * s, birdY - 3 * s, birdX + 7 * s, birdY - flap * s);
+      ctx.stroke();
+    });
   },
 
   /** How high up the canvas dune `i` is at x. */
@@ -173,23 +327,55 @@ export const scene = {
     );
   },
 
+  /** A dune has a sunny side, a shaded side that depends on where the sun is, and wind ripples. */
   drawDune(ctx, stage, i, night, gold) {
     const { W, H } = stage;
     const { colour } = DUNES[i];
-    const sunlit = mix(colour, mix(colour, [255, 150, 80], 0.25), gold);
-    ctx.fillStyle = rgb(mix(sunlit, [34 + i * 4, 28, 46], night * 0.9));
+    const atNight = [34 + i * 4, 28, 46];
+    const shade = (tint, amount) => rgb(mix(mix(colour, tint, amount), atNight, night * 0.88));
     const ridge = [];
     for (let x = 0; x <= W + 10; x += 10) ridge.push([x, this.duneY(i, x, stage)]);
+    const depth = (H - this.horizon) * 0.42;
+    const top = Math.min(...ridge.map(([, y]) => y));
+    const sand = ctx.createLinearGradient(0, top, 0, top + depth);
+    sand.addColorStop(0, shade([255, 186, 104], 0.35 + gold * 0.35));
+    sand.addColorStop(1, shade([128, 62, 44], 0.3));
+    ctx.fillStyle = sand;
     fillShape(ctx, [[0, H], ...ridge, [W, H]]);
+
+    // the side that falls away from the sun
+    const sunX = W * (0.12 + 0.76 * this.sun);
+    const shadow = ridge.map(([x, y], point) => {
+      const [, nextY] = ridge[Math.min(point + 1, ridge.length - 1)];
+      const slope = ((nextY - y) / 10) * clamp((x - sunX) / 200, -1, 1);
+      return [x, y + clamp(slope * 700, 0, depth * 0.8)];
+    });
+    ctx.fillStyle = `rgba(92,38,44,${0.3 - night * 0.12})`;
+    fillShape(ctx, [...ridge, ...shadow.toReversed()]);
+
+    // ripples, closer together near the ridge
+    ctx.lineWidth = 1;
+    for (let row = 1; row <= 7; row++) {
+      ctx.strokeStyle = `rgba(110,54,36,${(0.17 - row * 0.016) * (1 - night * 0.6)})`;
+      const drop = row ** 1.45 * 6 * this.scale;
+      strokeLine(
+        ctx,
+        ridge.map(([x, y]) => [x, y + drop + Math.sin(x * 0.035 + row * 1.3) * 2.2]),
+      );
+    }
+    ctx.strokeStyle = `rgba(255,232,184,${0.6 * (1 - night)})`;
+    ctx.lineWidth = 1.4;
+    strokeLine(ctx, ridge);
   },
 
   drawCamels(ctx, stage, dt, night) {
     const s = this.scale;
-    const colour = rgb(mix([70, 44, 36], [14, 12, 26], night));
+    const colour = rgb(mix([96, 58, 40], [14, 12, 26], night));
+    const blanket = rgb(mix([176, 44, 48], [48, 18, 38], night));
     for (const camel of this.camels) {
       camel.x += dt * 14 * s;
       if (camel.x > stage.W + 80 * s) camel.x = -80 * s;
-      drawCamel(ctx, camel.x, this.duneY(CAMEL_DUNE, camel.x, stage), s * 0.9, stage.t + camel.phase, colour);
+      drawCamel(ctx, camel.x, this.duneY(CAMEL_DUNE, camel.x, stage), s * 0.9, stage.t + camel.phase, colour, blanket);
     }
   },
 
@@ -218,7 +404,7 @@ export const scene = {
 };
 
 /** A walking camel with its feet at x, y. */
-function drawCamel(ctx, x, y, s, time, colour) {
+function drawCamel(ctx, x, y, s, time, colour, blanket) {
   ctx.save();
   ctx.translate(x, y - 30 * s);
   ctx.fillStyle = ctx.strokeStyle = colour;
@@ -241,6 +427,16 @@ function drawCamel(ctx, x, y, s, time, colour) {
   ctx.beginPath();
   ctx.ellipse(-2 * s, -8 * s, 10 * s, 8 * s, 0, Math.PI, TAU);
   ctx.fill();
+  // a woven blanket with tassels
+  ctx.fillStyle = blanket;
+  ctx.beginPath();
+  ctx.ellipse(-2 * s, -7 * s, 11 * s, 9.6 * s, 0, Math.PI, TAU);
+  ctx.lineTo(8 * s, 3 * s);
+  ctx.lineTo(-12 * s, 3 * s);
+  ctx.fill();
+  ctx.fillStyle = 'rgba(255,214,130,.7)';
+  ctx.fillRect(-12.5 * s, -3 * s, 21 * s, 1.6 * s);
+  ctx.fillStyle = colour;
   // neck and head
   ctx.lineWidth = 4.5 * s;
   ctx.beginPath();

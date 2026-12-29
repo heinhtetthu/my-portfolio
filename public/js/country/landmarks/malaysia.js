@@ -298,8 +298,8 @@ export const CITY_HEIGHT = 300;
 export function paintCity(ctx, width) {
   const random = seededRandom(41);
   for (const [colour, side, low, high, light] of [
-    ['#2c4d4c', '#25423f', 40, 100, 0.22],
-    ['#1b3a3b', '#153030', 18, 66, 0.4],
+    ['#5d6350', '#565c4b', 26, 78, 0.12],
+    ['#36514a', '#2f4842', 14, 44, 0.2],
   ]) {
     let x = 0;
     while (x < width) {
@@ -313,7 +313,7 @@ export function paintCity(ctx, width) {
       ctx.fillRect(x + split, 0, w - split, h);
       for (let y = 5; y < h - 4; y += 6)
         for (let column = x + 2.4; column < x + w - 3; column += 4.6) {
-          if (random() < 0.66) continue;
+          if (random() < 0.86) continue;
           ctx.fillStyle = rgb(WARM_LIGHT, light + random() * 0.35);
           ctx.fillRect(column, y, 2.2, 2.4);
         }

@@ -88,7 +88,9 @@ html[data-theme='dubai'] .hero h1 {
   font-size: clamp(56px, 7vw, 116px);
 }
 html[data-theme='dubai'] .hero .scrim {
-  background: linear-gradient(to top, #1d120cd0, #1d120c55 40%, transparent 70%);
+  background:
+    linear-gradient(to top, #1d120ca0, #1d120c26 42%, transparent 66%),
+    linear-gradient(90deg, #1d120c8c, transparent 48%);
 }
 html[data-theme='singapore'] .hero {
   align-items: center;
