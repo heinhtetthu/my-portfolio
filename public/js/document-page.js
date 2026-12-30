@@ -33,4 +33,6 @@ if (!isInPopup) {
   const { initChat } = await import('./chat/index.js');
   initChat(context);
   document.body.classList.add('has-ask');
+  const { countVisit } = await import('./core/visit-counter.js');
+  countVisit(location.pathname.includes('cover-letter') ? 'cover-letter' : 'resume', context);
 }

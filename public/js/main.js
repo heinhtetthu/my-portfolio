@@ -7,6 +7,7 @@ import { loadSite } from './core/content.js';
 import { el } from './core/dom.js';
 import { applyTheme } from './core/theme.js';
 import { THEMES } from './core/themes.js';
+import { countVisit } from './core/visit-counter.js';
 import { initScroll } from './hero/scroll.js';
 import { initSkyline } from './hero/skyline.js';
 import { initProjects } from './projects/index.js';
@@ -89,6 +90,7 @@ await start(initSkills, context, { askChat });
 await start(initCareer, context);
 await start(initEntrances);
 await start(initDotNav);
+await start(countVisit, 'home', context);
 
 // The admin's live preview waits for this.
 window.SITE_READY = true;

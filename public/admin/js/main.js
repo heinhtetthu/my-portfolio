@@ -30,6 +30,7 @@ import { showAsk } from './views/ask.js';
 import { showDashboard } from './views/dashboard.js';
 import { showFiles } from './views/files.js';
 import { showForm } from './views/form.js';
+import { showInsights } from './views/insights.js';
 import { isKnowledgeDirty, saveKnowledge, showKnowledge } from './views/knowledge.js';
 import { showList } from './views/list.js';
 
@@ -40,13 +41,14 @@ import { showList } from './views/list.js';
 const VIEWS = {
   dashboard: showDashboard,
   ask: showAsk,
+  insights: showInsights,
   knowledge: showKnowledge,
   files: showFiles,
   list: (main, options) => (options.index < 0 ? showList : showForm)(main, options),
   object: showForm,
 };
 /** These screens don't edit the site: they have their own text to undo and save, and no preview. */
-const KEEPS_OWN_TEXT = ['ask', 'knowledge'];
+const KEEPS_OWN_TEXT = ['ask', 'knowledge', 'insights'];
 const CAN_ADD = ['skills', 'certs', 'jobs', 'apps', 'more', 'qa'];
 
 /** The tab bar replaces the sidebar, see small-screens.css. */

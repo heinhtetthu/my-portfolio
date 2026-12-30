@@ -1,6 +1,7 @@
 // Who is signed in and which repository they edit. The token stays in this browser.
 const TOKEN_KEY = 'admTok'; // index.html looks for it too
 const REPO_KEY = 'admCfg';
+const OWN_DEVICE_KEY = 'ownDevice'; // js/core/visit-counter.js doesn't count visits from here
 
 export const CONTENT_PATH = 'public/content.json';
 
@@ -27,6 +28,7 @@ export function setRepo(changes) {
 
 /** Keep the token for next time (`remember`), or only until this tab closes. */
 export function keepToken(remember) {
+  localStorage.setItem(OWN_DEVICE_KEY, 1);
   (remember ? localStorage : sessionStorage).setItem(TOKEN_KEY, session.token);
 }
 
