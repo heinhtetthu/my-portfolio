@@ -53,6 +53,12 @@ function hasBrokenKeywords({ match }) {
 
 export const SECTIONS = {
   home: { group: '', label: 'Dashboard', view: 'dashboard' },
+  insights: {
+    group: '',
+    label: 'Visitors',
+    view: 'insights',
+    help: 'Who visits your site, where they come from, how long they stay and what they open.',
+  },
   ask: { group: '', label: 'Ask Allen', view: 'ask' },
   kb: { group: '', label: 'Knowledge base', view: 'knowledge' },
   profile: {

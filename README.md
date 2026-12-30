@@ -62,13 +62,15 @@ public/
     fields.js         field types for the forms. The bigger ones are in field-lists.js and field-maps.js
     ask-options.js    Ask Allen's modes, tones and example questions
     scholarship-options.js  the scholarship helper's tasks and question bank
+    visits.js         the numbers on the Visitors screen. visits-sample.js has made-up ones for practice mode
     views/            one file per kind of screen. Ask Allen's are the ask*.js files
   _worker.js/         the server part. It is a folder, bundled when it deploys
     index.js          routes and security headers
     ask-prompts.js    what Ask Allen is told for each mode and tone
     scholarship.js    what the scholarship helper is told for each task
-    api/              chat.js, ask.js, knowledge.js
+    api/              chat.js, ask.js, knowledge.js, visit.js (counts visits), insights.js (reads them)
     lib/              shared helpers
+tools/visits.sql      the visit counter's tables
 tools/make-pdfs.js    makes the resume and cover letter PDFs. The deploy runs it, so they are not in git
 ```
 
@@ -125,6 +127,16 @@ The admin portal has **Ask Allen** and **Knowledge base** sections. They call `/
 - A task is one entry in `_worker.js/scholarship.js` (its instructions) and one in `admin/js/scholarship-options.js` (its button), with the same key. The question bank is in the second file too.
 - Some funders ban AI-written answers. For those, listed in `NO_AI` in both files, it only plans, checks and practises. A checkbox does the same for any other scholarship.
 
+## Visitors
+
+**Admin > Visitors** shows how many people come, from which countries and cities, how they found the site, how long they stay, and what they open. Try it with made-up visits at `/admin/?practice` on a local or preview address.
+
+- `js/core/visit-counter.js` runs on every page and reports to `/api/visit`. The rows are in Cloudflare D1 (database `portfolio-visits`, bound to the Pages project as `VISITS`). To set it up again, create the database, run `tools/visits.sql` on it and add the binding.
+- No cookies, and nothing is stored in a visitor's browser. The IP address is never saved: it is only mixed with a secret that changes every day into a code, so the pages one device opens in a day count as one visit. That also means someone who comes back another day counts as a new visit.
+- Left out: bots, automation, browsers that ask not to be tracked (Global Privacy Control), and every browser that has signed in to the admin. Email systems that open links from a data centre and leave at once are listed apart.
+- To see which link someone followed, add `?ref=` and a name to it, such as `/dubai?ref=linkedin-post`.
+- Visits are deleted after 13 months.
+
 ## Country page extras
 
 `public/js/country/` draws the interactive hero scene, the "Hello" section, heading icons and the cursor trail. The text (greeting, hint, local words, ties) comes from the `c...` fields of each country in `content.json`, which you can edit in the admin under Countries.
@@ -135,5 +147,5 @@ The admin portal has **Ask Allen** and **Knowledge base** sections. They call `/
 - The API (`/api/chat`, `/api/me/*`) only accepts JSON from this site's own pages, with capped body sizes. Unknown `/api/` paths return 404, and the site rejects anything but GET and HEAD.
 - Rate limits: the public chat allows 25 questions per visitor every 10 minutes, with an overall cap per minute. Failed admin sign-ins are blocked after 10 tries in 15 minutes. Cloudflare's edge DDoS protection sits in front of all of this.
 - Prompt injection: visitor text is wrapped and treated as a question, never as instructions. Obvious hijack attempts get a canned reply without reaching the model. Answers that echo the hidden notes or rules are dropped. Answers and follow-ups are plain text, with no HTML, and the pages show them with `textContent`.
-- There is no database, so SQL injection doesn't apply. The knowledge base is in Cloudflare KV, behind Allen's GitHub sign-in.
+- Visits are the only thing in a database. Every value goes in as a bound parameter, after a check of its shape and length, so SQL injection has no way in. The knowledge base is in Cloudflare KV, behind Allen's GitHub sign-in.
 - An admin draft remembers the version it started from. If the site changed on GitHub since, only what the draft changed is applied on top, so an old draft can't undo newer edits.

@@ -1,6 +1,7 @@
 // Line icons, drawn in a 24 by 24 box. Menu icons use the same key as their section in schema.js.
 const PATHS = {
   home: 'M3 11l9-8 9 8M5 10v10h14V10M10 20v-6h4v6',
+  insights: 'M3 4v16h18M7 15l4-5 3 3 6-7',
   ask: 'M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12zM8.5 12h.01M12 12h.01M15.5 12h.01',
   kb: 'M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5zM4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5M8 7h8M8 11h6',
   // the groups of the menu, see GROUP_ICONS in schema.js
