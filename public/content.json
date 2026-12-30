@@ -130,12 +130,20 @@
     "proof": "Google IT Security course"
    },
    {
-    "name": "Windows Server and Linux basics",
+    "name": "Windows Server and Linux",
     "group": "sys",
     "level": 2,
-    "match": "server|linux|ubuntu|sysadmin|system admin",
-    "how": "Server basics, plus Linux for my own apps.",
+    "match": "server|linux|ubuntu|debian|sysadmin|system admin",
+    "how": "Windows Server basics at work. I've learnt and worked with Linux too, just not every day.",
     "proof": "Linux Lab server course, Google System Administration"
+   },
+   {
+    "name": "VMware and virtual machines",
+    "group": "sys",
+    "level": 1,
+    "match": "vmware|vsphere|esxi|virtuali|virtual machine",
+    "how": "I've learnt VMware and worked with it before. It isn't part of my daily work, but I know the basics.",
+    "proof": ""
    },
    {
     "name": "Google Workspace",
@@ -149,7 +157,7 @@
     "name": "TCP/IP, DNS and DHCP",
     "group": "net",
     "level": 3,
-    "match": "tcp|\\bip\\b|dns|dhcp|subnet",
+    "match": "tcp|\\bip\\b|dns|dhcp|subnet|ccna",
     "how": "The basics I check first when a network misbehaves.",
     "proof": "Google Computer Networking course"
    },
@@ -181,9 +189,9 @@
     "name": "CCTV and access control",
     "group": "net",
     "level": 2,
-    "match": "cctv|camera|access control|biometric|fingerprint",
-    "how": "I planned CCTV and fingerprint doors with the installers.",
-    "proof": "Office move project"
+    "match": "cctv|camera|access control|biometric|fingerprint|hikvision|dahua|zkt",
+    "how": "I plan, install and manage network cameras and fingerprint door access. I've worked with Hikvision, Dahua, ZKTeco and other brands.",
+    "proof": "Hands-on installs"
    },
    {
     "name": "Office moves and fit-outs",
@@ -238,7 +246,7 @@
     "group": "dev",
     "level": 2,
     "match": "sql|database|postgres|sqlite|mysql",
-    "how": "I design the databases behind my apps.",
+    "how": "I write SQL and design the databases behind my apps. Past beginner, still short of a full-time database admin.",
     "proof": "IBM SQL course, SQL Server course"
    },
    {
@@ -258,11 +266,11 @@
     "proof": "Docker and GitHub Foundations"
    },
    {
-    "name": "Cloudflare and Firebase",
+    "name": "Cloudflare, Vercel and other hosting",
     "group": "dev",
     "level": 2,
-    "match": "cloudflare|firebase|supabase|vercel|hosting",
-    "how": "Where my apps and this site live.",
+    "match": "cloudflare|firebase|supabase|vercel|netlify|digital ?ocean|hosting",
+    "how": "I host apps and sites on Cloudflare, Vercel, Netlify, DigitalOcean and Firebase.",
     "proof": "Operight runs on Cloudflare"
    },
    {
@@ -394,12 +402,20 @@
     "label": "Azure"
    },
    {
+    "match": "google cloud|\\bgcp\\b",
+    "label": "Google Cloud"
+   },
+   {
+    "match": "power ?automate",
+    "label": "Power Automate"
+   },
+   {
     "match": "aws|amazon web",
     "label": "AWS"
    },
    {
     "match": "ccna|ccnp",
-    "label": "Cisco certification"
+    "label": "Cisco certificate"
    },
    {
     "match": "sccm|mecm|configuration manager",
@@ -414,8 +430,8 @@
     "label": "Jamf"
    },
    {
-    "match": "vmware|hyper-?v|virtuali",
-    "label": "VMware or Hyper-V"
+    "match": "hyper-?v",
+    "label": "Hyper-V"
    },
    {
     "match": "arabic",
@@ -1200,7 +1216,7 @@
    },
    {
     "match": "weak|don.?t (you |he )?know|not good|can.?t (you |he )?do|\\bdo yet|gaps?|improv|learning next|lack",
-    "answer": "Honestly: I haven't run Azure or AWS in production, I don't have a Cisco or CompTIA certificate yet, and I haven't used ServiceNow or SCCM. My firewall skills are basic. These are next on my list, and my Google IT Support and OCNA Wireless certificates gave me a solid base.",
+    "answer": "Honestly: I haven't used Azure, AWS or Google Cloud yet, I don't have a Cisco or CompTIA certificate, and I haven't used ServiceNow or SCCM. My firewall skills are basic. The big clouds are on my roadmap, and I plan to take TP-Link's OCNA Routing and Switching exam in 2027. I pick things up quickly because the foundations are solid.",
     "followups": [
      "Do you know Azure?",
      "What certificates do you have?"
@@ -1294,16 +1310,16 @@
    },
    {
     "match": "cisco|ccna|ccnp|comptia|a\\+|network\\+|security\\+",
-    "answer": "Not yet, though I do work with Cisco switches. I do have a wireless one from TP-Link, the Omada Certified Network Administrator (OCNA) Wireless, plus the Google IT Support certificate and real work on office networks. A CCNA or CompTIA certificate is on my list.",
+    "answer": "Not yet on the certificate. I do work with Cisco switches, and I'm confident I have the CCNA-level knowledge from real office networks. I just haven't sat the exam. I do hold OCNA Wireless from TP-Link and the Google IT Support certificate, and I plan to take OCNA Routing and Switching in 2027.",
     "followups": [
      "What certificates do you have?"
     ]
    },
    {
-    "match": "cctv|camera|access control|fingerprint|biometric|door",
-    "answer": "Yes. I planned and oversaw the CCTV and fingerprint access control for our 3-floor office, working with the vendors who installed them.",
+    "match": "cctv|camera|access control|fingerprint|biometric|door|hikvision|dahua|zkt",
+    "answer": "Yes. I plan, install and manage network cameras and fingerprint door access, on all kinds of doors: swing, sliding, glass and wooden. I've worked with Hikvision, Dahua, ZKTeco and other brands. I'm not a specialist, but I'm hands-on and I learn new systems quickly.",
     "followups": [
-     "Tell me about the office move"
+     "Can you set up an office network?"
     ]
    },
    {
@@ -1383,21 +1399,35 @@
    },
    {
     "match": "azure|aws|amazon web|google cloud|gcp",
-    "answer": "Not in production yet. My cloud work is the ERP move and my own apps on Cloudflare, Firebase and Supabase. I'd be glad to get certified on Azure if your team uses it.",
+    "answer": "Not yet. Azure, AWS and Google Cloud are on my roadmap. My cloud work so far is our ERP move, plus apps and sites on Cloudflare, Vercel, Netlify, DigitalOcean and Firebase. I'd be glad to get certified on whichever one your team uses.",
     "followups": [
      "What don't you know yet?"
     ]
    },
    {
-    "match": "sccm|mecm|configuration manager|jamf|vmware|hyper-?v|virtuali|powershell",
+    "match": "vmware|vsphere|esxi|virtuali|virtual machine",
+    "answer": "Yes. I've learnt VMware and worked with it before. It isn't part of my daily work, but I know the basics and pick things up quickly.",
+    "followups": [
+     "Do you know Linux?"
+    ]
+   },
+   {
+    "match": "power ?automate",
+    "answer": "Not yet on a real project. I've looked into Power Automate, and I already build automations with n8n and Claude, so the ideas are familiar.",
+    "followups": [
+     "What have you automated?"
+    ]
+   },
+   {
+    "match": "sccm|mecm|configuration manager|jamf|hyper-?v|powershell",
     "answer": "Not yet, honestly. I manage devices with Intune today. These are tools I'd pick up quickly on the job.",
     "followups": [
      "Do you know Intune?"
     ]
    },
    {
-    "match": "cloudflare|firebase|supabase|vercel|host",
-    "answer": "Yes. My own apps run on Cloudflare Workers and D1, Firebase and Supabase, and this site is on Cloudflare Pages.",
+    "match": "cloudflare|firebase|supabase|vercel|netlify|digital ?ocean|host",
+    "answer": "Yes. I've used Cloudflare, Vercel, Netlify, DigitalOcean, Firebase and Supabase for apps and sites. This site runs on Cloudflare Pages.",
     "followups": [
      "Can you build an app?"
     ]
@@ -1441,7 +1471,7 @@
    },
    {
     "match": "python|sql|data|power ?bi|report|dashboard|excel|database|postgres|script",
-    "answer": "Yes. I use SQL, Python and Power BI for data and dashboards, and my apps make PDF and Excel reports. As a volunteer, I once wrote a Python script that emailed 800+ forum applicants and made all their certificates.",
+    "answer": "Yes. I use SQL, Python and Power BI for data and dashboards, and I design the databases behind my apps. My SQL is past beginner level, though I'm not a full-time database admin. As a volunteer, I once wrote a Python script that emailed 800+ forum applicants and made all their certificates.",
     "followups": [
      "What certificates do you have?"
     ]
@@ -1476,7 +1506,7 @@
    },
    {
     "match": "mac|linux|windows|server|ios|android|operating",
-    "answer": "Yes. I support Windows, Windows Server, macOS, Linux, iOS and Android. I even built a Mac menu bar app, ScreenOCR.",
+    "answer": "Yes. I support Windows, Windows Server, macOS, iOS and Android. I've learnt and worked with Linux too, just not every day. I even built a Mac menu bar app, ScreenOCR.",
     "followups": [
      "Can you build an app?"
     ]
