@@ -82,7 +82,8 @@
   position: absolute;
   left: 0;
   right: 0;
-  height: 0;
+  height: 5px; /* the line and the space above its number */
+  margin-bottom: -4px;
   border-top: 1px solid var(--rule);
   font-size: 12px;
   line-height: 1;
