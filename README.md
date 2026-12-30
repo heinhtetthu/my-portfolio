@@ -62,15 +62,19 @@ public/
     fields.js         field types for the forms. The bigger ones are in field-lists.js and field-maps.js
     ask-options.js    Ask Allen's modes, tones and example questions
     scholarship-options.js  the scholarship helper's tasks and question bank
+    dropdown.js       the dropdown used in place of <select>, so its open menu can be styled
+    chats.js          Ask Allen's saved conversations. chats-sample.js has made-up ones for practice mode
+    knowledge-text.js turns the knowledge base text into topics and facts, and back
     visits.js         the numbers on the Visitors screen. visits-sample.js has made-up ones for practice mode
     views/            one file per kind of screen. Ask Allen's are the ask*.js files
   _worker.js/         the server part. It is a folder, bundled when it deploys
     index.js          routes and security headers
     ask-prompts.js    what Ask Allen is told for each mode and tone
     scholarship.js    what the scholarship helper is told for each task
-    api/              chat.js, ask.js, knowledge.js, visit.js (counts visits), insights.js (reads them)
+    api/              chat.js, ask.js, chats.js (Ask Allen's history), knowledge.js, visit.js (counts visits), insights.js (reads them)
     lib/              shared helpers
 tools/visits.sql      the visit counter's tables
+tools/chats.sql       the table for Ask Allen's conversations
 tools/make-pdfs.js    makes the resume and cover letter PDFs. The deploy runs it, so they are not in git
 ```
 
@@ -120,6 +124,9 @@ The admin portal has **Ask Allen** and **Knowledge base** sections. They call `/
 
 - Only Allen can use them: the worker checks with GitHub that the admin token belongs to `heinhtetthu`. Anyone else gets 401, so visitors can't use the Gemini key.
 - The knowledge base is private. It is stored in Cloudflare KV (namespace `allen-kb`, bound to the Pages project as `KB`), not in this public repo or on the site. The previous version is kept as `kb:prev`.
+- Conversations are private too. They are saved through `/api/me/chats` in Cloudflare D1 (database `portfolio-chats`, bound to the Pages project as `CHATS`), so they are the same on every device. To set it up again, create the database, run `tools/chats.sql` on it and add the binding. Without it, only the open chat is kept, in the browser.
+- **Edit** under a question sends it again with new wording. The messages after it are replaced, and Undo brings them back.
+- The knowledge base is one text: `## ` starts a topic and `- ` a fact. The Knowledge base screen shows it as topics, or as plain text. Saving there keeps facts that were taught in Ask Allen meanwhile.
 - Answers use the knowledge base plus the site facts from `content.json` and `resume.html`. "Teach your clone" adds a dated line under "Added from Ask Allen".
 
 **Scholarship helper** is an Ask Allen mode with six tasks: answer a question, write an essay, write a personal statement, plan an answer, check a draft and practise an interview.
@@ -147,5 +154,5 @@ The admin portal has **Ask Allen** and **Knowledge base** sections. They call `/
 - The API (`/api/chat`, `/api/me/*`) only accepts JSON from this site's own pages, with capped body sizes. Unknown `/api/` paths return 404, and the site rejects anything but GET and HEAD.
 - Rate limits: the public chat allows 25 questions per visitor every 10 minutes, with an overall cap per minute. Failed admin sign-ins are blocked after 10 tries in 15 minutes. Cloudflare's edge DDoS protection sits in front of all of this.
 - Prompt injection: visitor text is wrapped and treated as a question, never as instructions. Obvious hijack attempts get a canned reply without reaching the model. Answers that echo the hidden notes or rules are dropped. Answers and follow-ups are plain text, with no HTML, and the pages show them with `textContent`.
-- Visits are the only thing in a database. Every value goes in as a bound parameter, after a check of its shape and length, so SQL injection has no way in. The knowledge base is in Cloudflare KV, behind Allen's GitHub sign-in.
+- Visits and Ask Allen's conversations are the only things in a database. Every value goes in as a bound parameter, after a check of its shape and length, so SQL injection has no way in. The knowledge base is in Cloudflare KV, behind Allen's GitHub sign-in.
 - An admin draft remembers the version it started from. If the site changed on GitHub since, only what the draft changed is applied on top, so an old draft can't undo newer edits.

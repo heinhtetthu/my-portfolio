@@ -1,0 +1,104 @@
+/* The menu made by js/dropdown.js */
+.dd {
+  display: block;
+}
+.dd-button {
+  width: 100%;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 12px;
+  font: 15px/1.45 var(--body);
+  text-align: left;
+  background: var(--field);
+  border: 1.5px solid var(--line);
+  border-radius: 9px;
+}
+.dd-button:hover {
+  border-color: var(--line-strong);
+}
+.dd-button > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.dd-button .ic {
+  width: 16px;
+  height: 16px;
+  color: var(--dim);
+  transition: rotate 0.15s;
+}
+.dd-button[aria-expanded='true'] {
+  border-color: var(--teal);
+}
+.dd-button[aria-expanded='true'] .ic {
+  rotate: 180deg;
+}
+.dd-list {
+  position: fixed;
+  inset: auto;
+  margin: 0;
+  padding: 6px;
+  max-width: calc(100vw - 12px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  color: var(--ink);
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  box-shadow: 0 16px 36px -12px var(--shadow);
+}
+.dd-list:not(.placed) {
+  visibility: hidden;
+}
+.dd-list button {
+  display: flex;
+  width: 100%;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 9px 11px;
+  font: 500 15px/1.35 var(--body);
+  text-align: left;
+  border-radius: 8px;
+}
+.dd-list button:hover,
+.dd-list button:focus {
+  background: var(--sky);
+  outline: 0;
+}
+.dd-list button:focus-visible {
+  box-shadow: inset 0 0 0 2px var(--teal);
+}
+.dd-list [aria-selected='true'] {
+  font-weight: 600;
+}
+.dd-list .ic {
+  color: var(--teal);
+}
+@media (hover: none) {
+  .dd-list button {
+    min-height: 44px;
+  }
+}
+
+/* small ones, in a toolbar */
+.dd.compact {
+  width: fit-content;
+  max-width: 100%;
+}
+.dd.compact .dd-button {
+  padding: 6px 10px 6px 12px;
+  font-size: 14px;
+  font-weight: 600;
+}
+/* in Ask Allen's question box */
+.dd.pick {
+  padding: 0;
+}
+.dd.pick .dd-button {
+  padding: 8px 10px;
+  gap: 6px;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+}

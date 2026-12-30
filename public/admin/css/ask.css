@@ -1,12 +1,10 @@
-/* Ask Allen and the knowledge base */
-.main[data-view='ask'],
-.main[data-view='knowledge'] {
+/* Ask Allen */
+.main[data-view='ask'] {
   display: flex;
   flex-direction: column;
   padding-bottom: 18px;
 }
-.main[data-view='ask'] > *,
-.main[data-view='knowledge'] > * {
+.main[data-view='ask'] > * {
   width: 100%;
 }
 .main[data-view='ask'] {
@@ -80,23 +78,67 @@
     border-left: 1px solid var(--rule);
     overflow: auto;
   }
-  .side h2 {
-    font-size: 19px;
-    margin-bottom: 12px;
+  .side .seg {
+    margin-bottom: 14px;
+  }
+  .side .seg.single {
+    padding: 0;
+    background: none;
+  }
+  .side .single button {
+    justify-content: flex-start;
+    padding-left: 8px;
+    font-size: 15px;
+    background: none;
+    box-shadow: none;
   }
   .more-ideas {
     display: none !important;
   }
 }
 .mine {
-  width: fit-content;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+}
+.mine p {
   max-width: min(680px, 85%);
-  margin-left: auto;
   padding: 10px 16px;
   background: var(--sky);
   border-radius: 16px 16px 4px 16px;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
+}
+.mine button:not(.pri) {
+  color: var(--dim);
+}
+.mine button:not(.pri):hover {
+  color: var(--ink);
+}
+.mine .ic {
+  width: 15px;
+  height: 15px;
+}
+.mine.editing {
+  width: min(680px, 100%);
+  margin-left: auto;
+  align-items: stretch;
+  padding: 6px;
+  border: 1.5px solid var(--teal);
+  border-radius: 16px;
+  background: var(--field);
+  box-shadow: 0 0 0 3px var(--ring);
+}
+.editing textarea {
+  border: 0;
+  box-shadow: none;
+  font-size: 16px;
+}
+.editing div {
+  display: flex;
+  justify-content: flex-end;
+  gap: 6px;
 }
 .answer {
   max-width: 100ch;
@@ -202,6 +244,74 @@
   background: var(--hover);
 }
 
+/* earlier conversations */
+.history {
+  display: grid;
+  gap: 12px;
+}
+.history h3 {
+  margin: 14px 0 4px 8px;
+  font: 600 13px var(--body);
+  color: var(--dim);
+}
+.history h3:first-child {
+  margin-top: 0;
+}
+.history li {
+  display: flex;
+  align-items: center;
+  border-radius: 10px;
+}
+.history li:hover {
+  background: var(--hover);
+}
+.history li.on {
+  background: var(--sky);
+}
+.history .chat {
+  flex: 1;
+  justify-content: flex-start;
+  gap: 11px;
+  padding: 9px 8px;
+  text-align: left;
+}
+.history .chat .ic {
+  color: var(--teal);
+}
+.history b,
+.history small {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.history b {
+  font-weight: 500;
+  font-size: 14.5px;
+}
+.history small {
+  margin-top: 2px;
+  font-weight: 400;
+  font-size: 13px;
+  color: var(--dim);
+}
+.history .ib {
+  padding: 7px;
+}
+.history .ib .ic {
+  width: 16px;
+  height: 16px;
+}
+@media (hover: hover) {
+  .history .ib {
+    display: none;
+  }
+  .history li:hover .ib,
+  .history li:focus-within .ib {
+    display: inline-flex;
+  }
+}
+
 /* the question box */
 .composer {
   flex: none;
@@ -262,53 +372,13 @@ button.pick {
   text-overflow: ellipsis;
   white-space: nowrap;
 }
-select.pick {
-  field-sizing: content;
-}
 .pick:hover {
   background: var(--sky);
   color: var(--ink);
 }
 
-.kb {
-  flex: 1;
-  min-height: 55vh;
-  overflow: auto;
-  line-height: 1.65;
-  padding: 16px 18px;
-}
-/* headings above the text, or beside it on wide screens */
-.kb-cols {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-}
-.kb-cols .facets:empty {
-  display: none;
-}
-@container (min-width: 820px) {
-  .kb-cols {
-    flex-direction: row;
-    gap: 24px;
-    overflow: hidden;
-  }
-  .kb-cols .facets {
-    flex: none;
-    flex-direction: column;
-    flex-wrap: nowrap;
-    width: 230px;
-    margin: 0;
-    overflow: auto;
-  }
-  .kb-cols .facets button {
-    justify-content: flex-start;
-    border-radius: 9px;
-    padding: 9px 11px;
-    text-align: left;
-  }
-}
 /* Messages go to the top here, so they don't cover the question box. */
-body:has(.composer) .toast {
+body:has(.composer, .kb-save) .toast {
   top: 64px;
   bottom: auto;
   width: max-content;

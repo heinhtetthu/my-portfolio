@@ -233,8 +233,16 @@
   .ask-bar .pri {
     margin-left: auto;
   }
-  .ask-top button .ic {
-    display: none;
+  /* the menu below says where you are, and the buttons need the room */
+  .ask-top h1 {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+  }
+  .ask-top button {
+    flex: 1 1 auto;
+    padding-inline: 8px;
+    white-space: nowrap;
   }
   input,
   textarea,

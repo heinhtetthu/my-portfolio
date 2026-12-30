@@ -1,6 +1,7 @@
 // Form inputs, one function per field type in schema.js. The bigger ones are in field-lists.js and field-maps.js.
 import { chipsField, pointsField, rowsField } from './field-lists.js';
 import { citiesField, pinField } from './field-maps.js';
+import { dropdown } from './dropdown.js';
 import { acceptDrops, uploadTo } from './uploads.js';
 import { button, fitHeight, h } from './ui.js';
 
@@ -15,7 +16,7 @@ export function field({ key, label, type = 'text', options, numeric, hint }, ite
   const id = `field${++fieldCount}`;
   const save = (value, otherKey = key) => onChange(otherKey, numeric ? +value : value);
   const input = TYPES[type]({ id, value: item[key], item, options, save });
-  const isPlain = input.matches('input, textarea, select');
+  const isPlain = input.matches('input, textarea, .dd');
   const labelProps = { class: 'lb', id: `${id}label` };
   return h(
     'div',
@@ -71,8 +72,7 @@ function numberField({ id, value, save }) {
 
 function selectField({ id, value, options, save }) {
   if (options.length < MENU_FROM) return radioButtons(options, value, save);
-  const option = ([key, label]) => h('option', { value: key, selected: String(value ?? '') === key }, label);
-  return h('select', { id, onchange: (e) => save(e.target.value) }, options.map(option));
+  return dropdown({ id, value, options, onchange: save });
 }
 
 function colourField({ value, options, save }) {

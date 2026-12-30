@@ -54,6 +54,9 @@ const PATHS = {
   upload: 'M12 16V4M7 9l5-5 5 5M4 20h16',
   list: 'M4 6h16M4 12h16M4 18h16',
   board: 'M4 4h4v16H4zM10 4h4v10h-4zM16 4h4v13h-4z',
+  check: 'M5 12.5l4.5 4.5L19 7.5',
+  edit: 'M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4',
+  again: 'M20 11a8 8 0 1 0-2.3 6.2M20 5v6h-6',
   eye: 'M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z',
   copy: 'M9 9h11v11H9zM5 15H4V4h11v1',
 };

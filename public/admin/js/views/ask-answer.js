@@ -25,8 +25,9 @@ function copyButton(text) {
   return button('Copy', copy, { class: 'soft sm', icon: 'copy' });
 }
 
-/** message: see `messages` in ask.js. onRetry() asks the question again, onAsk(text) asks a follow-up. */
-export function answerCard({ t: text, m: mode, tn: tone, s: scholarship, failed }, { onRetry, onAsk }) {
+/** message: see `messages` in ask.js. onRetry() asks the question again, onAsk(text) asks a follow-up.
+ * Only the last answer can be made again. */
+export function answerCard({ t: text, m: mode, tn: tone, s: scholarship, failed }, { isLast, onRetry, onAsk }) {
   const { answer, missing } = splitAnswer(text);
   const content = h('div', { class: 'answer' });
   content.innerHTML = markdown(answer); // markdown() escapes it
@@ -51,6 +52,7 @@ export function answerCard({ t: text, m: mode, tn: tone, s: scholarship, failed 
       'footer',
       {},
       copyButton(answer),
+      isLast && button('Try again', onRetry, { class: 'soft sm', icon: 'again' }),
       length?.isOver && button('Make it shorter', () => onAsk(length.shorten), { class: 'soft sm' }),
       length && h('b', { class: length.isOver ? 'over' : '' }, length.text),
       h('small', {}, madeWith),

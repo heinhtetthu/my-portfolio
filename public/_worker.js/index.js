@@ -1,9 +1,10 @@
 // Site worker (Cloudflare Pages advanced mode). This folder is bundled on deploy and is not served.
 // It serves the static site with security headers and answers the /api routes below.
 // Cloudflare settings it needs: secret GEMINI_API_KEY (optional GEMINI_MODEL for the public chat), KV binding KB,
-// D1 binding VISITS (tables in tools/visits.sql).
+// D1 bindings VISITS and CHATS (tables in tools/visits.sql and tools/chats.sql).
 import { ask } from './api/ask.js';
 import { chat } from './api/chat.js';
+import { chats } from './api/chats.js';
 import { insights } from './api/insights.js';
 import { knowledge } from './api/knowledge.js';
 import { visit } from './api/visit.js';
@@ -14,6 +15,7 @@ const ROUTES = {
   '/api/chat': chat,
   '/api/visit': visit,
   '/api/me/ask': ask,
+  '/api/me/chats': chats,
   '/api/me/insights': insights,
   '/api/me/kb': knowledge,
 };

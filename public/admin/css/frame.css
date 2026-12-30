@@ -354,13 +354,11 @@ kbd {
   padding: 8px 12px;
   flex: none;
 }
-.pbar select {
-  width: auto;
-  padding: 6px 10px;
-  font-size: 14px;
-  font-weight: 600;
-  border-color: transparent;
+.pbar .dd {
   margin-right: auto;
+}
+.pbar .dd-button {
+  border-color: transparent;
 }
 .pbar .soft {
   background: var(--raised);

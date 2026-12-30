@@ -1,17 +1,21 @@
 // Ask Allen: chat with the private clone. Its modes, tones and ideas are in ../ask-options.js.
 // The conversation fills the screen, and everything that shapes an answer sits in the question box below it.
-// Answers, ideas and the "Teach it a fact" pop-up are in the other ask-*.js files.
+// Questions, answers, ideas, the history and the "Teach it a fact" pop-up are in the other ask-*.js files.
+// The conversations themselves are kept by ../chats.js.
 import { press } from '../../../js/core/dom.js';
 import { privateApi } from '../api.js';
 import { MODES, TONES } from '../ask-options.js';
+import { loadChats, openChat, saveChat, setMessages, startChat, switchChat, watchChats } from '../chats.js';
+import { dropdown } from '../dropdown.js';
 import { session } from '../session.js';
 import { button, h, iconNode, toast } from '../ui.js';
 import { answerCard } from './ask-answer.js';
+import { historyList, openHistory } from './ask-history.js';
 import { ideaList, openIdeas } from './ask-ideas.js';
+import { questionCard } from './ask-question.js';
 import { openTeach } from './ask-teach.js';
 
 const SENT_BACK = 12; // messages sent along so it can follow the conversation
-const KEPT = 60; // messages kept in this browser
 const BOX_HEIGHT = 220;
 const SAMPLE_ANSWER =
   'This is a **sample answer**, so you can see how the screen works. Sign in to get real ones.\n\n' +
@@ -24,22 +28,14 @@ const saved = (key, options, fallback) => {
 };
 let mode = saved('askMode', MODES, 'me');
 let tone = saved('askTone', TONES, 'friendly');
-/**
- * From Allen: { me: 1, t: text }. From the clone: { t: text, m: mode, tn: tone, s: scholarship }.
- * failed marks an answer that didn't come, so it isn't sent back as part of the conversation.
- */
-let messages = JSON.parse(localStorage.getItem('askHist') || '[]');
-let isBusy = false;
+let waiting = null; // the chat whose answer is on its way
+let editing = -1; // the question being changed
+let sideTab = 'chats';
 let draft = ''; // kept while other screens are open
 let redraw = () => {}; // draws the screen that is open now, as an answer can come after switching screens
 
-function setMessages(newMessages) {
-  messages = newMessages.slice(-KEPT);
-  localStorage.setItem('askHist', JSON.stringify(messages));
-}
-
 /** Questions and answers to send along. A question that got no answer is left out. */
-const conversation = () =>
+const conversation = (messages) =>
   messages.filter((message, i) => !message.failed && !messages[i + 1]?.failed).slice(-SENT_BACK);
 
 function getAnswer(body) {
@@ -50,7 +46,7 @@ function getAnswer(body) {
 export function showAsk(main) {
   let tools = null; // the open mode's own controls, see `tools` in ask-options.js
   const log = h('div', { class: 'log', 'aria-live': 'polite' });
-  const side = h('aside', { class: 'side', 'aria-label': 'Question ideas' });
+  const side = h('aside', { class: 'side', 'aria-label': 'Your chats and question ideas' });
   const box = h('textarea', { rows: 1, 'aria-label': 'Your question', value: draft });
   const note = h('p', { class: 'ask-note' });
   const toolbar = h('span', { class: 'ask-tools' });
@@ -59,6 +55,7 @@ export function showAsk(main) {
 
   // ---------- conversation ----------
   function drawConversation() {
+    const { messages } = openChat();
     newChat.hidden = !messages.length;
     if (!messages.length) {
       const { welcome, help } = MODES[mode];
@@ -67,14 +64,41 @@ export function showAsk(main) {
       );
       return;
     }
-    const nodes = messages.map((message) =>
-      message.me ? h('p', { class: 'mine' }, message.t) : answerCard(message, { onRetry: tryAgain, onAsk: ask }),
+    const nodes = messages.map((message, i) =>
+      message.me
+        ? questionCard(message.t, {
+            isEditing: i === editing,
+            canEdit: !waiting,
+            onEdit: () => edit(i),
+            onCancel: () => edit(-1),
+            onResend: (text) => askAgain(i, text),
+          })
+        : answerCard(message, {
+            isLast: i === messages.length - 1 && !waiting,
+            onRetry: () => askAgain(i - 1, messages[i - 1].t),
+            onAsk: ask,
+          }),
     );
-    if (isBusy) nodes.push(h('p', { class: 'typing', 'aria-label': 'Writing' }, h('i'), h('i'), h('i')));
+    if (waiting === openChat())
+      nodes.push(h('p', { class: 'typing', 'aria-label': 'Writing' }, h('i'), h('i'), h('i')));
+    else if (messages.at(-1).me)
+      nodes.push(button('Get an answer', () => askAgain(messages.length - 1, messages.at(-1).t), { class: 'soft sm' }));
+    const { scrollTop } = log;
     log.replaceChildren(...nodes);
+    if (editing >= 0) {
+      log.scrollTop = scrollTop;
+      return;
+    }
     // Start reading at the last question, not at the end of a long answer.
     const last = nodes.findLast((node) => node.matches('.mine'));
     log.scrollTop = last ? last.offsetTop - 20 : log.scrollHeight;
+  }
+
+  function edit(index) {
+    const { scrollTop } = log;
+    editing = index;
+    drawConversation();
+    log.scrollTop = scrollTop;
   }
 
   /** An idea is asked straight away, or only filled in when the mode lets Allen edit it first. */
@@ -85,16 +109,20 @@ export function showAsk(main) {
   }
 
   function startNewChat() {
-    const old = messages;
-    const bringBack = () => {
-      setMessages(old);
-      redraw();
-    };
-    setMessages([]);
+    startChat();
+    editing = -1;
     draw();
     box.focus();
-    toast('Started a new chat', { action: 'Undo', onAction: bringBack });
   }
+
+  /** Another chat was opened: go on in the mode it was in. */
+  function showOpenChat() {
+    editing = -1;
+    const { mode: itsMode } = openChat();
+    if (Object.hasOwn(MODES, itsMode)) setMode(itsMode);
+    draw();
+  }
+  const historyActions = { onOpen: showOpenChat, onChange: () => draw() };
 
   // ---------- question box ----------
   function setDraft(text) {
@@ -110,7 +138,7 @@ export function showAsk(main) {
     box.placeholder = tools?.placeholder() || 'Type your question';
     const emptyQuestion = !box.value.trim() && tools?.emptyQuestion();
     send.textContent = emptyQuestion ? emptyQuestion.label : 'Ask';
-    send.disabled = isBusy || (!box.value.trim() && !emptyQuestion);
+    send.disabled = Boolean(waiting) || (!box.value.trim() && !emptyQuestion);
     const text = tools?.note();
     note.hidden = !text;
     note.textContent = text || '';
@@ -119,37 +147,74 @@ export function showAsk(main) {
   function drawToolbar() {
     tools = null;
     tools = MODES[mode].tools?.(() => tools && drawBox()) || null;
-    const toneSelect = h(
-      'select',
-      {
-        class: 'pick',
-        'aria-label': 'Tone',
-        onchange(e) {
-          tone = e.target.value;
-          localStorage.setItem('askTone', tone);
-        },
+    const toneMenu = dropdown({
+      label: 'Tone',
+      className: 'pick',
+      value: tone,
+      options: Object.entries(TONES).map(([key, name]) => [key, `${name} tone`]),
+      onchange(key) {
+        tone = key;
+        localStorage.setItem('askTone', tone);
       },
-      Object.entries(TONES).map(([key, name]) => h('option', { value: key, selected: key === tone }, `${name} tone`)),
-    );
+    });
     toolbar.replaceChildren(
       ...(tools?.nodes || []),
-      toneSelect,
-      ...(messages.length
+      toneMenu,
+      ...(openChat().messages.length
         ? [button('Ideas', () => openIdeas(MODES[mode].ideas, pickIdea), { class: 'pick more-ideas' })]
         : []),
     );
   }
 
-  /** On wide screens the ideas stay beside the conversation. */
-  let sideMode = '';
+  // ---------- beside the conversation, on wide screens ----------
+  const chatList = historyList(historyActions);
+  const ideas = h('div');
+  const sideTabs = [
+    ['chats', 'Your chats'],
+    ['ideas', 'Question ideas'],
+  ].map(([key, name]) =>
+    h(
+      'button',
+      {
+        type: 'button',
+        'data-key': key,
+        onclick() {
+          sideTab = key;
+          drawSide();
+        },
+      },
+      name,
+    ),
+  );
+  const tabs = h('div', { class: 'seg small' }, sideTabs);
+  side.append(tabs, chatList, ideas);
+  let ideasMode = '';
   function drawSide() {
-    side.hidden = !messages.length;
-    if (sideMode === mode) return; // keep the open tab
-    sideMode = mode;
-    side.replaceChildren(h('h2', {}, 'Question ideas'), ideaList(MODES[mode].ideas, pickIdea));
+    // An empty chat has the ideas in the middle already.
+    const tab = openChat().messages.length ? sideTab : 'chats';
+    press(
+      sideTabs,
+      sideTabs.find((node) => node.dataset.key === tab),
+    );
+    sideTabs[1].hidden = !openChat().messages.length;
+    tabs.classList.toggle('single', sideTabs[1].hidden);
+    chatList.hidden = tab !== 'chats';
+    ideas.hidden = tab !== 'ideas';
+    chatList.draw();
+    popupList?.draw();
+    if (ideasMode === mode) return; // keep the open group
+    ideasMode = mode;
+    ideas.replaceChildren(ideaList(MODES[mode].ideas, pickIdea));
   }
+  let popupList = null;
+  const historyButton = button('History', () => (popupList = openHistory(historyActions)), {
+    class: 'soft more-ideas',
+    icon: 'history',
+  });
 
+  let shownChat = null;
   function draw() {
+    shownChat = openChat();
     drawSide();
     drawToolbar();
     drawBox();
@@ -158,12 +223,14 @@ export function showAsk(main) {
 
   async function ask(text) {
     const question = text.trim();
-    if (!question || isBusy) return;
-    isBusy = true;
+    if (!question || waiting) return;
+    const chat = openChat();
+    waiting = chat;
+    editing = -1;
     const asked = { m: mode, tn: tone };
-    const body = { q: question, mode, tone, history: conversation(), ...tools?.fields() };
-    setMessages([...messages, { me: 1, t: question }]);
-    box.value = '';
+    const body = { q: question, mode, tone, history: conversation(chat.messages), ...tools?.fields() };
+    chat.mode = mode;
+    setMessages(chat, [...chat.messages, { me: 1, t: question }]);
     draw();
     let reply;
     try {
@@ -173,14 +240,32 @@ export function showAsk(main) {
       const reason = e.status === 401 ? 'Sign out, then sign in again with your GitHub token.' : e.message;
       reply = { t: `That didn't work: ${reason}`, ...asked, failed: 1 };
     }
-    isBusy = false;
-    setMessages([...messages, reply]);
+    waiting = null;
+    setMessages(chat, [...chat.messages, reply]);
+    saveChat(chat);
     redraw();
   }
-  function tryAgain() {
-    const { t: question } = messages.at(-2);
-    setMessages(messages.slice(0, -2));
-    ask(question);
+
+  /** Ask question number `index` again, maybe with new text. What came after it goes, and Undo brings it back. */
+  async function askAgain(index, text) {
+    if (waiting) return;
+    const chat = openChat();
+    const before = chat.messages;
+    setMessages(chat, before.slice(0, index));
+    await ask(text);
+    if (before.at(-1).failed || before.at(-1).me) return;
+    const bringBack = async () => {
+      if (waiting) return;
+      if (openChat().id !== chat.id) await switchChat(chat.id);
+      setMessages(openChat(), before);
+      saveChat(openChat());
+      redraw();
+    };
+    toast(chat.messages.at(-1).failed ? 'No new answer this time' : 'Answered again', {
+      action: 'Undo',
+      onAction: bringBack,
+      duration: 8000,
+    });
   }
 
   // ---------- screen ----------
@@ -191,11 +276,8 @@ export function showAsk(main) {
         type: 'button',
         'data-key': key,
         'aria-pressed': key === mode,
-        onclick(e) {
-          mode = key;
-          localStorage.setItem('askMode', mode);
-          press(modeButtons, e.currentTarget);
-          e.currentTarget.scrollIntoView({ block: 'nearest', inline: 'center' });
+        onclick() {
+          setMode(key);
           draw();
         },
       },
@@ -203,9 +285,18 @@ export function showAsk(main) {
       name,
     ),
   );
+  function setMode(key) {
+    mode = key;
+    localStorage.setItem('askMode', mode);
+    const chosen = modeButtons.find((node) => node.dataset.key === key);
+    press(modeButtons, chosen);
+    chosen.scrollIntoView({ block: 'nearest', inline: 'center' });
+  }
   const submit = (e) => {
     e?.preventDefault();
-    ask(box.value || (tools?.emptyQuestion() || {}).text || '');
+    const text = box.value || (tools?.emptyQuestion() || {}).text || '';
+    if (!waiting) box.value = '';
+    ask(text);
   };
   box.oninput = drawBox;
   box.onkeydown = (e) => {
@@ -217,6 +308,7 @@ export function showAsk(main) {
       { class: 'ask-top' },
       h('h1', {}, 'Ask Allen'),
       button('Teach it a fact', () => openTeach(), { class: 'soft', icon: 'teach' }),
+      historyButton,
       newChat,
     ),
     h('div', { class: 'modes' }, modeButtons),
@@ -225,4 +317,11 @@ export function showAsk(main) {
   );
   redraw = draw;
   draw();
+  watchChats(() => {
+    if (!main.contains(log)) return;
+    // only what changed in the background, so that a question being typed or changed stays as it is
+    drawSide();
+    if (editing < 0 && !waiting && shownChat !== openChat()) showOpenChat();
+  });
+  loadChats(() => editing < 0 && !waiting);
 }

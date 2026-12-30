@@ -1,6 +1,7 @@
 // The scholarship mode of Ask Allen: its controls in the question box, and the word count under its answers.
 // The task list and the common questions are in ../scholarship-options.js.
 import { NO_AI, TASKS } from '../scholarship-options.js';
+import { dropdown } from '../dropdown.js';
 import { button, h, openDialog } from '../ui.js';
 
 const STORAGE_KEY = 'scholarship';
@@ -64,11 +65,12 @@ function openDetails(onChange) {
     h('input', { value: details[key], oninput: (e) => update({ [key]: e.target.value }), ...props });
   const label = (text, ...inputs) => h('label', { class: 'fd' }, h('span', { class: 'lb' }, text), ...inputs);
 
-  const unit = h(
-    'select',
-    { 'aria-label': 'Count in', onchange: (e) => update({ unit: e.target.value }) },
-    ['words', 'characters'].map((name) => h('option', { value: name, selected: name === details.unit }, name)),
-  );
+  const unit = dropdown({
+    label: 'Count in',
+    value: details.unit,
+    options: ['words', 'characters'].map((name) => [name, name]),
+    onchange: (name) => update({ unit: name }),
+  });
   const own = h('input', { type: 'checkbox', onchange: () => update({ ownWords: own.checked }) });
   const rule = h('p', { class: 'hint' });
   function drawRule() {
@@ -124,20 +126,19 @@ function openDetails(onChange) {
  * Returns { nodes, placeholder(), note(), emptyQuestion(), pickIdea(group), fields() }.
  */
 export function scholarshipTools(onChange) {
-  const task = h('select', {
-    class: 'pick',
-    'aria-label': 'What to do',
-    onchange() {
-      save({ task: task.value });
+  const task = dropdown({
+    label: 'What to do',
+    className: 'pick',
+    options: [],
+    onchange(key) {
+      save({ task: key });
       draw();
     },
   });
   const detailsButton = button('', () => openDetails(draw), { class: 'pick' });
   function draw() {
-    const options = Object.entries(TASKS).map(([key, { label, writes }]) =>
-      h('option', { value: key, selected: key === details.task, disabled: Boolean(writes) && planOnly() }, label),
-    );
-    task.replaceChildren(...options);
+    const options = Object.entries(TASKS).map(([key, { label, writes }]) => [key, label, writes && planOnly()]);
+    task.setOptions(options, details.task);
     detailsButton.textContent = summary();
     onChange();
   }
