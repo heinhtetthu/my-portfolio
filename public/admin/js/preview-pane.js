@@ -1,5 +1,6 @@
 // The preview half of the screen: opening and closing it, its toolbar, and the divider beside it.
 import { $, $$, press } from '../../js/core/dom.js';
+import { dropdown } from './dropdown.js';
 import { openScreen } from './nav.js';
 import {
   currentDevice,
@@ -13,7 +14,6 @@ import {
 } from './preview.js';
 import { SECTIONS } from './schema.js';
 import { itemsOf } from './store.js';
-import { h } from './ui.js';
 
 const OPEN_KEY = 'adminPreview';
 const WIDTH_KEY = 'adminPreviewWidth';
@@ -22,6 +22,7 @@ const FLASH_TIME = 1400;
 
 /** Below this the preview covers the editor, see admin.css. */
 const isWide = matchMedia('(min-width: 1100px)');
+let places = null; // the menu of pages
 let isOpen = false;
 let isAllowed = true;
 
@@ -56,9 +57,8 @@ export function closeCoveringPreview() {
 
 /** List the pages, and show which one is open. */
 export function drawPlaces() {
-  const option = ({ slug, name }) =>
-    h('option', { value: slug || '', selected: (slug || '') === currentPlace() }, slug ? name : 'Main site');
-  $('#place').replaceChildren(...itemsOf(SECTIONS.places).map(option));
+  const options = itemsOf(SECTIONS.places).map(({ slug, name }) => [slug || '', slug ? name : 'Main site']);
+  places.setOptions(options, currentPlace());
 }
 
 export function openPlace(slug) {
@@ -82,7 +82,7 @@ function showField(key) {
   node.scrollIntoView({ block: 'center', behavior: 'smooth' });
   node.classList.add('flash');
   setTimeout(() => node.classList.remove('flash'), FLASH_TIME);
-  $('input, textarea, select', node)?.focus({ preventScroll: true });
+  $('input, textarea, .dd-button', node)?.focus({ preventScroll: true });
 }
 
 function setUpDivider() {
@@ -122,7 +122,8 @@ export function setUpPreview(onEdit) {
     setTimeout(() => showField(key), 80); // after the screen is drawn
   });
   setUpDivider();
-  $('#place').onchange = (e) => setPlace(e.target.value);
+  places = dropdown({ label: 'Page to preview', className: 'compact', options: [], onchange: setPlace });
+  $('#place').replaceWith(places);
 
   const devices = $$('#device button');
   const markDevice = () =>

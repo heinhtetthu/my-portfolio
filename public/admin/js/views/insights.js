@@ -1,6 +1,7 @@
 // The Visitors screen: how many people came, from where, how long they stayed and what they opened.
 // The numbers are worked out in ../visits.js.
 import { privateApi } from '../api.js';
+import { dropdown } from '../dropdown.js';
 import { SECTIONS } from '../schema.js';
 import { session } from '../session.js';
 import { itemsOf } from '../store.js';
@@ -378,17 +379,16 @@ export function showInsights(main, { section }) {
     ),
   );
   const places = [[ALL, 'All pages'], ...itemsOf(SECTIONS.places).map(({ slug }) => [slug || '', placeName(slug)])];
-  const picker = h(
-    'select',
-    {
-      'aria-label': 'Page',
-      onchange() {
-        shown.place = picker.value;
-        if (shown.data) draw();
-      },
+  const picker = dropdown({
+    label: 'Page',
+    className: 'compact',
+    options: places,
+    value: shown.place,
+    onchange(place) {
+      shown.place = place;
+      if (shown.data) draw();
     },
-    places.map(([value, name]) => h('option', { value, selected: value === shown.place }, name)),
-  );
+  });
   main.append(heading(section.label, section.help), h('div', { class: 'vfilters' }, periods, picker), body);
   load();
 }

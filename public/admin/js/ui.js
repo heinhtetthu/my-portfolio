@@ -173,7 +173,12 @@ export function sortable(root, { list: listSelector, item: itemSelector, onDrop 
         const { left, right } = list.getBoundingClientRect();
         return pointer.x >= left && pointer.x <= right;
       };
-      const list = lists.find(isOver) || item.closest(listSelector);
+      const distance = (list) => {
+        const { top, bottom } = list.getBoundingClientRect();
+        return Math.max(top - pointer.y, pointer.y - bottom, 0);
+      };
+      const [nearest] = lists.filter(isOver).sort((a, b) => distance(a) - distance(b));
+      const list = nearest || item.closest(listSelector);
       const others = [...list.children].filter((child) => child !== item && child.matches(itemSelector));
       const middle = pointer.y - grab.y + box.height / 2;
       const next = others.find((other) => {
