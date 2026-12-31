@@ -49,7 +49,7 @@ export const scene = {
     this.bank = makeSprite([0, W / s, BANK_HEIGHT], s, dpr, (ctx) => paintBank(ctx, W / s));
     this.moonGlow ??= glow([255, 230, 190], 200);
     this.flameGlow ??= glow([255, 190, 90], 128);
-    this.lanterns ??= Array.from({ length: isNarrow ? 10 : 18 }, () =>
+    this.lanterns ??= Array.from({ length: isNarrow ? 7 : 12 }, () =>
       makeLantern(between(0, W), between(H * 0.05, this.horizon), between(0.35, 0.9)),
     );
     this.krathongs = Array.from({ length: 5 }, () => ({
@@ -109,7 +109,7 @@ export const scene = {
   moveLanterns({ W, H }, dt) {
     this.nextLantern -= dt;
     if (this.nextLantern < 0) {
-      this.nextLantern = between(0.9, 1.8);
+      this.nextLantern = between(1.4, 2.7);
       this.lanterns.push(makeLantern(between(0, W), H + 20, between(0.35, 0.9)));
     }
     for (const lantern of this.lanterns) {

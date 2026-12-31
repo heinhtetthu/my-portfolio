@@ -109,11 +109,11 @@
   justify-content: flex-start;
   gap: 10px;
   width: 100%;
-  padding: 8px 11px;
+  padding: 9px 12px;
   border-radius: 8px;
   color: inherit;
   text-decoration: none;
-  font: 500 14.5px/1.4 var(--body);
+  font: 500 15.5px/1.4 var(--body);
   white-space: nowrap;
 }
 .rail nav a span {

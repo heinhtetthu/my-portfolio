@@ -98,6 +98,8 @@
   .rail nav a,
   .rail button {
     min-height: 44px;
+    padding: 8px 11px;
+    font-size: 14.5px;
   }
   .rail nav a span {
     overflow: hidden;

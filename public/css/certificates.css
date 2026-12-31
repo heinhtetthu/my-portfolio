@@ -56,13 +56,6 @@
   position: relative;
   z-index: 1;
 }
-.gcert .kick {
-  font-size: 13px;
-  font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  opacity: 0.8;
-}
 .gcert h3 {
   font-size: 28px;
 }
@@ -188,7 +181,7 @@
     sans-serif;
   min-height: 40px;
   width: 210px;
-  border-radius: 99px;
+  border-radius: 8px;
   border: 1.5px solid #fff1e238;
   background: #34102f;
   color: var(--cream);
@@ -368,10 +361,10 @@
   gap: 4px;
 }
 .cbk small {
-  background: #34102f1c;
-  border-radius: 99px;
-  padding: 2px 8px;
   font-size: 12px;
+}
+.cbk small:not(:last-child)::after {
+  content: ',';
 }
 .cbk a {
   margin-top: auto;
@@ -424,7 +417,6 @@
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     column-gap: 18px;
   }
-  .gcert .kick,
   .gcert h3,
   .gby {
     grid-column: 1;

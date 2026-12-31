@@ -101,10 +101,6 @@ html[data-theme='singapore'] .hero h1 {
 html[data-theme='singapore'] .hero .scrim {
   background: linear-gradient(90deg, #070b1dd8, #070b1d80 38%, transparent 62%);
 }
-html[data-theme='singapore'] .hero .greet b {
-  background: var(--mint);
-  color: #fff;
-}
 html[data-theme='malaysia'] .hero {
   justify-content: center;
   align-items: flex-start;
@@ -166,10 +162,6 @@ html[data-theme='nova'] .gcert {
 html[data-theme='nova'] .gcert::after {
   background: radial-gradient(circle, #5fe3f240, transparent 70%);
 }
-html[data-theme='nova'] .gcert .kick {
-  color: #5fe3f2;
-  opacity: 1;
-}
 html[data-theme='nova'] .gsteps button {
   background: #ffffff14;
   color: #cfe3ff;
@@ -195,7 +187,6 @@ html[data-theme='nova'] .gcert .btn {
   color: #0a1a3d;
 }
 html[data-theme='singapore'] .pr .chips button[aria-pressed='true'],
-html[data-theme='singapore'] .pr.slide .kick,
 html[data-theme='singapore'] .aurun button,
 html[data-theme='singapore'] .flow li.ok::before {
   color: #fff;

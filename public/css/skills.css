@@ -330,14 +330,14 @@
   gap: 4px;
   margin-top: 24px;
   padding: 4px;
-  border-radius: 99px;
+  border-radius: 8px;
   background: #34102f14;
   width: max-content;
   max-width: 100%;
 }
 .skseg button {
   border: 0;
-  border-radius: 99px;
+  border-radius: 8px;
   padding: 9px 18px;
   min-height: 40px;
   font:

@@ -2,7 +2,7 @@
 /* Loaded first: colours, type, buttons and inputs. */
 :root {
   color-scheme: light;
-  --rail-width: 212px;
+  --rail-width: 256px;
   /* text and lines */
   --ink: #0b1a3a;
   --dim: #53627d;
