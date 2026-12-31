@@ -949,7 +949,7 @@
    "name": "Keepit",
    "tagline": "IT assets and renewals in one place",
    "icon": "img/keepit.svg",
-   "style": "",
+   "style": "screen",
    "bullets": [
     "Every laptop, phone and monitor, who has it, plus repairs, borrows and QR labels",
     "Licences, subscriptions and domains, with Telegram reminders before they expire",
@@ -985,13 +985,15 @@
      "value": "Reminder sent",
      "tone": "g"
     }
-   ]
+   ],
+   "screen": "img/keepit-screen.webp",
+   "caption": "Sample company"
   },
   {
    "name": "Operight",
    "tagline": "Inventory assistant for small retail and food businesses",
    "icon": "img/operight.webp",
-   "style": "",
+   "style": "screen",
    "bullets": [
     "Stock by branch, batch and expiry date",
     "A full, auditable history of every stock movement",
@@ -1028,13 +1030,15 @@
      "value": "Logged 09:42",
      "tone": "g"
     }
-   ]
+   ],
+   "screen": "img/operight-screen.webp",
+   "caption": "Screen from the Operight website"
   },
   {
    "name": "Meridian",
    "tagline": "Turns any trip into a map animation",
    "icon": "img/meridian.svg",
-   "style": "trip",
+   "style": "screen",
    "bullets": [
     "Add stops by search, by tapping the map or by pasting a list, with no account needed",
     "43 vehicles across 12 kinds of transport, from steam trains to sailboats",
@@ -1050,7 +1054,9 @@
    "linkLabel": "Open Meridian",
    "linkUrl": "https://meridian-trip-maps.vercel.app/",
    "note": "Personal project, 2026. Videos are made right in the browser, and trips stay on your own device.",
-   "rows": []
+   "rows": [],
+   "screen": "img/meridian-screen.webp",
+   "caption": "Sample trip. Map: OpenStreetMap, EOX, NASA"
   },
   {
    "name": "JavUp Training",
@@ -1091,7 +1097,8 @@
      "value": "Unlocked",
      "tone": "g"
     }
-   ]
+   ],
+   "caption": "Sample screen"
   },
   {
    "name": "Expense Tracker",
@@ -1132,7 +1139,8 @@
      "value": "GBP 12.00",
      "tone": "y"
     }
-   ]
+   ],
+   "caption": "Sample screen"
   },
   {
    "name": "Okulus Offices",

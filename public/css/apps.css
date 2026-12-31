@@ -143,15 +143,15 @@
 .tags {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: 2px 5px;
   max-width: none;
   margin: 0 0 10px !important;
 }
 .tags span {
-  background: var(--peach);
-  border-radius: 99px;
-  padding: 4px 11px;
   font-size: 14px;
+}
+.tags span:not(:last-child)::after {
+  content: ',';
 }
 .vis {
   height: 100%;
@@ -260,47 +260,19 @@
   font-size: 22px;
   margin-top: 8px !important;
 }
-.trip {
+.screen {
+  width: 100%;
+  margin: 0;
+}
+.screen img {
   display: block;
   width: 100%;
-  border-radius: 12px;
+  border-radius: 8px;
 }
-.mock:has(.trip) {
-  width: min(100%, 480px);
-}
-.trip .line {
-  fill: none;
-  stroke-width: 8;
-  stroke-linecap: round;
-  stroke-dasharray: 1;
-}
-.trip circle {
-  fill: #fff;
-  stroke-width: 6;
-}
-.trip text {
-  font:
-    700 30px Urbanist,
-    sans-serif;
-  fill: #fff;
-  stroke: #0b0c20;
-  stroke-width: 7;
-  paint-order: stroke;
-}
-.trip .plane {
-  fill: #fff;
-  stroke: #0b0c20;
-  stroke-width: 3;
-  offset-path: path(
-    'M227 225 264 215 303 207 343 203 384 204 425 210 467 218 500 223 532 230 563 241 592 254 619 270 646 288'
-  );
-  offset-distance: 100%;
-}
-.slide.cur .trip .line {
-  animation: trip-line 6s ease-in-out infinite;
-}
-.slide.cur .trip .plane {
-  animation: trip-fly 6s ease-in-out infinite;
+.screen figcaption {
+  margin-top: 10px;
+  color: #fff;
+  font-size: 13px;
 }
 .credit {
   font-size: 12px;
@@ -328,24 +300,6 @@
 @keyframes beam {
   to {
     top: 100%;
-  }
-}
-@keyframes trip-line {
-  from {
-    stroke-dashoffset: 1;
-  }
-  70%,
-  to {
-    stroke-dashoffset: 0;
-  }
-}
-@keyframes trip-fly {
-  from {
-    offset-distance: 0%;
-  }
-  70%,
-  to {
-    offset-distance: 100%;
   }
 }
 @keyframes wv {
